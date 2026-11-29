@@ -69,7 +69,10 @@ class _RewardsScreenState extends State<RewardsScreen>
                 SizedBox(height: 14.h),
 
                 // ── Referral banner: "Refer now" opens Refer & Earn ─
-                _ReferralBanner(onRefer: () => showReferAndEarnSheet(context, wallet)),
+                _ReferralBanner(
+                  offerLine: referralOfferLines(context.l10n, wallet.referralOffer).firstOrNull,
+                  onRefer: () => showReferAndEarnSheet(context, wallet),
+                ),
                 SizedBox(height: 12.h),
                 // ── Referral earnings (friends, sign-up / payment coins) ─
                 ReferralEarningsCard(stats: wallet.referralStats),
@@ -700,7 +703,10 @@ class _BalanceChip extends StatelessWidget {
 
 class _ReferralBanner extends StatelessWidget {
   final VoidCallback onRefer;
-  const _ReferralBanner({required this.onRefer});
+
+  /// "You both get 500 coins when your friend signs up!" when the admin set rewards; else the generic line.
+  final String? offerLine;
+  const _ReferralBanner({required this.onRefer, this.offerLine});
 
   @override
   Widget build(BuildContext context) {
@@ -734,11 +740,12 @@ class _ReferralBanner extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  context.l10n.apprInviteMoreFriends,
+                  offerLine ?? context.l10n.apprInviteMoreFriends,
                   style: TextStyle(
                     fontFamily: 'Montserrat',
                     fontSize: 11.sp,
-                    color: AppColors.grey500,
+                    fontWeight: offerLine != null ? FontWeight.w600 : FontWeight.w400,
+                    color: offerLine != null ? AppColors.primary : AppColors.grey500,
                   ),
                 ),
               ],

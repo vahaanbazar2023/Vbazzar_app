@@ -1517,7 +1517,7 @@
     }
   },
   "coreShareVehicleSubjectFallback": "Check out this vehicle on Vahaan Bazar",
-  "coreShareReferralText": "🚛 Join Vahaan Bazar — India's trusted vehicle marketplace!\n\nSign up using my referral link and start buying & selling vehicles:\n\n{url}\n\n📱 Available on Android & iOS.",
+  "coreShareReferralText": "🎉 Hey! I'm using *Vahaan Bazar* to buy & sell vehicles — India's trusted vehicle marketplace 🚛\n\n🔥 Live auctions, verified vehicles and great deals, all in one app.\n\n👉 Join with my link:\n{url}\n\n📱 Free on Android & iOS",
   "@coreShareReferralText": {
     "placeholders": {
       "url": {
@@ -3101,6 +3101,60 @@
   "@rwdCoinsCount": {
     "placeholders": {
       "count": {
+        "type": "String"
+      }
+    }
+  },
+  "coreShareReferralTextCoins": "🎉 Hey! I'm using *Vahaan Bazar* to buy & sell vehicles — India's trusted vehicle marketplace 🚛\n\n🎁 Sign up with my link and get *{coins} reward coins FREE!*\n\n👉 {url}\n\n🔥 Live auctions, verified vehicles and great deals, all in one app.\n📱 Free on Android & iOS",
+  "@coreShareReferralTextCoins": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "rwdBothGetCoins": "🎉 You both get {count} coins when your friend signs up!",
+  "@rwdBothGetCoins": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "rwdYouAndFriendGet": "🎉 You get {you} coins and your friend gets {friend} coins on sign-up!",
+  "@rwdYouAndFriendGet": {
+    "placeholders": {
+      "you": {
+        "type": "String"
+      },
+      "friend": {
+        "type": "String"
+      }
+    }
+  },
+  "rwdYouGetOnSignup": "🎉 You get {count} coins when your friend signs up!",
+  "@rwdYouGetOnSignup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "rwdFriendGetsOnSignup": "🎁 Your friend gets {count} coins on sign-up!",
+  "@rwdFriendGetsOnSignup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "rwdPlusPurchasePercent": "💰 Plus {percent}% of every plan they buy, as coins — every time!",
+  "@rwdPlusPurchasePercent": {
+    "placeholders": {
+      "percent": {
         "type": "String"
       }
     }
