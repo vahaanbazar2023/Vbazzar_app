@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/legal_links.dart';
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/design_system/loaders/app_shimmer.dart';
 import '../../../core/design_system/templates/app_layout.dart';
@@ -608,6 +609,8 @@ class _WalletBodyState extends State<_WalletBody> {
                         text: context.l10n.profSubWalletTerm3,
                         color: AppColors.grey650,
                       ),
+                      const SizedBox(height: 12),
+                      const TermsAndConditionsLink(fontSize: 13),
                     ],
                   ),
                 ),

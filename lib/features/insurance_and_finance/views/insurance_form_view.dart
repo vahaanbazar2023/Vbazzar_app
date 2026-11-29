@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/legal_links.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/design_system/molecules/gradient_button.dart';
 import '../../../core/design_system/molecules/custom_file_upload_field.dart';
@@ -212,21 +213,21 @@ class InsuranceFormView extends StatelessWidget {
                               ),
                               children: [
                                 TextSpan(text: context.l10n.insAcceptThe),
-                                TextSpan(
-                                  text: context.l10n.terms,
-                                  style: TextStyle(
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.w600,
-                                    decoration: TextDecoration.underline,
+                                WidgetSpan(
+                                  alignment: PlaceholderAlignment.baseline,
+                                  baseline: TextBaseline.alphabetic,
+                                  child: TermsAndConditionsLink(
+                                    text: context.l10n.terms,
+                                    fontSize: 13.sp,
                                   ),
                                 ),
                                 TextSpan(text: context.l10n.insAndConnector),
-                                TextSpan(
-                                  text: context.l10n.conditions,
-                                  style: TextStyle(
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.w600,
-                                    decoration: TextDecoration.underline,
+                                WidgetSpan(
+                                  alignment: PlaceholderAlignment.baseline,
+                                  baseline: TextBaseline.alphabetic,
+                                  child: TermsAndConditionsLink(
+                                    text: context.l10n.conditions,
+                                    fontSize: 13.sp,
                                   ),
                                 ),
                               ],
