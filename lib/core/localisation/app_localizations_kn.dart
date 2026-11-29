@@ -7349,4 +7349,8 @@ class AppLocalizationsKn extends AppLocalizations {
   String rwdPlusPurchasePercent(String percent) {
     return '💰 ಜೊತೆಗೆ, ಅವರು ಖರೀದಿಸುವ ಪ್ರತಿ ಪ್ಲಾನ್‌ನ $percent% ನಿಮಗೆ ಕಾಯಿನ್‌ಗಳಾಗಿ — ಪ್ರತಿ ಬಾರಿ!';
   }
+
+  @override
+  String get authReferralExistingUser =>
+      'ನೀವು ಈಗಾಗಲೇ ವಾಹನ್ ಬಜಾರ್‌ನಲ್ಲಿ ನೋಂದಾಯಿಸಿದ್ದೀರಿ, ಆದ್ದರಿಂದ ರೆಫರಲ್ ಕೋಡ್ ಅನ್ವಯಿಸಲಾಗುವುದಿಲ್ಲ. ರೆಫರಲ್ ಕೋಡ್‌ಗಳು ಹೊಸ ಬಳಕೆದಾರರಿಗೆ ಮಾತ್ರ.';
 }

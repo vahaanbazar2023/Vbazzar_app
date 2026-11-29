@@ -13365,6 +13365,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'💰 Plus {percent}% of every plan they buy, as coins — every time!'**
   String rwdPlusPurchasePercent(String percent);
+
+  /// No description provided for @authReferralExistingUser.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already registered on Vahaan Bazar, so the referral code can\'t be applied. Referral codes are for new users only.'**
+  String get authReferralExistingUser;
 }
 
 class _AppLocalizationsDelegate

@@ -7405,4 +7405,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String rwdPlusPurchasePercent(String percent) {
     return '💰 கூடவே, அவர்கள் வாங்கும் ஒவ்வொரு திட்டத்திலும் $percent% உங்களுக்கு நாணயங்களாக — ஒவ்வொரு முறையும்!';
   }
+
+  @override
+  String get authReferralExistingUser =>
+      'நீங்கள் ஏற்கனவே வாகன் பஜாரில் பதிவு செய்துள்ளீர்கள், எனவே பரிந்துரைக் குறியீட்டைப் பயன்படுத்த முடியாது. பரிந்துரைக் குறியீடுகள் புதிய பயனர்களுக்கு மட்டுமே.';
 }

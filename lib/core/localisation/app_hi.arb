@@ -2304,5 +2304,6 @@
   "rwdYouAndFriendGet": "🎉 साइन अप पर आपको {you} कॉइन और आपके दोस्त को {friend} कॉइन!",
   "rwdYouGetOnSignup": "🎉 आपके दोस्त के साइन अप करते ही आपको {count} कॉइन!",
   "rwdFriendGetsOnSignup": "🎁 साइन अप पर आपके दोस्त को {count} कॉइन!",
-  "rwdPlusPurchasePercent": "💰 साथ ही, वे जब भी प्लान खरीदें, उसका {percent}% आपको कॉइन में — हर बार!"
+  "rwdPlusPurchasePercent": "💰 साथ ही, वे जब भी प्लान खरीदें, उसका {percent}% आपको कॉइन में — हर बार!",
+  "authReferralExistingUser": "आप पहले से वाहन बाज़ार पर रजिस्टर्ड हैं, इसलिए रेफ़रल कोड लागू नहीं हो सकता। रेफ़रल कोड केवल नए यूज़र्स के लिए है।"
 }
