@@ -21,6 +21,22 @@ const double _kIconPad =
     16.0; // extra horizontal padding for icons inside the bar
 const double _kPadB = 2.0; // bottom padding
 
+/// How much of the iPhone home-indicator area (34pt) the bar is allowed to
+/// cover. The indicator line sits in the lowest ~13pt; the bar's labels end
+/// 20pt above its own bottom edge, so overlapping 16pt keeps them well clear.
+const double _kIosHomeIndicatorOverlap = 16.0;
+
+/// Space kept free below the bar for the system UI.
+///
+/// Android: the full inset (3-button nav or gesture handle must not cover the bar).
+/// iOS: the home indicator may sit over the dark bar, like a native tab bar, so only
+/// part of the inset is added: 64 + 18 = 82pt instead of 64 + 34 = 98pt on Face ID iPhones.
+double bottomNavSystemInset(BuildContext context) {
+  final inset = MediaQuery.paddingOf(context).bottom; // what SafeArea used
+  if (Theme.of(context).platform != TargetPlatform.iOS) return inset;
+  return (inset - _kIosHomeIndicatorOverlap).clamp(0.0, inset);
+}
+
 class AppBottomNavBar extends StatefulWidget {
   final BottomNavTab currentTab;
   final ValueChanged<BottomNavTab> onTabSelected;
@@ -96,15 +112,13 @@ class _AppBottomNavBarState extends State<AppBottomNavBar>
     // circle top = overlap - lift - radius  →  46 - 18 - 24 = 4 px from widget top
     const circleTop = _kOverlap - _kCircleLift - _kCircleSize / 2;
 
-    // The bar keeps its fixed height inside a SafeArea, so the system
-    // navigation buttons / gesture handle (3-button nav, edge-to-edge) sit
-    // below it instead of covering it. The bar colour fills that inset.
+    // The bar keeps its fixed height above the system inset, so Android's
+    // navigation buttons / gesture handle sit below it instead of covering it.
+    // The bar colour fills that inset.
     return ColoredBox(
       color: const Color(0xFF1E1E1E),
-      child: SafeArea(
-        top: false,
-        left: false,
-        right: false,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottomNavSystemInset(context)),
         child: SizedBox(height: _kBarH, child: _buildBar(circleTop)),
       ),
     );
