@@ -13203,6 +13203,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pay the booking amount to reserve this vehicle for yourself.'**
   String get tourApprDetailBookBody;
+
+  /// No description provided for @rwdReferralEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral earnings'**
+  String get rwdReferralEarnings;
+
+  /// No description provided for @rwdFriendsReferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends referred'**
+  String get rwdFriendsReferred;
+
+  /// No description provided for @rwdSignupBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-up bonus'**
+  String get rwdSignupBonus;
+
+  /// No description provided for @rwdFromFriendsPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'From friends\' payments'**
+  String get rwdFromFriendsPayments;
+
+  /// No description provided for @rwdTotalCoinsEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Total coins earned'**
+  String get rwdTotalCoinsEarned;
+
+  /// No description provided for @rwdCoinHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Coin history'**
+  String get rwdCoinHistory;
+
+  /// No description provided for @rwdNoCoinsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No coins yet. Invite friends to start earning.'**
+  String get rwdNoCoinsYet;
+
+  /// No description provided for @rwdShareInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite'**
+  String get rwdShareInvite;
+
+  /// No description provided for @rwdReferSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer & Earn'**
+  String get rwdReferSheetTitle;
+
+  /// No description provided for @rwdReferSheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends to Vahaan Bazar. You earn coins when they sign up and every time they pay for a plan.'**
+  String get rwdReferSheetBody;
+
+  /// No description provided for @rwdYourReferralCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral coins'**
+  String get rwdYourReferralCoins;
+
+  /// No description provided for @rwdSrcReferralSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral sign-up bonus'**
+  String get rwdSrcReferralSignup;
+
+  /// No description provided for @rwdSrcReferralBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend\'s payment bonus'**
+  String get rwdSrcReferralBonus;
+
+  /// No description provided for @rwdSrcPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase reward'**
+  String get rwdSrcPurchase;
+
+  /// No description provided for @rwdSrcPromotional.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotional coins'**
+  String get rwdSrcPromotional;
+
+  /// No description provided for @rwdSrcFestival.
+  ///
+  /// In en, this message translates to:
+  /// **'Festival bonus'**
+  String get rwdSrcFestival;
+
+  /// No description provided for @rwdSrcConversion.
+  ///
+  /// In en, this message translates to:
+  /// **'Converted to wallet'**
+  String get rwdSrcConversion;
+
+  /// No description provided for @rwdSrcExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins expired'**
+  String get rwdSrcExpiry;
+
+  /// No description provided for @rwdSrcAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins from Vahaan Bazar'**
+  String get rwdSrcAdmin;
+
+  /// No description provided for @rwdSrcOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward coins'**
+  String get rwdSrcOther;
+
+  /// No description provided for @rwdCoinsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} coins'**
+  String rwdCoinsCount(String count);
 }
 
 class _AppLocalizationsDelegate

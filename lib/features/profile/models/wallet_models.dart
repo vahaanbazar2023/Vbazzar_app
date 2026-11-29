@@ -36,7 +36,7 @@ class WalletDashboardData {
   final double walletBalance;
   final double rewardCoinBalance;
   final List<WalletTransaction> transactions;
-  final List<WalletTransaction> coinTransactions;
+  final List<CoinTransaction> coinTransactions;
   final WalletReferralStats referralStats;
 
   const WalletDashboardData({
@@ -60,7 +60,8 @@ class WalletDashboardData {
           .map((e) => WalletTransaction.fromJson(e as Map<String, dynamic>))
           .toList(),
       coinTransactions: (json['coin_transactions'] as List<dynamic>? ?? [])
-          .map((e) => WalletTransaction.fromJson(e as Map<String, dynamic>))
+          .whereType<Map<String, dynamic>>()
+          .map(CoinTransaction.fromJson)
           .toList(),
       referralStats: json['referral_stats'] != null
           ? WalletReferralStats.fromJson(
@@ -85,6 +86,11 @@ class WalletReferralStats {
   final double totalCommissionEarned;
   final double totalWalletEarnings;
 
+  /// Parts of [totalCoinsEarned]: friends' sign-ups / friends' payments.
+  /// Null when the backend is older and does not send the split.
+  final double? signupCoinsEarned;
+  final double? purchaseCoinsEarned;
+
   const WalletReferralStats({
     this.totalReferrals = 0,
     this.successfulRegistrations = 0,
@@ -92,6 +98,8 @@ class WalletReferralStats {
     this.totalCoinsEarned = 0,
     this.totalCommissionEarned = 0,
     this.totalWalletEarnings = 0,
+    this.signupCoinsEarned,
+    this.purchaseCoinsEarned,
   });
 
   factory WalletReferralStats.fromJson(Map<String, dynamic> json) {
@@ -108,6 +116,46 @@ class WalletReferralStats {
       totalWalletEarnings:
           double.tryParse(json['total_wallet_earnings']?.toString() ?? '0') ??
           0,
+      signupCoinsEarned: double.tryParse(
+        json['signup_coins_earned']?.toString() ?? '',
+      ),
+      purchaseCoinsEarned: double.tryParse(
+        json['purchase_coins_earned']?.toString() ?? '',
+      ),
+    );
+  }
+}
+
+/// One reward-coin credit or debit (wallet dashboard `coin_transactions`).
+class CoinTransaction {
+  final String transactionType; // 'credit' or 'debit'
+  final String source; // referral_signup, referral_bonus, conversion_wallet, expiry, ...
+  final double amount;
+  final DateTime? insertedAt;
+
+  /// The referred friend behind referral coins (first name), if known.
+  final String? friendName;
+
+  const CoinTransaction({
+    required this.transactionType,
+    required this.source,
+    required this.amount,
+    this.insertedAt,
+    this.friendName,
+  });
+
+  bool get isCredit => transactionType == 'credit';
+  bool get isReferral =>
+      source == 'referral_signup' || source == 'referral_bonus';
+
+  factory CoinTransaction.fromJson(Map<String, dynamic> json) {
+    final friend = (json['friend_name'] as String?)?.trim();
+    return CoinTransaction(
+      transactionType: json['transaction_type']?.toString() ?? '',
+      source: json['source']?.toString() ?? '',
+      amount: double.tryParse(json['amount']?.toString() ?? '0') ?? 0,
+      insertedAt: DateTime.tryParse(json['inserted_at']?.toString() ?? ''),
+      friendName: (friend == null || friend.isEmpty) ? null : friend,
     );
   }
 }

@@ -7264,4 +7264,71 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get tourApprDetailBookBody =>
       'ഈ വാഹനം നിങ്ങൾക്കായി റിസർവ് ചെയ്യാൻ ബുക്കിംഗ് തുക അടയ്ക്കൂ.';
+
+  @override
+  String get rwdReferralEarnings => 'നിങ്ങളുടെ റഫറൽ വരുമാനം';
+
+  @override
+  String get rwdFriendsReferred => 'റഫർ ചെയ്ത സുഹൃത്തുക്കൾ';
+
+  @override
+  String get rwdSignupBonus => 'സൈൻ-അപ്പ് ബോണസ്';
+
+  @override
+  String get rwdFromFriendsPayments => 'സുഹൃത്തുക്കളുടെ പേയ്‌മെന്റുകളിൽ നിന്ന്';
+
+  @override
+  String get rwdTotalCoinsEarned => 'ആകെ നേടിയ കോയിനുകൾ';
+
+  @override
+  String get rwdCoinHistory => 'കോയിൻ ചരിത്രം';
+
+  @override
+  String get rwdNoCoinsYet =>
+      'ഇതുവരെ കോയിനുകളില്ല. സമ്പാദിച്ചു തുടങ്ങാൻ സുഹൃത്തുക്കളെ ക്ഷണിക്കൂ.';
+
+  @override
+  String get rwdShareInvite => 'ക്ഷണം പങ്കിടുക';
+
+  @override
+  String get rwdReferSheetTitle => 'റഫർ ചെയ്ത് സമ്പാദിക്കൂ';
+
+  @override
+  String get rwdReferSheetBody =>
+      'സുഹൃത്തുക്കളെ വാഹൻ ബസാറിലേക്ക് ക്ഷണിക്കൂ. അവർ സൈൻ അപ്പ് ചെയ്യുമ്പോഴും ഓരോ തവണ പ്ലാനിന് പണമടയ്ക്കുമ്പോഴും നിങ്ങൾക്ക് കോയിനുകൾ ലഭിക്കും.';
+
+  @override
+  String get rwdYourReferralCoins => 'നിങ്ങളുടെ റഫറൽ കോയിനുകൾ';
+
+  @override
+  String get rwdSrcReferralSignup => 'റഫറൽ സൈൻ-അപ്പ് ബോണസ്';
+
+  @override
+  String get rwdSrcReferralBonus => 'സുഹൃത്തിന്റെ പേയ്‌മെന്റ് ബോണസ്';
+
+  @override
+  String get rwdSrcPurchase => 'വാങ്ങൽ റിവാർഡ്';
+
+  @override
+  String get rwdSrcPromotional => 'പ്രൊമോഷണൽ കോയിനുകൾ';
+
+  @override
+  String get rwdSrcFestival => 'ഉത്സവ ബോണസ്';
+
+  @override
+  String get rwdSrcConversion => 'വാലറ്റിലേക്ക് മാറ്റി';
+
+  @override
+  String get rwdSrcExpiry => 'കോയിനുകളുടെ കാലാവധി കഴിഞ്ഞു';
+
+  @override
+  String get rwdSrcAdmin => 'വാഹൻ ബസാറിൽ നിന്നുള്ള കോയിനുകൾ';
+
+  @override
+  String get rwdSrcOther => 'റിവാർഡ് കോയിനുകൾ';
+
+  @override
+  String rwdCoinsCount(String count) {
+    return '$count കോയിനുകൾ';
+  }
 }
