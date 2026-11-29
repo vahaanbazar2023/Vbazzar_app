@@ -358,12 +358,19 @@ class AuthController extends GetxController {
         otpController.clear();
         _startOtpTimer();
 
+        // Referral codes are for new users only: tell an existing user why theirs won't be applied.
+        final referralRefused =
+            !isNewUser.value && referralController.text.trim().isNotEmpty;
+        if (referralRefused) referralController.clear();
+
         if (Get.currentRoute != AppRoutes.verifyOtp) {
           Get.toNamed(AppRoutes.verifyOtp);
         }
         CustomSnackbar.show(
-          message: response.message,
-          type: SnackbarType.success,
+          message: referralRefused
+              ? appL10n.authReferralExistingUser
+              : response.message,
+          type: referralRefused ? SnackbarType.warning : SnackbarType.success,
         );
       } else {
         errorText.value = response.message;

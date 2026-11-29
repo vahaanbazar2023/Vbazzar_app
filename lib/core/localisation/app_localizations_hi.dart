@@ -7283,4 +7283,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String rwdPlusPurchasePercent(String percent) {
     return '💰 साथ ही, वे जब भी प्लान खरीदें, उसका $percent% आपको कॉइन में — हर बार!';
   }
+
+  @override
+  String get authReferralExistingUser =>
+      'आप पहले से वाहन बाज़ार पर रजिस्टर्ड हैं, इसलिए रेफ़रल कोड लागू नहीं हो सकता। रेफ़रल कोड केवल नए यूज़र्स के लिए है।';
 }

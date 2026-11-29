@@ -3158,5 +3158,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "authReferralExistingUser": "You're already registered on Vahaan Bazar, so the referral code can't be applied. Referral codes are for new users only."
 }
