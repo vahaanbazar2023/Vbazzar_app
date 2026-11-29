@@ -7308,4 +7308,71 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get tourApprDetailBookBody =>
       'இந்த வாகனத்தை உங்களுக்காக ஒதுக்க முன்பதிவுத் தொகையைச் செலுத்துங்கள்.';
+
+  @override
+  String get rwdReferralEarnings => 'உங்கள் பரிந்துரை வருமானம்';
+
+  @override
+  String get rwdFriendsReferred => 'பரிந்துரைத்த நண்பர்கள்';
+
+  @override
+  String get rwdSignupBonus => 'பதிவு போனஸ்';
+
+  @override
+  String get rwdFromFriendsPayments => 'நண்பர்களின் கட்டணங்களிலிருந்து';
+
+  @override
+  String get rwdTotalCoinsEarned => 'மொத்தம் பெற்ற நாணயங்கள்';
+
+  @override
+  String get rwdCoinHistory => 'நாணய வரலாறு';
+
+  @override
+  String get rwdNoCoinsYet =>
+      'இன்னும் நாணயங்கள் இல்லை. சம்பாதிக்கத் தொடங்க நண்பர்களை அழையுங்கள்.';
+
+  @override
+  String get rwdShareInvite => 'அழைப்பைப் பகிருங்கள்';
+
+  @override
+  String get rwdReferSheetTitle => 'பரிந்துரைத்து சம்பாதியுங்கள்';
+
+  @override
+  String get rwdReferSheetBody =>
+      'நண்பர்களை வாகன் பஜாருக்கு அழையுங்கள். அவர்கள் பதிவு செய்யும்போதும், ஒவ்வொரு முறை திட்டத்திற்கு பணம் செலுத்தும்போதும் உங்களுக்கு நாணயங்கள் கிடைக்கும்.';
+
+  @override
+  String get rwdYourReferralCoins => 'உங்கள் பரிந்துரை நாணயங்கள்';
+
+  @override
+  String get rwdSrcReferralSignup => 'பரிந்துரை பதிவு போனஸ்';
+
+  @override
+  String get rwdSrcReferralBonus => 'நண்பரின் கட்டண போனஸ்';
+
+  @override
+  String get rwdSrcPurchase => 'வாங்குதல் வெகுமதி';
+
+  @override
+  String get rwdSrcPromotional => 'விளம்பர நாணயங்கள்';
+
+  @override
+  String get rwdSrcFestival => 'பண்டிகை போனஸ்';
+
+  @override
+  String get rwdSrcConversion => 'வாலட்டுக்கு மாற்றப்பட்டது';
+
+  @override
+  String get rwdSrcExpiry => 'நாணயங்கள் காலாவதியானது';
+
+  @override
+  String get rwdSrcAdmin => 'வாகன் பஜாரிலிருந்து நாணயங்கள்';
+
+  @override
+  String get rwdSrcOther => 'வெகுமதி நாணயங்கள்';
+
+  @override
+  String rwdCoinsCount(String count) {
+    return '$count நாணயங்கள்';
+  }
 }
