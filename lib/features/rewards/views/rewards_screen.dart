@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
@@ -8,10 +7,10 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/design_system/loaders/app_shimmer.dart';
 import '../../../core/design_system/templates/shell_layout.dart';
 import '../../../core/extensions/context_extensions.dart';
-import '../../../core/services/share_service.dart';
 import '../../../routes/app_routes.dart';
 import '../../profile/controllers/profile_controller.dart';
 import '../../profile/models/wallet_models.dart';
+import 'referral_widgets.dart';
 
 class RewardsScreen extends StatefulWidget {
   const RewardsScreen({super.key});
@@ -69,8 +68,11 @@ class _RewardsScreenState extends State<RewardsScreen>
                 _WalletBalanceCard(wallet: wallet, ctrl: _ctrl),
                 SizedBox(height: 14.h),
 
-                // ── Referral banner ───────────────────────────────
-                _ReferralBanner(referralCode: wallet.myReferralCode),
+                // ── Referral banner: "Refer now" opens Refer & Earn ─
+                _ReferralBanner(onRefer: () => showReferAndEarnSheet(context, wallet)),
+                SizedBox(height: 12.h),
+                // ── Referral earnings (friends, sign-up / payment coins) ─
+                ReferralEarningsCard(stats: wallet.referralStats),
                 SizedBox(height: 20.h),
                 // ── Recent Transactions ───────────────────────────
                 _SectionHeader(
@@ -85,6 +87,11 @@ class _RewardsScreenState extends State<RewardsScreen>
                   ...wallet.transactions
                       .take(5)
                       .map((t) => _TransactionCard(tx: t)),
+                SizedBox(height: 20.h),
+                // ── Coin history (referral bonuses, conversions, …) ─
+                _SectionHeader(title: context.l10n.rwdCoinHistory),
+                SizedBox(height: 10.h),
+                CoinHistoryList(transactions: wallet.coinTransactions, limit: 10),
                 SizedBox(height: 20.h),
                 // ── How it works ──────────────────────────────────
                 _SectionHeader(title: context.l10n.apprHowItWorks),
@@ -692,8 +699,8 @@ class _BalanceChip extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _ReferralBanner extends StatelessWidget {
-  final String referralCode;
-  const _ReferralBanner({required this.referralCode});
+  final VoidCallback onRefer;
+  const _ReferralBanner({required this.onRefer});
 
   @override
   Widget build(BuildContext context) {
@@ -741,24 +748,8 @@ class _ReferralBanner extends StatelessWidget {
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: 120.w),
             child: GestureDetector(
-              onTap: () async {
-                if (Get.isRegistered<ShareService>()) {
-                  await ShareService.to.shareReferral(
-                    referralCode: referralCode,
-                  );
-                } else if (referralCode.isNotEmpty) {
-                  // Fallback — copy to clipboard
-                  await Clipboard.setData(ClipboardData(text: referralCode));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(context.l10n.referralCodeCopied),
-                      backgroundColor: AppColors.success,
-                      behavior: SnackBarBehavior.floating,
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
-                }
-              },
+              // Opens Refer & Earn: earnings, referral coin history and the share button.
+              onTap: onRefer,
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
                 decoration: BoxDecoration(

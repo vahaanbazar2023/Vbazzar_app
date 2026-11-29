@@ -7186,4 +7186,71 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get tourApprDetailBookBody =>
       'यह वाहन अपने लिए रिज़र्व करने के लिए बुकिंग राशि चुकाएँ।';
+
+  @override
+  String get rwdReferralEarnings => 'आपकी रेफ़रल कमाई';
+
+  @override
+  String get rwdFriendsReferred => 'रेफ़र किए गए दोस्त';
+
+  @override
+  String get rwdSignupBonus => 'साइन-अप बोनस';
+
+  @override
+  String get rwdFromFriendsPayments => 'दोस्तों के भुगतान से';
+
+  @override
+  String get rwdTotalCoinsEarned => 'कुल कमाए गए कॉइन';
+
+  @override
+  String get rwdCoinHistory => 'कॉइन इतिहास';
+
+  @override
+  String get rwdNoCoinsYet =>
+      'अभी कोई कॉइन नहीं। कमाना शुरू करने के लिए दोस्तों को आमंत्रित करें।';
+
+  @override
+  String get rwdShareInvite => 'आमंत्रण शेयर करें';
+
+  @override
+  String get rwdReferSheetTitle => 'रेफ़र करें और कमाएँ';
+
+  @override
+  String get rwdReferSheetBody =>
+      'दोस्तों को वाहन बाज़ार पर आमंत्रित करें। उनके साइन अप करने पर और हर बार प्लान का भुगतान करने पर आपको कॉइन मिलते हैं।';
+
+  @override
+  String get rwdYourReferralCoins => 'आपके रेफ़रल कॉइन';
+
+  @override
+  String get rwdSrcReferralSignup => 'रेफ़रल साइन-अप बोनस';
+
+  @override
+  String get rwdSrcReferralBonus => 'दोस्त के भुगतान का बोनस';
+
+  @override
+  String get rwdSrcPurchase => 'खरीद इनाम';
+
+  @override
+  String get rwdSrcPromotional => 'प्रमोशनल कॉइन';
+
+  @override
+  String get rwdSrcFestival => 'त्योहार बोनस';
+
+  @override
+  String get rwdSrcConversion => 'वॉलेट में बदले गए';
+
+  @override
+  String get rwdSrcExpiry => 'कॉइन की अवधि समाप्त';
+
+  @override
+  String get rwdSrcAdmin => 'वाहन बाज़ार से कॉइन';
+
+  @override
+  String get rwdSrcOther => 'रिवॉर्ड कॉइन';
+
+  @override
+  String rwdCoinsCount(String count) {
+    return '$count कॉइन';
+  }
 }

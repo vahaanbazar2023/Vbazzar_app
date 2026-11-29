@@ -7252,4 +7252,71 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get tourApprDetailBookBody =>
       'ಈ ವಾಹನವನ್ನು ನಿಮಗಾಗಿ ಕಾಯ್ದಿರಿಸಲು ಬುಕಿಂಗ್ ಮೊತ್ತ ಪಾವತಿಸಿ.';
+
+  @override
+  String get rwdReferralEarnings => 'ನಿಮ್ಮ ರೆಫರಲ್ ಗಳಿಕೆ';
+
+  @override
+  String get rwdFriendsReferred => 'ರೆಫರ್ ಮಾಡಿದ ಸ್ನೇಹಿತರು';
+
+  @override
+  String get rwdSignupBonus => 'ಸೈನ್-ಅಪ್ ಬೋನಸ್';
+
+  @override
+  String get rwdFromFriendsPayments => 'ಸ್ನೇಹಿತರ ಪಾವತಿಗಳಿಂದ';
+
+  @override
+  String get rwdTotalCoinsEarned => 'ಒಟ್ಟು ಗಳಿಸಿದ ಕಾಯಿನ್‌ಗಳು';
+
+  @override
+  String get rwdCoinHistory => 'ಕಾಯಿನ್ ಇತಿಹಾಸ';
+
+  @override
+  String get rwdNoCoinsYet =>
+      'ಇನ್ನೂ ಕಾಯಿನ್‌ಗಳಿಲ್ಲ. ಗಳಿಸಲು ಪ್ರಾರಂಭಿಸಲು ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ.';
+
+  @override
+  String get rwdShareInvite => 'ಆಹ್ವಾನ ಹಂಚಿಕೊಳ್ಳಿ';
+
+  @override
+  String get rwdReferSheetTitle => 'ರೆಫರ್ ಮಾಡಿ ಗಳಿಸಿ';
+
+  @override
+  String get rwdReferSheetBody =>
+      'ಸ್ನೇಹಿತರನ್ನು ವಾಹನ್ ಬಜಾರ್‌ಗೆ ಆಹ್ವಾನಿಸಿ. ಅವರು ಸೈನ್ ಅಪ್ ಮಾಡಿದಾಗ ಮತ್ತು ಪ್ರತಿ ಬಾರಿ ಪ್ಲಾನ್‌ಗೆ ಪಾವತಿಸಿದಾಗ ನಿಮಗೆ ಕಾಯಿನ್‌ಗಳು ಸಿಗುತ್ತವೆ.';
+
+  @override
+  String get rwdYourReferralCoins => 'ನಿಮ್ಮ ರೆಫರಲ್ ಕಾಯಿನ್‌ಗಳು';
+
+  @override
+  String get rwdSrcReferralSignup => 'ರೆಫರಲ್ ಸೈನ್-ಅಪ್ ಬೋನಸ್';
+
+  @override
+  String get rwdSrcReferralBonus => 'ಸ್ನೇಹಿತರ ಪಾವತಿ ಬೋನಸ್';
+
+  @override
+  String get rwdSrcPurchase => 'ಖರೀದಿ ಬಹುಮಾನ';
+
+  @override
+  String get rwdSrcPromotional => 'ಪ್ರಚಾರ ಕಾಯಿನ್‌ಗಳು';
+
+  @override
+  String get rwdSrcFestival => 'ಹಬ್ಬದ ಬೋನಸ್';
+
+  @override
+  String get rwdSrcConversion => 'ವಾಲೆಟ್‌ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ';
+
+  @override
+  String get rwdSrcExpiry => 'ಕಾಯಿನ್‌ಗಳ ಅವಧಿ ಮುಗಿದಿದೆ';
+
+  @override
+  String get rwdSrcAdmin => 'ವಾಹನ್ ಬಜಾರ್‌ನಿಂದ ಕಾಯಿನ್‌ಗಳು';
+
+  @override
+  String get rwdSrcOther => 'ಬಹುಮಾನ ಕಾಯಿನ್‌ಗಳು';
+
+  @override
+  String rwdCoinsCount(String count) {
+    return '$count ಕಾಯಿನ್‌ಗಳು';
+  }
 }
