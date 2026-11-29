@@ -414,3 +414,86 @@ class ReferAndEarnSheet extends StatelessWidget {
     );
   }
 }
+
+/// Rewards screen banner: "Earn more, grow your wallet!", the offer line and a small "Refer Now" pill under them
+/// that opens Refer & Earn.
+class ReferralBanner extends StatelessWidget {
+  final VoidCallback onRefer;
+
+  /// "Refer a friend: you get 500 coins …" when known; else the generic line.
+  final String? offerLine;
+  const ReferralBanner({super.key, required this.onRefer, this.offerLine});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Container(
+      padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
+      decoration: BoxDecoration(
+        color: AppColors.lightOrange.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(14.r),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.asset(AppAssets.subIconGift, width: 36.r, height: 36.r, fit: BoxFit.contain),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  l10n.apprEarnMoreGrowWallet,
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13.sp,
+                    height: 1.25,
+                    color: AppColors.black,
+                  ),
+                ),
+                SizedBox(height: 3.h),
+                Text(
+                  offerLine ?? l10n.apprInviteMoreFriends,
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontSize: 11.sp,
+                    height: 1.3,
+                    fontWeight: offerLine != null ? FontWeight.w600 : FontWeight.w400,
+                    color: offerLine != null ? AppColors.primary : AppColors.grey600,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                // Small pill under the text, so the text keeps the full width.
+                Material(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: InkWell(
+                    // Opens Refer & Earn: earnings, referral coin history and the share button.
+                    onTap: onRefer,
+                    borderRadius: BorderRadius.circular(20.r),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+                      child: Text(
+                        l10n.apprReferNow,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Montserrat',
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
