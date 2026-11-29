@@ -42,14 +42,14 @@ String coinSourceLabel(AppLocalizations l10n, String source) {
   }
 }
 
-/// "You both get 500 coins when your friend signs up!" (+ "Plus 5% of every plan they buy …"), from the admin settings.
+/// "Refer a friend: you get 500 coins and your friend gets 500 coins!" (+ "Plus 5% of every plan they buy …"),
+/// from the admin settings. A backend that doesn't send `referral_offer` yet gets the standard 500 + 500.
 List<String> referralOfferLines(AppLocalizations l10n, ReferralOffer? offer) {
-  if (offer == null || !offer.hasAnything) return const [];
+  offer ??= ReferralOffer.standard;
+  if (!offer.hasAnything) return const [];
   final me = offer.signupCoinsReferrer, friend = offer.signupCoinsReferred;
   return [
-    if (me > 0 && me == friend)
-      l10n.rwdBothGetCoins(_coins(me))
-    else if (me > 0 && friend > 0)
+    if (me > 0 && friend > 0)
       l10n.rwdYouAndFriendGet(_coins(me), _coins(friend))
     else if (me > 0)
       l10n.rwdYouGetOnSignup(_coins(me))

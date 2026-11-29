@@ -7344,7 +7344,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String rwdYouAndFriendGet(String you, String friend) {
-    return '🎉 സൈൻ അപ്പിൽ നിങ്ങൾക്ക് $you കോയിനുകൾ, സുഹൃത്തിന് $friend കോയിനുകൾ!';
+    return '🎉 സുഹൃത്തിനെ റഫർ ചെയ്യൂ: നിങ്ങൾക്ക് $you കോയിനുകളും സുഹൃത്തിന് $friend കോയിനുകളും ലഭിക്കും!';
   }
 
   @override

@@ -89,20 +89,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('offer lines: both get N coins, or each side, plus the % on payments', (tester) async {
+  testWidgets('offer lines: you get N and your friend gets M, plus the % on payments', (tester) async {
     late AppLocalizations l10n;
     await tester.pumpWidget(app(Builder(builder: (c) { l10n = AppLocalizations.of(c)!; return const SizedBox(); })));
     List<String> lines(Map<String, dynamic> j) => referralOfferLines(l10n, ReferralOffer.fromJson(j));
     expect(lines({'enabled': true, 'signup_coins_referrer': 500, 'signup_coins_referred': 500, 'purchase_percent': 5}), [
-      '🎉 You both get 500 coins when your friend signs up!',
+      '🎉 Refer a friend: you get 500 coins and your friend gets 500 coins!',
       '💰 Plus 5% of every plan they buy, as coins — every time!',
     ]);
     expect(lines({'enabled': true, 'signup_coins_referrer': 1000, 'signup_coins_referred': 250, 'purchase_percent': 0}),
-        ['🎉 You get 1,000 coins and your friend gets 250 coins on sign-up!']);
+        ['🎉 Refer a friend: you get 1,000 coins and your friend gets 250 coins!']);
     expect(lines({'enabled': true, 'signup_coins_referrer': 0, 'signup_coins_referred': 300, 'purchase_percent': 2.5}),
         ['🎁 Your friend gets 300 coins on sign-up!', '💰 Plus 2.50% of every plan they buy, as coins — every time!']);
     expect(lines({'enabled': false, 'signup_coins_referrer': 500, 'signup_coins_referred': 500}), isEmpty);
-    expect(referralOfferLines(l10n, null), isEmpty); // older backend
+    expect(referralOfferLines(l10n, null), ['🎉 Refer a friend: you get 500 coins and your friend gets 500 coins!']); // older backend
   });
 
   testWidgets('invite message names the coins the friend gets', (tester) async {
@@ -116,7 +116,7 @@ void main() {
 
   testWidgets('Refer & Earn sheet shows the offer box', (tester) async {
     await tester.pumpWidget(app(ReferAndEarnSheet(wallet: WalletDashboardData.fromJson(dashboardJson()))));
-    expect(find.text('🎉 You both get 500 coins when your friend signs up!'), findsOneWidget);
+    expect(find.text('🎉 Refer a friend: you get 500 coins and your friend gets 500 coins!'), findsOneWidget);
     expect(find.text('💰 Plus 5% of every plan they buy, as coins — every time!'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

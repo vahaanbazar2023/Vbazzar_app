@@ -7251,7 +7251,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rwdYouAndFriendGet(String you, String friend) {
-    return '🎉 You get $you coins and your friend gets $friend coins on sign-up!';
+    return '🎉 Refer a friend: you get $you coins and your friend gets $friend coins!';
   }
 
   @override

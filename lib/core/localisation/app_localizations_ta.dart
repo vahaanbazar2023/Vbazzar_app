@@ -7388,7 +7388,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String rwdYouAndFriendGet(String you, String friend) {
-    return '🎉 பதிவின் போது உங்களுக்கு $you நாணயங்கள், உங்கள் நண்பருக்கு $friend நாணயங்கள்!';
+    return '🎉 நண்பரைப் பரிந்துரையுங்கள்: உங்களுக்கு $you நாணயங்கள், உங்கள் நண்பருக்கு $friend நாணயங்கள் கிடைக்கும்!';
   }
 
   @override

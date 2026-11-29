@@ -3124,7 +3124,7 @@
       }
     }
   },
-  "rwdYouAndFriendGet": "🎉 You get {you} coins and your friend gets {friend} coins on sign-up!",
+  "rwdYouAndFriendGet": "🎉 Refer a friend: you get {you} coins and your friend gets {friend} coins!",
   "@rwdYouAndFriendGet": {
     "placeholders": {
       "you": {
