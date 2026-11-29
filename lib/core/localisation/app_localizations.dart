@@ -13345,7 +13345,7 @@ abstract class AppLocalizations {
   /// No description provided for @rwdYouAndFriendGet.
   ///
   /// In en, this message translates to:
-  /// **'🎉 You get {you} coins and your friend gets {friend} coins on sign-up!'**
+  /// **'🎉 Refer a friend: you get {you} coins and your friend gets {friend} coins!'**
   String rwdYouAndFriendGet(String you, String friend);
 
   /// No description provided for @rwdYouGetOnSignup.

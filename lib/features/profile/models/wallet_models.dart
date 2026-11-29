@@ -148,6 +148,9 @@ class ReferralOffer {
     this.purchasePercent = 0,
   });
 
+  /// The default sign-up reward (same defaults as the backend), for a backend without `referral_offer`.
+  static const standard = ReferralOffer(enabled: true, signupCoinsReferrer: 500, signupCoinsReferred: 500);
+
   bool get hasAnything =>
       enabled && (signupCoinsReferrer > 0 || signupCoinsReferred > 0 || purchasePercent > 0);
 

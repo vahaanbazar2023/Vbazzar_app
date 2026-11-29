@@ -7266,7 +7266,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String rwdYouAndFriendGet(String you, String friend) {
-    return '🎉 साइन अप पर आपको $you कॉइन और आपके दोस्त को $friend कॉइन!';
+    return '🎉 दोस्त को रेफ़र करें: आपको $you कॉइन मिलेंगे और आपके दोस्त को $friend कॉइन मिलेंगे!';
   }
 
   @override

@@ -7337,7 +7337,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String rwdYouAndFriendGet(String you, String friend) {
-    return '🎉 సైన్ అప్‌పై మీకు $you కాయిన్స్, మీ స్నేహితుడికి $friend కాయిన్స్!';
+    return '🎉 స్నేహితుడిని రిఫర్ చేయండి: మీకు $you కాయిన్స్, మీ స్నేహితుడికి $friend కాయిన్స్ వస్తాయి!';
   }
 
   @override

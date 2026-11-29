@@ -7332,7 +7332,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String rwdYouAndFriendGet(String you, String friend) {
-    return '🎉 ಸೈನ್ ಅಪ್‌ನಲ್ಲಿ ನಿಮಗೆ $you ಕಾಯಿನ್‌ಗಳು, ನಿಮ್ಮ ಸ್ನೇಹಿತರಿಗೆ $friend ಕಾಯಿನ್‌ಗಳು!';
+    return '🎉 ಸ್ನೇಹಿತರನ್ನು ರೆಫರ್ ಮಾಡಿ: ನಿಮಗೆ $you ಕಾಯಿನ್‌ಗಳು ಮತ್ತು ನಿಮ್ಮ ಸ್ನೇಹಿತರಿಗೆ $friend ಕಾಯಿನ್‌ಗಳು ಸಿಗುತ್ತವೆ!';
   }
 
   @override
