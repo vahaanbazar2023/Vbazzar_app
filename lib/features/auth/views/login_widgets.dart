@@ -7,14 +7,15 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
+import '../../../core/constants/legal_links.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../controllers/auth_controller.dart';
 import 'forgot_password_screen.dart';
 
 const _font = 'Plus Jakarta Sans';
-const _termsUrl = 'https://www.vahaanbazar.com/terms-and-conditions';
-const _privacyUrl = 'https://www.vahaanbazar.com/privacy-policy';
+const _termsUrl = LegalLinks.termsAndConditions;
+const _privacyUrl = LegalLinks.privacyPolicy;
 
 /// Username / password may only contain what the backend accepts for a login id.
 final _loginIdFormatter = FilteringTextInputFormatter.allow(

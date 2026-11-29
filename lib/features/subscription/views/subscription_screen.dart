@@ -10,6 +10,7 @@ import '../models/user_subscription.dart';
 import '../services/subscription_guard_service.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/legal_links.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/design_system/templates/app_layout.dart';
 import '../../../core/design_system/molecules/custom_snackbar.dart';
@@ -349,8 +350,15 @@ class _SubscriptionPlanBodyState extends State<SubscriptionPlanBody> with _PlanP
                 ),
                 if (isDeposit) ...[
                   SizedBox(height: 8.h),
-                  Text(
-                    context.l10n.auctionDepFootnote,
+                  Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: '${context.l10n.auctionDepFootnote} '),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.baseline,
+                        baseline: TextBaseline.alphabetic,
+                        child: TermsAndConditionsLink(fontSize: 11.sp),
+                      ),
+                    ]),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: 'Montserrat',
@@ -966,8 +974,15 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
                   plans: _PlanChoices(controller: _deposit, deposit: true),
                 ),
                 SizedBox(height: 10.h),
-                Text(
-                  context.l10n.auctionDepTerms,
+                Text.rich(
+                  TextSpan(children: [
+                    TextSpan(text: '${context.l10n.auctionDepTerms} '),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.baseline,
+                      baseline: TextBaseline.alphabetic,
+                      child: TermsAndConditionsLink(fontSize: 11.sp),
+                    ),
+                  ]),
                   style: TextStyle(fontFamily: 'Montserrat', fontSize: 11.sp, height: 1.4, color: AppColors.grey600),
                 ),
               ],
@@ -1003,8 +1018,15 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
                         ),
                         if (open == _depositTag) ...[
                           SizedBox(height: 6.h),
-                          Text(
-                            context.l10n.auctionDepFootnote,
+                          Text.rich(
+                            TextSpan(children: [
+                              TextSpan(text: '${context.l10n.auctionDepFootnote} '),
+                              WidgetSpan(
+                                alignment: PlaceholderAlignment.baseline,
+                                baseline: TextBaseline.alphabetic,
+                                child: TermsAndConditionsLink(fontSize: 10.5.sp),
+                              ),
+                            ]),
                             textAlign: TextAlign.center,
                             style: TextStyle(fontFamily: 'Montserrat', fontSize: 10.5.sp, color: AppColors.grey600),
                           ),
@@ -1428,7 +1450,14 @@ class _EntryOptionCard extends StatelessWidget {
                               children: [
                                 for (var i = 0; i < facts.length; i++) ...[
                                   if (i > 0) SizedBox(width: 8.w),
-                                  Expanded(child: _Fact(icon: facts[i].$1, label: facts[i].$2, value: facts[i].$3)),
+                                  Expanded(
+                                    child: _Fact(
+                                      icon: facts[i].$1,
+                                      label: facts[i].$2,
+                                      value: facts[i].$3,
+                                      onTap: facts[i].$3 == context.l10n.auctionDepRefundTerms ? LegalLinks.openTerms : null,
+                                    ),
+                                  ),
                                 ],
                               ],
                             ),
@@ -1491,11 +1520,13 @@ class _Fact extends StatelessWidget {
   final String icon;
   final String label;
   final String value;
-  const _Fact({required this.icon, required this.label, required this.value});
+  /// When set, the value is shown as a link (e.g. "As per T&C" opens the website terms).
+  final VoidCallback? onTap;
+  const _Fact({required this.icon, required this.label, required this.value, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final fact = Container(
       padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 6.h),
       decoration: BoxDecoration(
         color: AppColors.grey50,
@@ -1525,7 +1556,9 @@ class _Fact extends StatelessWidget {
                     fontFamily: 'Montserrat',
                     fontSize: 11.5.sp,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.grey900,
+                    color: onTap != null ? AppColors.primary : AppColors.grey900,
+                    decoration: onTap != null ? TextDecoration.underline : null,
+                    decorationColor: AppColors.primary,
                   ),
                 ),
               ],
@@ -1534,6 +1567,8 @@ class _Fact extends StatelessWidget {
         ],
       ),
     );
+    if (onTap == null) return fact;
+    return GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: fact);
   }
 }
 
@@ -1684,6 +1719,7 @@ class _DepositPlanCard extends StatelessWidget {
                               icon: AppAssets.subIconShield2,
                               label: context.l10n.auctionDepRefund,
                               value: context.l10n.auctionDepRefundTerms,
+                              onTap: LegalLinks.openTerms,
                             ),
                           ),
                         ],
