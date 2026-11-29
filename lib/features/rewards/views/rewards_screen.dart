@@ -69,7 +69,7 @@ class _RewardsScreenState extends State<RewardsScreen>
                 SizedBox(height: 14.h),
 
                 // ── Referral banner: "Refer now" opens Refer & Earn ─
-                _ReferralBanner(
+                ReferralBanner(
                   offerLine: referralOfferLines(context.l10n, wallet.referralOffer).firstOrNull,
                   onRefer: () => showReferAndEarnSheet(context, wallet),
                 ),
@@ -690,106 +690,6 @@ class _BalanceChip extends StatelessWidget {
                 ), // Column
               ), // Flexible
             ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Referral banner
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _ReferralBanner extends StatelessWidget {
-  final VoidCallback onRefer;
-
-  /// "You both get 500 coins when your friend signs up!" when the admin set rewards; else the generic line.
-  final String? offerLine;
-  const _ReferralBanner({required this.onRefer, this.offerLine});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-      decoration: BoxDecoration(
-        color: AppColors.lightOrange.withOpacity(0.15),
-        borderRadius: BorderRadius.circular(14.r),
-      ),
-      child: Row(
-        children: [
-          Image.asset(
-            AppAssets.subIconGift,
-            width: 40.r,
-            height: 40.r,
-            fit: BoxFit.contain,
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l10n.apprEarnMoreGrowWallet,
-                  style: TextStyle(
-                    fontFamily: 'Montserrat',
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12.sp,
-                    color: AppColors.black,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  offerLine ?? context.l10n.apprInviteMoreFriends,
-                  style: TextStyle(
-                    fontFamily: 'Montserrat',
-                    fontSize: 11.sp,
-                    fontWeight: offerLine != null ? FontWeight.w600 : FontWeight.w400,
-                    color: offerLine != null ? AppColors.primary : AppColors.grey500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 120.w),
-            child: GestureDetector(
-              // Opens Refer & Earn: earnings, referral coin history and the share button.
-              onTap: onRefer,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.primary),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        context.l10n.apprReferNow,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Montserrat',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 4.w),
-                    Icon(
-                      Icons.chevron_right_rounded,
-                      size: 16.r,
-                      color: AppColors.primary,
-                    ),
-                  ],
-                ),
-              ),
-            ),
           ),
         ],
       ),
