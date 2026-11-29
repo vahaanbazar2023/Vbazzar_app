@@ -422,7 +422,8 @@ class _PlanCard extends StatelessWidget {
   }
 
   Color get _borderColor {
-    if (!isSelected) return const Color(0xFFEEEEEE);
+    // Unselected cards sit on a white screen, so the border must be clearly visible.
+    if (!isSelected) return const Color(0xFFD6D6D6);
     switch (plan.name.toLowerCase()) {
       case 'gold':
       case 'elite':
@@ -487,12 +488,12 @@ class _PlanCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: _bgColor,
           borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: _borderColor, width: isSelected ? 2 : 1),
+          border: Border.all(color: _borderColor, width: isSelected ? 2 : 1.2),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
+              color: Colors.black.withValues(alpha: 0.10),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
