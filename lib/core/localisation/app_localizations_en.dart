@@ -3913,7 +3913,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String coreShareReferralText(String url) {
-    return '🚛 Join Vahaan Bazar — India\'s trusted vehicle marketplace!\n\nSign up using my referral link and start buying & selling vehicles:\n\n$url\n\n📱 Available on Android & iOS.';
+    return '🎉 Hey! I\'m using *Vahaan Bazar* to buy & sell vehicles — India\'s trusted vehicle marketplace 🚛\n\n🔥 Live auctions, verified vehicles and great deals, all in one app.\n\n👉 Join with my link:\n$url\n\n📱 Free on Android & iOS';
   }
 
   @override
@@ -7237,5 +7237,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String rwdCoinsCount(String count) {
     return '$count coins';
+  }
+
+  @override
+  String coreShareReferralTextCoins(String coins, String url) {
+    return '🎉 Hey! I\'m using *Vahaan Bazar* to buy & sell vehicles — India\'s trusted vehicle marketplace 🚛\n\n🎁 Sign up with my link and get *$coins reward coins FREE!*\n\n👉 $url\n\n🔥 Live auctions, verified vehicles and great deals, all in one app.\n📱 Free on Android & iOS';
+  }
+
+  @override
+  String rwdBothGetCoins(String count) {
+    return '🎉 You both get $count coins when your friend signs up!';
+  }
+
+  @override
+  String rwdYouAndFriendGet(String you, String friend) {
+    return '🎉 You get $you coins and your friend gets $friend coins on sign-up!';
+  }
+
+  @override
+  String rwdYouGetOnSignup(String count) {
+    return '🎉 You get $count coins when your friend signs up!';
+  }
+
+  @override
+  String rwdFriendGetsOnSignup(String count) {
+    return '🎁 Your friend gets $count coins on sign-up!';
+  }
+
+  @override
+  String rwdPlusPurchasePercent(String percent) {
+    return '💰 Plus $percent% of every plan they buy, as coins — every time!';
   }
 }

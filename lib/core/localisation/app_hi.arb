@@ -1282,7 +1282,7 @@
   "corePasswordMinLength": "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए",
   "coreShareVehicleSubject": "{name} — वाहन बाज़ार",
   "coreShareVehicleSubjectFallback": "वाहन बाज़ार पर यह वाहन देखें",
-  "coreShareReferralText": "🚛 वाहन बाज़ार से जुड़ें — भारत का भरोसेमंद वाहन मार्केटप्लेस!\n\nमेरे रेफरल लिंक से साइन अप करें और वाहन खरीदना-बेचना शुरू करें:\n\n{url}\n\n📱 Android और iOS पर उपलब्ध।",
+  "coreShareReferralText": "🎉 हाय! मैं वाहन खरीदने-बेचने के लिए *वाहन बाज़ार* इस्तेमाल करता हूँ — भारत का भरोसेमंद वाहन मार्केटप्लेस 🚛\n\n🔥 लाइव नीलामी, वेरिफ़ाइड वाहन और शानदार डील, सब एक ऐप में।\n\n👉 मेरे लिंक से जुड़ें:\n{url}\n\n📱 Android और iOS पर मुफ़्त",
   "coreShareReferralSubject": "वाहन बाज़ार से जुड़ें",
   "coreShareVehicleLabel": "वाहन",
   "coreShareYearLine": "वर्ष: {year}",
@@ -2298,5 +2298,11 @@
   "rwdSrcExpiry": "कॉइन की अवधि समाप्त",
   "rwdSrcAdmin": "वाहन बाज़ार से कॉइन",
   "rwdSrcOther": "रिवॉर्ड कॉइन",
-  "rwdCoinsCount": "{count} कॉइन"
+  "rwdCoinsCount": "{count} कॉइन",
+  "coreShareReferralTextCoins": "🎉 हाय! मैं वाहन खरीदने-बेचने के लिए *वाहन बाज़ार* इस्तेमाल करता हूँ — भारत का भरोसेमंद वाहन मार्केटप्लेस 🚛\n\n🎁 मेरे लिंक से साइन अप करें और पाएँ *{coins} रिवॉर्ड कॉइन बिल्कुल मुफ़्त!*\n\n👉 {url}\n\n🔥 लाइव नीलामी, वेरिफ़ाइड वाहन और शानदार डील, सब एक ऐप में।\n📱 Android और iOS पर मुफ़्त",
+  "rwdBothGetCoins": "🎉 आपके दोस्त के साइन अप करते ही आप दोनों को {count} कॉइन मिलेंगे!",
+  "rwdYouAndFriendGet": "🎉 साइन अप पर आपको {you} कॉइन और आपके दोस्त को {friend} कॉइन!",
+  "rwdYouGetOnSignup": "🎉 आपके दोस्त के साइन अप करते ही आपको {count} कॉइन!",
+  "rwdFriendGetsOnSignup": "🎁 साइन अप पर आपके दोस्त को {count} कॉइन!",
+  "rwdPlusPurchasePercent": "💰 साथ ही, वे जब भी प्लान खरीदें, उसका {percent}% आपको कॉइन में — हर बार!"
 }

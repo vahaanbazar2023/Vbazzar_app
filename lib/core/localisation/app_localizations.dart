@@ -7429,7 +7429,7 @@ abstract class AppLocalizations {
   /// No description provided for @coreShareReferralText.
   ///
   /// In en, this message translates to:
-  /// **'🚛 Join Vahaan Bazar — India\'s trusted vehicle marketplace!\n\nSign up using my referral link and start buying & selling vehicles:\n\n{url}\n\n📱 Available on Android & iOS.'**
+  /// **'🎉 Hey! I\'m using *Vahaan Bazar* to buy & sell vehicles — India\'s trusted vehicle marketplace 🚛\n\n🔥 Live auctions, verified vehicles and great deals, all in one app.\n\n👉 Join with my link:\n{url}\n\n📱 Free on Android & iOS'**
   String coreShareReferralText(String url);
 
   /// No description provided for @coreShareReferralSubject.
@@ -13329,6 +13329,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} coins'**
   String rwdCoinsCount(String count);
+
+  /// No description provided for @coreShareReferralTextCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 Hey! I\'m using *Vahaan Bazar* to buy & sell vehicles — India\'s trusted vehicle marketplace 🚛\n\n🎁 Sign up with my link and get *{coins} reward coins FREE!*\n\n👉 {url}\n\n🔥 Live auctions, verified vehicles and great deals, all in one app.\n📱 Free on Android & iOS'**
+  String coreShareReferralTextCoins(String coins, String url);
+
+  /// No description provided for @rwdBothGetCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 You both get {count} coins when your friend signs up!'**
+  String rwdBothGetCoins(String count);
+
+  /// No description provided for @rwdYouAndFriendGet.
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 You get {you} coins and your friend gets {friend} coins on sign-up!'**
+  String rwdYouAndFriendGet(String you, String friend);
+
+  /// No description provided for @rwdYouGetOnSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 You get {count} coins when your friend signs up!'**
+  String rwdYouGetOnSignup(String count);
+
+  /// No description provided for @rwdFriendGetsOnSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'🎁 Your friend gets {count} coins on sign-up!'**
+  String rwdFriendGetsOnSignup(String count);
+
+  /// No description provided for @rwdPlusPurchasePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'💰 Plus {percent}% of every plan they buy, as coins — every time!'**
+  String rwdPlusPurchasePercent(String percent);
 }
 
 class _AppLocalizationsDelegate

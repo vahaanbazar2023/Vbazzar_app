@@ -3918,7 +3918,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String coreShareReferralText(String url) {
-    return '🚛 वाहन बाज़ार से जुड़ें — भारत का भरोसेमंद वाहन मार्केटप्लेस!\n\nमेरे रेफरल लिंक से साइन अप करें और वाहन खरीदना-बेचना शुरू करें:\n\n$url\n\n📱 Android और iOS पर उपलब्ध।';
+    return '🎉 हाय! मैं वाहन खरीदने-बेचने के लिए *वाहन बाज़ार* इस्तेमाल करता हूँ — भारत का भरोसेमंद वाहन मार्केटप्लेस 🚛\n\n🔥 लाइव नीलामी, वेरिफ़ाइड वाहन और शानदार डील, सब एक ऐप में।\n\n👉 मेरे लिंक से जुड़ें:\n$url\n\n📱 Android और iOS पर मुफ़्त';
   }
 
   @override
@@ -7252,5 +7252,35 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String rwdCoinsCount(String count) {
     return '$count कॉइन';
+  }
+
+  @override
+  String coreShareReferralTextCoins(String coins, String url) {
+    return '🎉 हाय! मैं वाहन खरीदने-बेचने के लिए *वाहन बाज़ार* इस्तेमाल करता हूँ — भारत का भरोसेमंद वाहन मार्केटप्लेस 🚛\n\n🎁 मेरे लिंक से साइन अप करें और पाएँ *$coins रिवॉर्ड कॉइन बिल्कुल मुफ़्त!*\n\n👉 $url\n\n🔥 लाइव नीलामी, वेरिफ़ाइड वाहन और शानदार डील, सब एक ऐप में।\n📱 Android और iOS पर मुफ़्त';
+  }
+
+  @override
+  String rwdBothGetCoins(String count) {
+    return '🎉 आपके दोस्त के साइन अप करते ही आप दोनों को $count कॉइन मिलेंगे!';
+  }
+
+  @override
+  String rwdYouAndFriendGet(String you, String friend) {
+    return '🎉 साइन अप पर आपको $you कॉइन और आपके दोस्त को $friend कॉइन!';
+  }
+
+  @override
+  String rwdYouGetOnSignup(String count) {
+    return '🎉 आपके दोस्त के साइन अप करते ही आपको $count कॉइन!';
+  }
+
+  @override
+  String rwdFriendGetsOnSignup(String count) {
+    return '🎁 साइन अप पर आपके दोस्त को $count कॉइन!';
+  }
+
+  @override
+  String rwdPlusPurchasePercent(String percent) {
+    return '💰 साथ ही, वे जब भी प्लान खरीदें, उसका $percent% आपको कॉइन में — हर बार!';
   }
 }
