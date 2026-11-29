@@ -298,10 +298,10 @@ class _SubscriptionPlanBodyState extends State<SubscriptionPlanBody> with _PlanP
         Expanded(
           child: Obx(
             () => ListView.builder(
-              padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
+              padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 8.h),
               itemCount: widget.controller.plans.length,
               itemBuilder: (_, i) => Padding(
-                padding: EdgeInsets.only(bottom: 12.h),
+                padding: EdgeInsets.only(bottom: 8.h),
                 child: Obx(
                   () => widget.subscriptionSource ==
                           SubscriptionTypeCode.auctionDeposit
@@ -475,21 +475,24 @@ class _PlanCard extends StatelessWidget {
     return '${s.substring(0, s.length - 3)},${s.substring(s.length - 3)}';
   }
 
+  // Compact card: four plans fit on one phone screen above Pay Now.
+  // Validity sits under the plan name, so the chips show support / safety / benefit instead of repeating it.
   @override
   Widget build(BuildContext context) {
+    const chipDivider = VerticalDivider(width: 1, thickness: 1, color: Color(0xFFF0F0F0));
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         decoration: BoxDecoration(
           color: _bgColor,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(14.r),
           border: Border.all(color: _borderColor, width: isSelected ? 2 : 1),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 10,
-              offset: const Offset(0, 3),
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -497,36 +500,33 @@ class _PlanCard extends StatelessWidget {
         child: Stack(
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 10.h),
+              // Room for the MOST POPULAR ribbon so it never covers the plan name.
+              padding: EdgeInsets.fromLTRB(10.w, isMostPopular ? 20.h : 8.h, 10.w, 6.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // ── Top: badge + name + price + radio ────────────
+                  // ── Top: badge + name/validity + radio/price ─────
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Image.asset(
-                        _tierAsset,
-                        width: 52.r,
-                        height: 52.r,
-                        fit: BoxFit.contain,
-                      ),
-                      SizedBox(width: 12.w),
+                      Image.asset(_tierAsset, width: 38.r, height: 38.r, fit: BoxFit.contain),
+                      SizedBox(width: 10.w),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(height: 2.h),
                             Text(
                               plan.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontFamily: 'Montserrat',
                                 fontWeight: FontWeight.w600,
-                                fontSize: 18.sp,
+                                fontSize: 16.sp,
+                                height: 1.2,
                                 color: AppColors.black,
                               ),
                             ),
-                            SizedBox(height: 2.h),
                             Text(
                               plan.featDescription.isNotEmpty
                                   ? plan.featDescription
@@ -542,182 +542,96 @@ class _PlanCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(width: 4.w),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                      SizedBox(width: 6.w),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
                         children: [
-                          if (isSelected)
-                            Container(
-                              width: 24.r,
-                              height: 24.r,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: AppColors.primary,
-                              ),
-                              child: Icon(
-                                Icons.check_rounded,
-                                color: Colors.white,
-                                size: 14.r,
-                              ),
-                            )
-                          else
-                            Container(
-                              width: 24.r,
-                              height: 24.r,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: AppColors.grey300,
-                                  width: 1.5,
-                                ),
-                              ),
+                          Text(
+                            '₹${_fmt(plan.price)}',
+                            style: TextStyle(
+                              fontFamily: 'Montserrat',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 18.sp,
+                              color: AppColors.black,
                             ),
-                          SizedBox(height: 6.h),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.baseline,
-                            textBaseline: TextBaseline.alphabetic,
-                            children: [
-                              Text(
-                                '₹${_fmt(plan.price)}',
-                                style: TextStyle(
-                                  fontFamily: 'Montserrat',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 20.sp,
-                                  color: AppColors.black,
-                                ),
-                              ),
-                              SizedBox(width: 5.w),
-                              Text(
-                                '₹$_originalPrice',
-                                style: TextStyle(
-                                  fontFamily: 'Montserrat',
-                                  fontSize: 12.sp,
-                                  color: AppColors.grey400,
-                                  decoration: TextDecoration.lineThrough,
-                                  decorationColor: AppColors.grey400,
-                                ),
-                              ),
-                            ],
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            '₹$_originalPrice',
+                            style: TextStyle(
+                              fontFamily: 'Montserrat',
+                              fontSize: 11.sp,
+                              color: AppColors.grey400,
+                              decoration: TextDecoration.lineThrough,
+                              decorationColor: AppColors.grey400,
+                            ),
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                  SizedBox(height: 6.h),
-                  // ── Support row ───────────────────────────────────
-                  Row(
-                    children: [
-                      _supportIconUrl != null && _supportIconUrl!.isNotEmpty
-                          ? Image.network(
-                              _supportIconUrl!,
-                              width: 18.r,
-                              height: 18.r,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => Image.asset(
-                                _supportIcon,
-                                width: 18.r,
-                                height: 18.r,
-                                fit: BoxFit.contain,
+                      SizedBox(width: 8.w),
+                      Container(
+                        width: 20.r,
+                        height: 20.r,
+                        decoration: isSelected
+                            ? const BoxDecoration(shape: BoxShape.circle, color: AppColors.primary)
+                            : BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: AppColors.grey300, width: 1.5),
                               ),
-                            )
-                          : Image.asset(
-                              _supportIcon,
-                              width: 18.r,
-                              height: 18.r,
-                              fit: BoxFit.contain,
-                            ),
-                      SizedBox(width: 6.w),
-                      Expanded(
-                        child: Text(
-                          _supportLabel(context),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Montserrat',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
+                        child: isSelected ? Icon(Icons.check_rounded, color: Colors.white, size: 13.r) : null,
                       ),
                     ],
                   ),
                   SizedBox(height: 6.h),
                   const Divider(height: 1, color: Color(0xFFF0F0F0)),
-                  SizedBox(height: 6.h),
+                  SizedBox(height: 2.h),
                   // ── Feature chips ─────────────────────────────────
                   IntrinsicHeight(
-                    child: _isBidLimit
-                        ? Row(
-                            children: [
-                              Expanded(
-                                child: _FeatureChip(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _isBidLimit
+                              ? _FeatureChip(
                                   icon: AppAssets.bidPng,
                                   iconUrl: plan.iconUrlBenefit,
-                                  label:
-                                      plan.benefitLabel ??
-                                      context.l10n.profSubBidLimit,
+                                  label: plan.benefitLabel ?? context.l10n.profSubBidLimit,
                                   value: plan.metricLabel,
+                                )
+                              : _FeatureChip(
+                                  icon: _supportIcon,
+                                  iconUrl: _supportIconUrl,
+                                  label: '',
+                                  value: _supportLabel(context),
                                 ),
-                              ),
-                              VerticalDivider(
-                                width: 1,
-                                thickness: 1,
-                                color: const Color(0xFFF0F0F0),
-                              ),
-                              Expanded(
-                                child: _FeatureChip(
-                                  icon: AppAssets.subIconShield2,
-                                  iconUrl: plan.iconUrlShield,
-                                  label: context.l10n.profSubSecureTrusted,
-                                  value: context.l10n.profSubHundredSafe,
-                                ),
-                              ),
-                            ],
-                          )
-                        : Row(
-                            children: [
-                              Expanded(
-                                child: _FeatureChip(
-                                  icon: AppAssets.calendarPng,
-                                  iconUrl: plan.iconUrlCalendar,
-                                  label: context.l10n.profSubValidityLabel,
-                                  value: plan.metricLabel,
-                                ),
-                              ),
-                              VerticalDivider(
-                                width: 1,
-                                thickness: 1,
-                                color: const Color(0xFFF0F0F0),
-                              ),
-                              Expanded(
-                                child: _FeatureChip(
-                                  icon: AppAssets.subIconShield2,
-                                  iconUrl: plan.iconUrlShield,
-                                  label: context.l10n.profSubSecureTrusted,
-                                  value: context.l10n.profSubHundredSafe,
-                                ),
-                              ),
-                              VerticalDivider(
-                                width: 1,
-                                thickness: 1,
-                                color: const Color(0xFFF0F0F0),
-                              ),
-                              Expanded(
-                                child: _FeatureChip(
-                                  icon: AppAssets.subIconStar,
-                                  iconUrl: plan.iconUrlBenefit,
-                                  label: PlanCardLabels.benefit(
-                                    context.l10n,
-                                    plan,
-                                    mostPopular: isMostPopular,
-                                  ),
-                                  value: _badgeLabel(context),
-                                ),
-                              ),
-                            ],
+                        ),
+                        chipDivider,
+                        Expanded(
+                          child: _FeatureChip(
+                            icon: AppAssets.subIconShield2,
+                            iconUrl: plan.iconUrlShield,
+                            label: context.l10n.profSubSecureTrusted,
+                            value: context.l10n.profSubHundredSafe,
                           ),
+                        ),
+                        if (!_isBidLimit) ...[
+                          chipDivider,
+                          Expanded(
+                            child: _FeatureChip(
+                              icon: AppAssets.subIconStar,
+                              iconUrl: plan.iconUrlBenefit,
+                              label: PlanCardLabels.benefit(
+                                context.l10n,
+                                plan,
+                                mostPopular: isMostPopular,
+                              ),
+                              value: _badgeLabel(context),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -728,16 +642,13 @@ class _PlanCard extends StatelessWidget {
                 top: 0,
                 left: 0,
                 child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 5.h,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       colors: [Color(0xFFE6A817), Color(0xFFB8730A)],
                     ),
                     borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(14),
+                      topLeft: Radius.circular(12),
                       bottomRight: Radius.circular(10),
                     ),
                   ),
@@ -779,27 +690,27 @@ class _FeatureChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 3.h),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           iconUrl != null && iconUrl!.isNotEmpty
               ? Image.network(
                   iconUrl!,
-                  width: 18.r,
-                  height: 18.r,
+                  width: 16.r,
+                  height: 16.r,
                   fit: BoxFit.contain,
                   errorBuilder: (_, __, ___) => Image.asset(
                     icon,
-                    width: 18.r,
-                    height: 18.r,
+                    width: 16.r,
+                    height: 16.r,
                     fit: BoxFit.contain,
                   ),
                 )
               : Image.asset(
                   icon,
-                  width: 18.r,
-                  height: 18.r,
+                  width: 16.r,
+                  height: 16.r,
                   fit: BoxFit.contain,
                 ),
           SizedBox(width: 5.w),
@@ -816,7 +727,7 @@ class _FeatureChip extends StatelessWidget {
                       fontSize: 9.sp,
                       color: AppColors.grey400,
                     ),
-                    maxLines: 2,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 Text(
