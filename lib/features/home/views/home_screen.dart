@@ -14,6 +14,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/design_system/molecules/custom_search_bar.dart';
+import '../../../core/design_system/molecules/retrying_network_image.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/storage/secure_storage_service.dart';
 import '../../../core/storage/storage_keys.dart';
@@ -1477,15 +1478,10 @@ class _AdBanner extends StatelessWidget {
           child: SizedBox(
             height: 160.h,
             width: double.maxFinite,
+            // Shimmer while loading, and retries by itself if the download fails (it used to stay empty
+            // until a pull-to-refresh).
             child: ad.bannerImageUrl.isNotEmpty
-                ? Image.network(
-                    ad.bannerImageUrl,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                    loadingBuilder: (_, child, progress) =>
-                        progress == null ? child : const SizedBox.shrink(),
-                  )
+                ? RetryingNetworkImage(url: ad.bannerImageUrl)
                 : const SizedBox.shrink(),
           ),
         ),
