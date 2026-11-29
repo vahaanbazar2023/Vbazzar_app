@@ -7361,4 +7361,8 @@ class AppLocalizationsMl extends AppLocalizations {
   String rwdPlusPurchasePercent(String percent) {
     return '💰 കൂടാതെ, അവർ വാങ്ങുന്ന ഓരോ പ്ലാനിന്റെയും $percent% നിങ്ങൾക്ക് കോയിനുകളായി — ഓരോ തവണയും!';
   }
+
+  @override
+  String get authReferralExistingUser =>
+      'നിങ്ങൾ ഇതിനകം വാഹൻ ബസാറിൽ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്, അതിനാൽ റഫറൽ കോഡ് പ്രയോഗിക്കാനാകില്ല. റഫറൽ കോഡുകൾ പുതിയ ഉപയോക്താക്കൾക്ക് മാത്രം.';
 }

@@ -7268,4 +7268,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String rwdPlusPurchasePercent(String percent) {
     return '💰 Plus $percent% of every plan they buy, as coins — every time!';
   }
+
+  @override
+  String get authReferralExistingUser =>
+      'You\'re already registered on Vahaan Bazar, so the referral code can\'t be applied. Referral codes are for new users only.';
 }

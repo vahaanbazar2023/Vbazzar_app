@@ -7354,4 +7354,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String rwdPlusPurchasePercent(String percent) {
     return '💰 అదనంగా, వారు కొనే ప్రతి ప్లాన్‌లో $percent% మీకు కాయిన్స్‌గా — ప్రతిసారీ!';
   }
+
+  @override
+  String get authReferralExistingUser =>
+      'మీరు ఇప్పటికే వాహన్ బజార్‌లో నమోదై ఉన్నారు, కాబట్టి రిఫరల్ కోడ్ వర్తించదు. రిఫరల్ కోడ్‌లు కొత్త యూజర్లకు మాత్రమే.';
 }
