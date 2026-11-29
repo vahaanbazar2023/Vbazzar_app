@@ -7172,4 +7172,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tourApprDetailBookBody =>
       'Pay the booking amount to reserve this vehicle for yourself.';
+
+  @override
+  String get rwdReferralEarnings => 'Your referral earnings';
+
+  @override
+  String get rwdFriendsReferred => 'Friends referred';
+
+  @override
+  String get rwdSignupBonus => 'Sign-up bonus';
+
+  @override
+  String get rwdFromFriendsPayments => 'From friends\' payments';
+
+  @override
+  String get rwdTotalCoinsEarned => 'Total coins earned';
+
+  @override
+  String get rwdCoinHistory => 'Coin history';
+
+  @override
+  String get rwdNoCoinsYet => 'No coins yet. Invite friends to start earning.';
+
+  @override
+  String get rwdShareInvite => 'Share invite';
+
+  @override
+  String get rwdReferSheetTitle => 'Refer & Earn';
+
+  @override
+  String get rwdReferSheetBody =>
+      'Invite friends to Vahaan Bazar. You earn coins when they sign up and every time they pay for a plan.';
+
+  @override
+  String get rwdYourReferralCoins => 'Your referral coins';
+
+  @override
+  String get rwdSrcReferralSignup => 'Referral sign-up bonus';
+
+  @override
+  String get rwdSrcReferralBonus => 'Friend\'s payment bonus';
+
+  @override
+  String get rwdSrcPurchase => 'Purchase reward';
+
+  @override
+  String get rwdSrcPromotional => 'Promotional coins';
+
+  @override
+  String get rwdSrcFestival => 'Festival bonus';
+
+  @override
+  String get rwdSrcConversion => 'Converted to wallet';
+
+  @override
+  String get rwdSrcExpiry => 'Coins expired';
+
+  @override
+  String get rwdSrcAdmin => 'Coins from Vahaan Bazar';
+
+  @override
+  String get rwdSrcOther => 'Reward coins';
+
+  @override
+  String rwdCoinsCount(String count) {
+    return '$count coins';
+  }
 }

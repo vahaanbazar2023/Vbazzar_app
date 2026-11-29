@@ -3076,5 +3076,33 @@
   "tourApprDetailInspectTitle": "Request inspection",
   "tourApprDetailInspectBody": "Ask for an inspection to check the vehicle's condition before you book.",
   "tourApprDetailBookTitle": "Book this vehicle",
-  "tourApprDetailBookBody": "Pay the booking amount to reserve this vehicle for yourself."
+  "tourApprDetailBookBody": "Pay the booking amount to reserve this vehicle for yourself.",
+  "rwdReferralEarnings": "Your referral earnings",
+  "rwdFriendsReferred": "Friends referred",
+  "rwdSignupBonus": "Sign-up bonus",
+  "rwdFromFriendsPayments": "From friends' payments",
+  "rwdTotalCoinsEarned": "Total coins earned",
+  "rwdCoinHistory": "Coin history",
+  "rwdNoCoinsYet": "No coins yet. Invite friends to start earning.",
+  "rwdShareInvite": "Share invite",
+  "rwdReferSheetTitle": "Refer & Earn",
+  "rwdReferSheetBody": "Invite friends to Vahaan Bazar. You earn coins when they sign up and every time they pay for a plan.",
+  "rwdYourReferralCoins": "Your referral coins",
+  "rwdSrcReferralSignup": "Referral sign-up bonus",
+  "rwdSrcReferralBonus": "Friend's payment bonus",
+  "rwdSrcPurchase": "Purchase reward",
+  "rwdSrcPromotional": "Promotional coins",
+  "rwdSrcFestival": "Festival bonus",
+  "rwdSrcConversion": "Converted to wallet",
+  "rwdSrcExpiry": "Coins expired",
+  "rwdSrcAdmin": "Coins from Vahaan Bazar",
+  "rwdSrcOther": "Reward coins",
+  "rwdCoinsCount": "{count} coins",
+  "@rwdCoinsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }
