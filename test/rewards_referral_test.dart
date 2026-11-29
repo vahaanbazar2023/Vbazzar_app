@@ -19,6 +19,7 @@ Map<String, dynamic> dashboardJson({bool split = true}) => {
         if (split) 'signup_coins_earned': '1500.00',
         if (split) 'purchase_coins_earned': '99.00',
       },
+      'referral_offer': {'enabled': true, 'signup_coins_referrer': 500, 'signup_coins_referred': 500, 'purchase_percent': 5},
       'coin_transactions': [
         {'transaction_type': 'credit', 'source': 'referral_bonus', 'amount': '99.00', 'friend_name': 'Megha',
          'inserted_at': '2026-11-29T10:15:00'},
@@ -85,6 +86,38 @@ void main() {
     expect(find.text('Converted to wallet'), findsNothing); // not a referral coin
     expect(find.text("Friend's payment bonus"), findsOneWidget);
     expect(find.text('Share invite'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('offer lines: both get N coins, or each side, plus the % on payments', (tester) async {
+    late AppLocalizations l10n;
+    await tester.pumpWidget(app(Builder(builder: (c) { l10n = AppLocalizations.of(c)!; return const SizedBox(); })));
+    List<String> lines(Map<String, dynamic> j) => referralOfferLines(l10n, ReferralOffer.fromJson(j));
+    expect(lines({'enabled': true, 'signup_coins_referrer': 500, 'signup_coins_referred': 500, 'purchase_percent': 5}), [
+      '🎉 You both get 500 coins when your friend signs up!',
+      '💰 Plus 5% of every plan they buy, as coins — every time!',
+    ]);
+    expect(lines({'enabled': true, 'signup_coins_referrer': 1000, 'signup_coins_referred': 250, 'purchase_percent': 0}),
+        ['🎉 You get 1,000 coins and your friend gets 250 coins on sign-up!']);
+    expect(lines({'enabled': true, 'signup_coins_referrer': 0, 'signup_coins_referred': 300, 'purchase_percent': 2.5}),
+        ['🎁 Your friend gets 300 coins on sign-up!', '💰 Plus 2.50% of every plan they buy, as coins — every time!']);
+    expect(lines({'enabled': false, 'signup_coins_referrer': 500, 'signup_coins_referred': 500}), isEmpty);
+    expect(referralOfferLines(l10n, null), isEmpty); // older backend
+  });
+
+  testWidgets('invite message names the coins the friend gets', (tester) async {
+    late AppLocalizations l10n;
+    await tester.pumpWidget(app(Builder(builder: (c) { l10n = AppLocalizations.of(c)!; return const SizedBox(); })));
+    final msg = l10n.coreShareReferralTextCoins('500', 'https://www.vahaanbazar.com/open/referral?ref=VB1');
+    expect(msg, contains('get *500 reward coins FREE!*'));
+    expect(msg, contains('https://www.vahaanbazar.com/open/referral?ref=VB1'));
+    expect(l10n.coreShareReferralText('U'), contains('Join with my link'));
+  });
+
+  testWidgets('Refer & Earn sheet shows the offer box', (tester) async {
+    await tester.pumpWidget(app(ReferAndEarnSheet(wallet: WalletDashboardData.fromJson(dashboardJson()))));
+    expect(find.text('🎉 You both get 500 coins when your friend signs up!'), findsOneWidget);
+    expect(find.text('💰 Plus 5% of every plan they buy, as coins — every time!'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -39,6 +39,9 @@ class WalletDashboardData {
   final List<CoinTransaction> coinTransactions;
   final WalletReferralStats referralStats;
 
+  /// What referring pays now (admin settings); null on an older backend.
+  final ReferralOffer? referralOffer;
+
   const WalletDashboardData({
     required this.myReferralCode,
     this.walletBalance = 0.0,
@@ -46,6 +49,7 @@ class WalletDashboardData {
     required this.transactions,
     this.coinTransactions = const [],
     required this.referralStats,
+    this.referralOffer,
   });
 
   factory WalletDashboardData.fromJson(Map<String, dynamic> json) {
@@ -68,6 +72,9 @@ class WalletDashboardData {
               json['referral_stats'] as Map<String, dynamic>,
             )
           : const WalletReferralStats(),
+      referralOffer: json['referral_offer'] is Map<String, dynamic>
+          ? ReferralOffer.fromJson(json['referral_offer'] as Map<String, dynamic>)
+          : null,
     );
   }
 
@@ -122,6 +129,35 @@ class WalletReferralStats {
       purchaseCoinsEarned: double.tryParse(
         json['purchase_coins_earned']?.toString() ?? '',
       ),
+    );
+  }
+}
+
+/// Wallet dashboard `referral_offer`: coins on a friend's sign-up (to the referrer and to the friend) and the
+/// referrer's % of every payment the friend makes. All 0 when Refer & Earn is off.
+class ReferralOffer {
+  final bool enabled;
+  final double signupCoinsReferrer;
+  final double signupCoinsReferred;
+  final double purchasePercent;
+
+  const ReferralOffer({
+    this.enabled = false,
+    this.signupCoinsReferrer = 0,
+    this.signupCoinsReferred = 0,
+    this.purchasePercent = 0,
+  });
+
+  bool get hasAnything =>
+      enabled && (signupCoinsReferrer > 0 || signupCoinsReferred > 0 || purchasePercent > 0);
+
+  factory ReferralOffer.fromJson(Map<String, dynamic> json) {
+    double n(String k) => double.tryParse(json[k]?.toString() ?? '') ?? 0;
+    return ReferralOffer(
+      enabled: json['enabled'] == true,
+      signupCoinsReferrer: n('signup_coins_referrer'),
+      signupCoinsReferred: n('signup_coins_referred'),
+      purchasePercent: n('purchase_percent'),
     );
   }
 }

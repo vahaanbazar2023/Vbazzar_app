@@ -42,6 +42,62 @@ String coinSourceLabel(AppLocalizations l10n, String source) {
   }
 }
 
+/// "You both get 500 coins when your friend signs up!" (+ "Plus 5% of every plan they buy …"), from the admin settings.
+List<String> referralOfferLines(AppLocalizations l10n, ReferralOffer? offer) {
+  if (offer == null || !offer.hasAnything) return const [];
+  final me = offer.signupCoinsReferrer, friend = offer.signupCoinsReferred;
+  return [
+    if (me > 0 && me == friend)
+      l10n.rwdBothGetCoins(_coins(me))
+    else if (me > 0 && friend > 0)
+      l10n.rwdYouAndFriendGet(_coins(me), _coins(friend))
+    else if (me > 0)
+      l10n.rwdYouGetOnSignup(_coins(me))
+    else if (friend > 0)
+      l10n.rwdFriendGetsOnSignup(_coins(friend)),
+    if (offer.purchasePercent > 0) l10n.rwdPlusPurchasePercent(_coins(offer.purchasePercent)),
+  ];
+}
+
+/// Highlighted offer box at the top of Refer & Earn.
+class ReferralOfferBox extends StatelessWidget {
+  final ReferralOffer? offer;
+  const ReferralOfferBox({super.key, required this.offer});
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = referralOfferLines(context.l10n, offer);
+    if (lines.isEmpty) return const SizedBox.shrink();
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [Color(0xFFFFF4DC), Color(0xFFFFE6E6)]),
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: const Color(0xFFF2C46D)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < lines.length; i++) ...[
+            if (i > 0) SizedBox(height: 6.h),
+            Text(
+              lines[i],
+              style: TextStyle(
+                fontFamily: 'Montserrat',
+                fontWeight: i == 0 ? FontWeight.w700 : FontWeight.w600,
+                fontSize: i == 0 ? 14.sp : 12.sp,
+                height: 1.3,
+                color: i == 0 ? AppColors.black : AppColors.textPrimary,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 /// Friends referred + coins from their sign-ups, coins from their payments and the total.
 class ReferralEarningsCard extends StatelessWidget {
   final WalletReferralStats stats;
@@ -238,9 +294,13 @@ class CoinHistoryList extends StatelessWidget {
 }
 
 /// Shares the user's referral link (or copies the code when sharing is unavailable).
-Future<void> shareReferralInvite(BuildContext context, String referralCode) async {
+Future<void> shareReferralInvite(BuildContext context, String referralCode, {ReferralOffer? offer}) async {
   if (Get.isRegistered<ShareService>()) {
-    await ShareService.to.shareReferral(referralCode: referralCode);
+    // The invite tells the friend what they get on sign-up, when there is something.
+    await ShareService.to.shareReferral(
+      referralCode: referralCode,
+      friendCoins: (offer?.enabled ?? false) ? offer!.signupCoinsReferred : null,
+    );
   } else if (referralCode.isNotEmpty) {
     await Clipboard.setData(ClipboardData(text: referralCode));
     if (context.mounted) {
@@ -313,6 +373,8 @@ class ReferAndEarnSheet extends StatelessWidget {
                       ],
                     ),
                     SizedBox(height: 14.h),
+                    ReferralOfferBox(offer: wallet.referralOffer),
+                    if (referralOfferLines(l10n, wallet.referralOffer).isNotEmpty) SizedBox(height: 12.h),
                     ReferralEarningsCard(stats: wallet.referralStats),
                     SizedBox(height: 16.h),
                     Text(
@@ -337,7 +399,7 @@ class ReferAndEarnSheet extends StatelessWidget {
                     side: BorderSide.none,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
                   ),
-                  onPressed: () => shareReferralInvite(context, wallet.myReferralCode),
+                  onPressed: () => shareReferralInvite(context, wallet.myReferralCode, offer: wallet.referralOffer),
                   icon: Icon(Icons.share_rounded, size: 18.r),
                   label: Text(
                     l10n.rwdShareInvite,
