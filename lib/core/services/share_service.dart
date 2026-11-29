@@ -167,7 +167,8 @@ class ShareService extends GetxService {
 
   // ── Share referral link ────────────────────────────────────────
 
-  Future<void> shareReferral({String? referralCode}) async {
+  /// [friendCoins]: coins the friend gets on sign-up (admin setting); when > 0 the invite says so.
+  Future<void> shareReferral({String? referralCode, double? friendCoins}) async {
     String shareUrl;
 
     try {
@@ -190,8 +191,14 @@ class ShareService extends GetxService {
       shareUrl = await _localLink('referral', null, ref: referralCode);
     }
 
+    final coins = friendCoins ?? 0;
     await Share.share(
-      appL10n.coreShareReferralText(shareUrl),
+      coins > 0
+          ? appL10n.coreShareReferralTextCoins(
+              coins == coins.roundToDouble() ? coins.round().toString() : coins.toStringAsFixed(2),
+              shareUrl,
+            )
+          : appL10n.coreShareReferralText(shareUrl),
       subject: appL10n.coreShareReferralSubject,
     );
   }

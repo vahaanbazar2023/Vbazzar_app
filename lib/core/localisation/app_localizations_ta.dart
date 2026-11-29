@@ -3970,7 +3970,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String coreShareReferralText(String url) {
-    return '🚛 வாஹன் பசாரில் இணையுங்கள் — இந்தியாவின் நம்பகமான வாகனச் சந்தை!\n\nஎன் பரிந்துரை இணைப்பைப் பயன்படுத்திப் பதிவு செய்து வாகனங்களை வாங்கவும் விற்கவும் தொடங்குங்கள்:\n\n$url\n\n📱 Android & iOS இல் கிடைக்கிறது.';
+    return '🎉 ஹாய்! வாகனங்களை வாங்கவும் விற்கவும் நான் *வாகன் பஜார்* பயன்படுத்துகிறேன் — இந்தியாவின் நம்பகமான வாகனச் சந்தை 🚛\n\n🔥 நேரடி ஏலங்கள், சரிபார்க்கப்பட்ட வாகனங்கள், சிறந்த டீல்கள் — எல்லாம் ஒரே ஆப்பில்.\n\n👉 என் இணைப்பில் சேருங்கள்:\n$url\n\n📱 Android & iOS இல் இலவசம்';
   }
 
   @override
@@ -7374,5 +7374,35 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String rwdCoinsCount(String count) {
     return '$count நாணயங்கள்';
+  }
+
+  @override
+  String coreShareReferralTextCoins(String coins, String url) {
+    return '🎉 ஹாய்! வாகனங்களை வாங்கவும் விற்கவும் நான் *வாகன் பஜார்* பயன்படுத்துகிறேன் — இந்தியாவின் நம்பகமான வாகனச் சந்தை 🚛\n\n🎁 என் இணைப்பில் பதிவு செய்து *$coins வெகுமதி நாணயங்களை இலவசமாகப்* பெறுங்கள்!\n\n👉 $url\n\n🔥 நேரடி ஏலங்கள், சரிபார்க்கப்பட்ட வாகனங்கள், சிறந்த டீல்கள் — எல்லாம் ஒரே ஆப்பில்.\n📱 Android & iOS இல் இலவசம்';
+  }
+
+  @override
+  String rwdBothGetCoins(String count) {
+    return '🎉 உங்கள் நண்பர் பதிவு செய்தவுடன் நீங்கள் இருவருக்கும் $count நாணயங்கள்!';
+  }
+
+  @override
+  String rwdYouAndFriendGet(String you, String friend) {
+    return '🎉 பதிவின் போது உங்களுக்கு $you நாணயங்கள், உங்கள் நண்பருக்கு $friend நாணயங்கள்!';
+  }
+
+  @override
+  String rwdYouGetOnSignup(String count) {
+    return '🎉 உங்கள் நண்பர் பதிவு செய்தவுடன் உங்களுக்கு $count நாணயங்கள்!';
+  }
+
+  @override
+  String rwdFriendGetsOnSignup(String count) {
+    return '🎁 பதிவின் போது உங்கள் நண்பருக்கு $count நாணயங்கள்!';
+  }
+
+  @override
+  String rwdPlusPurchasePercent(String percent) {
+    return '💰 கூடவே, அவர்கள் வாங்கும் ஒவ்வொரு திட்டத்திலும் $percent% உங்களுக்கு நாணயங்களாக — ஒவ்வொரு முறையும்!';
   }
 }
