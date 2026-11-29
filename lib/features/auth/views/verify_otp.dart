@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -36,7 +37,6 @@ class VerifyOTP extends GetView<AuthController> {
 
   @override
   Widget build(BuildContext context) {
-    final focusNode = FocusNode();
 
     // ── Pin themes ────────────────────────────────────────────────
     final defaultPinTheme = PinTheme(
@@ -199,9 +199,16 @@ class VerifyOTP extends GetView<AuthController> {
                           // Pinput
                           Pinput(
                             controller: controller.otpController,
-                            focusNode: focusNode,
+                            focusNode: controller.otpFocusNode,
                             length: 6,
-                            smsRetriever: const _SmsRetrieverImpl(),
+                            // Opens with the keyboard up, so iOS can offer the code from Messages above it.
+                            autofocus: true,
+                            // iOS: the keyboard's "From Messages" suggestion fills the field.
+                            autofillHints: const [AutofillHints.oneTimeCode],
+                            // Android: the SMS User Consent API reads the code (iOS has no such API).
+                            smsRetriever: defaultTargetPlatform == TargetPlatform.android
+                                ? const _SmsRetrieverImpl()
+                                : null,
                             defaultPinTheme: defaultPinTheme,
                             focusedPinTheme: focusedPinTheme,
                             submittedPinTheme: submittedPinTheme,

@@ -33,6 +33,10 @@ class AuthController extends GetxController {
   // ── Text controllers ──────────────────────────────────────────
   final phoneController = TextEditingController();
   final otpController = TextEditingController();
+
+  /// One focus node for the OTP field for the screen's whole life. Made in build(), it was replaced on every rebuild
+  /// (the keyboard opening is one), and iOS lost the field it was filling the SMS code into.
+  final otpFocusNode = FocusNode();
   final referralController = TextEditingController();
 
   // Password sign-in and password reset
@@ -249,6 +253,7 @@ class AuthController extends GetxController {
 
     phoneController.dispose();
     otpController.dispose();
+    otpFocusNode.dispose();
     referralController.dispose();
     firstNameController.dispose();
     lastNameController.dispose();
