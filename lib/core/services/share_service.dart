@@ -1,4 +1,8 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../network/network_service.dart';
@@ -19,6 +23,11 @@ import '../extensions/context_extensions.dart';
 /// the app; without the app the website sends Android to the Play Store, iOS to the
 /// App Store and desktop to the web page. Links shared from the website have no
 /// /open prefix and stay in the browser.
+///
+/// Every vehicle / auction share carries the vehicle's first photo: the backend
+/// returns it as `image_url` (or the screen passes it), and it is attached to
+/// the share sheet with the text. The link's preview (og:image on WhatsApp etc.)
+/// shows the same photo.
 class ShareService extends GetxService {
   static ShareService get to => Get.find();
 
@@ -43,6 +52,7 @@ class ShareService extends GetxService {
     );
 
     String shareUrl;
+    String? image = imageUrl;
 
     try {
       final resp = await NetworkService.to.post(
@@ -57,6 +67,7 @@ class ShareService extends GetxService {
       );
 
       shareUrl = _extractUrl(resp.data);
+      image = _nonEmpty(image) ?? _extractField(resp.data, 'image_url');
       LoggerService.to.info('[ShareService] Vehicle link generated: $shareUrl');
     } catch (e) {
       LoggerService.to.error('[ShareService] generate-link failed: $e');
@@ -71,11 +82,13 @@ class ShareService extends GetxService {
       url: shareUrl,
     );
 
-    await Share.share(
-      text,
+    await _shareWithImage(
+      text: text,
       subject: displayName.isNotEmpty
           ? appL10n.coreShareVehicleSubject(displayName)
           : appL10n.coreShareVehicleSubjectFallback,
+      imageUrl: image,
+      fileStem: sbVehicleId,
     );
   }
 
@@ -90,9 +103,15 @@ class ShareService extends GetxService {
     'auction_vehicle': 'auction-vehicle',
   };
 
-  /// Asks the backend for a link carrying the sharer's referral code. If the
-  /// API is unreachable, builds the same URL locally so sharing still works.
-  Future<String> _linkFor(String contentType, String contentId) async {
+  /// Asks the backend for a link carrying the sharer's referral code, plus the
+  /// content's first photo (`image_url`). If the API is unreachable, builds the
+  /// same URL locally so sharing still works (the screen's own photo, if any,
+  /// is still attached).
+  Future<({String url, String? imageUrl})> _linkFor(
+    String contentType,
+    String contentId, {
+    String? imageUrl,
+  }) async {
     try {
       final resp = await NetworkService.to.post(
         ApiEndpoints.generateShareLink,
@@ -100,14 +119,23 @@ class ShareService extends GetxService {
           'content_type': contentType,
           'content_id': contentId,
           'platform': 'app',
+          if (_nonEmpty(imageUrl) != null) 'image_url': imageUrl,
         },
       );
       final url = _extractUrl(resp.data);
-      if (url.isNotEmpty) return url;
+      if (url.isNotEmpty) {
+        return (
+          url: url,
+          imageUrl: _nonEmpty(imageUrl) ?? _extractField(resp.data, 'image_url'),
+        );
+      }
     } catch (e) {
       LoggerService.to.error('[ShareService] generate-link($contentType) failed: $e');
     }
-    return _localLink(_sitePaths[contentType] ?? 'vehicle', contentId);
+    return (
+      url: await _localLink(_sitePaths[contentType] ?? 'vehicle', contentId),
+      imageUrl: _nonEmpty(imageUrl),
+    );
   }
 
   /// App link built on the device when the API can't be reached.
@@ -123,8 +151,10 @@ class ShareService extends GetxService {
     String? name,
     int? year,
     double? price,
+    String? imageUrl,
   }) async {
-    final url = await _linkFor('approved_vehicle', approvedVehicleId);
+    final link = await _linkFor('approved_vehicle', approvedVehicleId, imageUrl: imageUrl);
+    final url = link.url;
     final title = (name ?? '').trim().isNotEmpty ? name!.trim() : 'Approved vehicle';
     final lines = <String>[
       '🚛 *$title*',
@@ -133,7 +163,12 @@ class ShareService extends GetxService {
       '',
       'Check out this approved vehicle on Vahaan Bazar:\n$url',
     ];
-    await Share.share(lines.join('\n'), subject: title);
+    await _shareWithImage(
+      text: lines.join('\n'),
+      subject: title,
+      imageUrl: link.imageUrl,
+      fileStem: approvedVehicleId,
+    );
   }
 
   /// [auctionType]: live_auction | upcoming_auction | closed_auction
@@ -142,11 +177,13 @@ class ShareService extends GetxService {
     String auctionType = 'live_auction',
     String? title,
   }) async {
-    final url = await _linkFor(auctionType, auctionId);
+    final link = await _linkFor(auctionType, auctionId);
     final name = (title ?? '').trim().isNotEmpty ? title!.trim() : 'Auction $auctionId';
-    await Share.share(
-      '🔨 *$name*\n\nJoin this auction on Vahaan Bazar:\n$url',
+    await _shareWithImage(
+      text: '🔨 *$name*\n\nJoin this auction on Vahaan Bazar:\n${link.url}',
       subject: name,
+      imageUrl: link.imageUrl,
+      fileStem: auctionId,
     );
   }
 
@@ -154,14 +191,17 @@ class ShareService extends GetxService {
     required String vehicleId,
     String? name,
     String? auctionId,
+    String? imageUrl,
   }) async {
-    final url = await _linkFor('auction_vehicle', vehicleId);
+    final link = await _linkFor('auction_vehicle', vehicleId, imageUrl: imageUrl);
     final title = (name ?? '').trim().isNotEmpty ? name!.trim() : 'Auction vehicle';
-    await Share.share(
-      '🚛 *$title*'
-      '${(auctionId ?? '').isNotEmpty ? '\n🔨 Auction: $auctionId' : ''}'
-      '\n\nSee this vehicle on Vahaan Bazar:\n$url',
+    await _shareWithImage(
+      text: '🚛 *$title*'
+          '${(auctionId ?? '').isNotEmpty ? '\n🔨 Auction: $auctionId' : ''}'
+          '\n\nSee this vehicle on Vahaan Bazar:\n${link.url}',
       subject: title,
+      imageUrl: link.imageUrl,
+      fileStem: vehicleId,
     );
   }
 
@@ -197,6 +237,85 @@ class ShareService extends GetxService {
   }
 
   // ── Helpers ────────────────────────────────────────────────────
+
+  static const _maxImageBytes = 8 * 1024 * 1024;
+
+  /// Opens the share sheet with the vehicle's first photo attached and [text]
+  /// as its caption. Falls back to text only when there is no photo or it
+  /// can't be downloaded quickly, so a share never fails because of the image.
+  Future<void> _shareWithImage({
+    required String text,
+    required String subject,
+    String? imageUrl,
+    required String fileStem,
+  }) async {
+    final file = await _downloadImage(imageUrl, fileStem);
+    if (file != null) {
+      try {
+        await Share.shareXFiles(
+          [XFile(file.path, mimeType: _mimeType(file.path))],
+          text: text,
+          subject: subject,
+        );
+        return;
+      } catch (e) {
+        LoggerService.to.error('[ShareService] image share failed, sharing text: $e');
+      }
+    }
+    await Share.share(text, subject: subject);
+  }
+
+  Future<File?> _downloadImage(String? url, String fileStem) async {
+    final u = _nonEmpty(url);
+    if (u == null || !u.startsWith('http')) return null;
+    try {
+      final dir = await getTemporaryDirectory();
+      final safeStem = fileStem.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '');
+      final file = File('${dir.path}/vahaanbazar_${safeStem.isEmpty ? 'vehicle' : safeStem}${_extension(u)}');
+      // A plain Dio: image URLs are public CDN / S3 links, not API calls.
+      final resp = await Dio(BaseOptions(
+        connectTimeout: const Duration(seconds: 6),
+        receiveTimeout: const Duration(seconds: 10),
+        responseType: ResponseType.bytes,
+      )).get<List<int>>(u);
+      final bytes = resp.data;
+      if (resp.statusCode != 200 || bytes == null || bytes.isEmpty || bytes.length > _maxImageBytes) {
+        return null;
+      }
+      await file.writeAsBytes(bytes, flush: true);
+      return file;
+    } catch (e) {
+      LoggerService.to.error('[ShareService] image download failed: $e');
+      return null;
+    }
+  }
+
+  static String _extension(String url) {
+    final path = Uri.tryParse(url)?.path.toLowerCase() ?? '';
+    for (final ext in ['.png', '.webp', '.jpeg', '.jpg']) {
+      if (path.endsWith(ext)) return ext;
+    }
+    return '.jpg';
+  }
+
+  static String _mimeType(String path) {
+    if (path.endsWith('.png')) return 'image/png';
+    if (path.endsWith('.webp')) return 'image/webp';
+    return 'image/jpeg';
+  }
+
+  static String? _nonEmpty(String? v) {
+    final t = v?.trim() ?? '';
+    return t.isEmpty ? null : t;
+  }
+
+  String? _extractField(dynamic responseData, String key) {
+    if (responseData is Map) {
+      final data = responseData['data'];
+      if (data is Map) return _nonEmpty(data[key]?.toString());
+    }
+    return null;
+  }
 
   String _extractUrl(dynamic responseData) {
     try {

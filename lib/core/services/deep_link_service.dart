@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'package:app_links/app_links.dart';
 import 'package:get/get.dart';
+import 'package:play_install_referrer/play_install_referrer.dart';
 
 import '../design_system/molecules/custom_snackbar.dart';
 import '../extensions/context_extensions.dart';
@@ -10,13 +12,14 @@ import '../storage/secure_storage_service.dart';
 import '../storage/storage_keys.dart';
 import '../../routes/app_routes.dart';
 import '../../features/approved_vehicles/data/repositories/approved_vehicle_repository_impl.dart';
+import '../../features/auction/services/vehicle_listing_service.dart';
 import '../../features/auth/controllers/auth_controller.dart';
 import '../../features/subscription/models/user_subscription.dart';
 import '../../features/subscription/services/subscription_guard_service.dart';
 
 /// DeepLinkService handles inbound universal links and App Links.
 ///
-/// URL format:
+/// URL format (links shared from the app carry an /open prefix, which is dropped):
 ///   https://www.vahaanbazar.com/vehicle/{sb_vehicle_id}?ref={user_id}
 ///   https://www.vahaanbazar.com/approved-vehicle/{approved_vehicle_id}?ref=...
 ///   https://www.vahaanbazar.com/auction/{auction_id}?ref=...
@@ -40,6 +43,8 @@ class DeepLinkService extends GetxService {
   static const _kPendingRef = 'pending_referral_code';
   static const _kPendingContentType = 'pending_content_type';
   static const _kPendingContentId = 'pending_content_id';
+  // Set once the Play install referrer has been read (it is the same on every launch).
+  static const _kInstallReferrerChecked = 'install_referrer_checked';
 
   @override
   void onInit() {
@@ -70,6 +75,11 @@ class DeepLinkService extends GetxService {
     } catch (e) {
       LoggerService.to.error('[DeepLink] getInitialLink error: $e');
     }
+
+    // 1b. Deferred deep link: the app was just installed from a shared link
+    // (the website's /open page sends Android to the Play Store with the
+    // shared content in the install referrer).
+    if (!_coldStartHandled) unawaited(_checkInstallReferrer());
 
     // 2. Listen for warm-start links (app already running)
     _sub = _appLinks.uriLinkStream.listen((uri) {
@@ -155,6 +165,57 @@ class DeepLinkService extends GetxService {
     if (!isColdStart) _openContent(contentType, contentId);
   }
 
+  /// Reads the Play install referrer once per install. A link shared from the
+  /// app that led to this install carries `content=<type>/<id>` (and `ref=`),
+  /// which is handled like the link itself: the referral code is kept for
+  /// sign-up and the shared vehicle opens once the user is in.
+  Future<void> _checkInstallReferrer() async {
+    if (!Platform.isAndroid) return;
+    if (LocalStorageService.to.read<bool>(_kInstallReferrerChecked) == true) {
+      return;
+    }
+    try {
+      final details = await PlayInstallReferrer.installReferrer;
+      LocalStorageService.to.write(_kInstallReferrerChecked, true);
+      final uri = installReferrerUri(details.installReferrer);
+      if (uri == null) return;
+      LoggerService.to.info('[DeepLink] Install referrer link: $uri');
+      _handleUri(uri, isColdStart: true);
+      // Home may already be showing (it resumes pending links on load); if the
+      // user is signed in, open the shared content now. Signed-out users get it
+      // after login, from the same pending store.
+      final userId = await SecureStorageService.to.read(StorageKeys.userId);
+      if (userId != null && userId.isNotEmpty) resumePendingNavigation();
+    } catch (e) {
+      LoggerService.to.error('[DeepLink] install referrer error: $e');
+    }
+  }
+
+  /// `ref=VB1&content=vehicle%2FBSVEH1` -> https://www.vahaanbazar.com/open/vehicle/BSVEH1?ref=VB1
+  /// (null when the install didn't come from a shared link).
+  static Uri? installReferrerUri(String? referrer) {
+    if (referrer == null || !referrer.contains('content=')) return null;
+    final Map<String, String> q;
+    try {
+      q = Uri.splitQueryString(referrer);
+    } catch (_) {
+      return null;
+    }
+    final content = (q['content'] ?? '')
+        .split('/')
+        .where((s) => RegExp(r'^[A-Za-z0-9_-]{1,40}$').hasMatch(s))
+        .take(2)
+        .toList();
+    if (content.isEmpty) return null;
+    final ref = q['ref'] ?? '';
+    return Uri(
+      scheme: 'https',
+      host: 'www.vahaanbazar.com',
+      pathSegments: ['open', ...content],
+      queryParameters: ref.isNotEmpty ? {'ref': ref} : null,
+    );
+  }
+
   void _persistPending({String? ref, String? contentType, String? contentId}) {
     if (ref != null && ref.isNotEmpty) {
       LocalStorageService.to.write(_kPendingRef, ref);
@@ -185,10 +246,12 @@ class DeepLinkService extends GetxService {
       case 'approved_vehicle':
         await _navigateToApprovedVehicle(contentId);
         break;
+      case 'auction_vehicle':
+        await _navigateToAuctionVehicle(contentId);
+        break;
       case 'live_auction':
       case 'upcoming_auction':
       case 'closed_auction':
-      case 'auction_vehicle':
         await _navigateToAuctionModule();
         break;
     }
@@ -233,6 +296,40 @@ class DeepLinkService extends GetxService {
         type: SnackbarType.error,
       );
     }
+  }
+
+  /// Opens the shared auction vehicle's bid screen (same auction plan rule).
+  /// Finds it with the auction vehicle search (exact vehicle id); when it is
+  /// no longer in a live auction, opens the auction module instead.
+  Future<void> _navigateToAuctionVehicle(String vehicleId) async {
+    final userId = await SecureStorageService.to.read(StorageKeys.userId);
+    if (userId == null || userId.isEmpty) return; // pending is kept for login
+    if (!await _hasAuctionPlanOrShowPlans()) return;
+    try {
+      final result = await VehicleListingService().searchVehicles(
+        userId: userId,
+        searchQuery: vehicleId,
+        vehicleType: '',
+        limit: 20,
+      );
+      final match = result.vehicles
+          .where((v) => v.vehicleId.toUpperCase() == vehicleId.toUpperCase())
+          .toList();
+      if (match.isNotEmpty) {
+        Get.toNamed(
+          AppRoutes.vehicleDetail,
+          arguments: {'vehicle': match.first, 'endAt': match.first.auctionEndDate},
+        );
+        return;
+      }
+      CustomSnackbar.show(
+        message: 'This vehicle is no longer in a live auction',
+        type: SnackbarType.info,
+      );
+    } catch (e) {
+      LoggerService.to.error('[DeepLink] auction vehicle open failed: $e');
+    }
+    Get.toNamed(AppRoutes.auctionType);
   }
 
   /// Auction links follow the same rule as every auction entry (SUBT001):

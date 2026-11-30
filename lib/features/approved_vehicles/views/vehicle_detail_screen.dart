@@ -94,6 +94,7 @@ class _ApprVehicleDetail extends StatelessWidget {
               name: title,
               year: listing.yearOfManufacturing,
               price: listing.price,
+              imageUrl: listing.primaryImageUrl,
             );
           },
         ),

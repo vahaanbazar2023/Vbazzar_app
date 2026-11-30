@@ -1073,6 +1073,7 @@ class _VehicleCardState extends State<_VehicleCard> {
                       vehicleId: v.vehicleId,
                       name: '${v.make} ${v.model}'.trim(),
                       auctionId: v.auctionId,
+                      imageUrl: v.images.isNotEmpty ? v.images.first : null,
                     );
                   },
                 ),
