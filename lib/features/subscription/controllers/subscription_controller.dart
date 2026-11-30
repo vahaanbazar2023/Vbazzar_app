@@ -68,6 +68,19 @@ class SubscriptionController extends GetxController {
         sortedPlans.sort((a, b) => a.price.compareTo(b.price));
       }
 
+      // A caller can limit the list to some plans (e.g. approved vehicles: Gold only). If none of them came
+      // back, show everything rather than an empty screen.
+      final only = extraArgs['only_plan_codes'];
+      if (only is Iterable) {
+        final codes = only.map((e) => e.toString()).toSet();
+        final matching = sortedPlans.where((p) => codes.contains(p.planCode)).toList();
+        if (matching.isNotEmpty) {
+          sortedPlans
+            ..clear()
+            ..addAll(matching);
+        }
+      }
+
       plans.assignAll(sortedPlans);
       images.assignAll(result.images);
       selectedPlanIndex.value = 0;
