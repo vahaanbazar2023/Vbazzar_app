@@ -70,7 +70,8 @@ class SubscriptionGuardService extends GetxService {
   }
 
   /// True when the user may open approved vehicles: an active, unexpired Gold
-  /// plan. The server's flag wins; otherwise the plan code is checked here.
+  /// plan, or access an admin gave for a period (only the server knows that).
+  /// The server's flag wins; otherwise the plan code is checked here.
   bool get hasApprovedVehicleAccess {
     final fromServer = _approvedAccessFromServer;
     if (fromServer != null) return fromServer;
