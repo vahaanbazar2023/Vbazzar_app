@@ -113,6 +113,10 @@ class ApprovedLockedDialog extends StatelessWidget {
                     'title': appL10n.coreChooseSubscriptionPlan,
                     'subtitle':
                         'Pick the Gold plan to unlock approved vehicles',
+                    // Only Gold opens approved vehicles: no other access plan (₹399 Monthly, Silver,
+                    // Bronze) and no auction deposit choice here.
+                    'plans_only': true,
+                    'only_plan_codes': SubscriptionGuardService.approvedVehiclePlanCodes.toList(),
                   },
                 );
               },
