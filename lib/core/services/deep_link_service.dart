@@ -1,6 +1,10 @@
 import 'dart:async';
+import 'dart:io' show Platform;
+
 import 'package:app_links/app_links.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:get/get.dart';
+import 'package:play_install_referrer/play_install_referrer.dart';
 
 import '../design_system/molecules/custom_snackbar.dart';
 import '../extensions/context_extensions.dart';
@@ -28,6 +32,9 @@ import '../../features/subscription/services/subscription_guard_service.dart';
 /// The service:
 ///   1. On cold start: reads the initial link (if any) and stores
 ///      referral_code + content info in local storage for OTP verify.
+///   1b. First launch after an Android install from a shared link: the website's
+///      /open page sent the user to the Play Store with the shared content in the
+///      install referrer; it is read once and handled like the link itself.
 ///   2. On warm resume: navigates immediately to the vehicle detail.
 ///
 /// Register in AppBinding / AppLifecycle and call initialize() once.
@@ -41,6 +48,8 @@ class DeepLinkService extends GetxService {
   static const _kPendingRef = 'pending_referral_code';
   static const _kPendingContentType = 'pending_content_type';
   static const _kPendingContentId = 'pending_content_id';
+  // Set once the Play install referrer has been read (it is the same on every launch of this install).
+  static const _kInstallReferrerChecked = 'install_referrer_checked';
 
   /// Content type for "the Approved Vehicles section" (a push about several
   /// newly approved vehicles), opened behind the plan check.
@@ -79,6 +88,9 @@ class DeepLinkService extends GetxService {
     } catch (e) {
       LoggerService.to.error('[DeepLink] getInitialLink error: $e');
     }
+
+    // 1b. Deferred deep link: installed from a shared link, now opened for the first time.
+    if (!_coldStartHandled) unawaited(_checkInstallReferrer());
 
     // 2. Listen for warm-start links (app already running)
     _sub = _appLinks.uriLinkStream.listen((uri) {
@@ -162,6 +174,75 @@ class DeepLinkService extends GetxService {
     // Warm start: open immediately. Cold start: resumePendingNavigation()
     // runs once home is loaded (and the user is logged in).
     if (!isColdStart) _openContent(contentType, contentId);
+  }
+
+  /// Reads the Play install referrer once per install (Android only). An install that came from a link shared in
+  /// the app carries the shared content and the sharer's referral code; it is handled like a cold-start link:
+  /// the code is kept for sign-up and the content opens once the user is in.
+  Future<void> _checkInstallReferrer() async {
+    if (!Platform.isAndroid) return;
+    if (LocalStorageService.to.read<bool>(_kInstallReferrerChecked) == true) return;
+    try {
+      final details = await PlayInstallReferrer.installReferrer.timeout(const Duration(seconds: 10));
+      LocalStorageService.to.write(_kInstallReferrerChecked, true);
+      final uri = installReferrerUri(details.installReferrer);
+      if (uri == null) return;
+      LoggerService.to.info('[DeepLink] Install referrer link: $uri');
+      _handleUri(uri, isColdStart: true);
+      // Home may have loaded already (it resumes pending links on load); then open the content now.
+      if (_homeReady) resumePendingNavigation();
+    } catch (e) {
+      // Not from Play (sideloaded / debug), no Play Store, or Play didn't answer: try again next launch.
+      LoggerService.to.warning('[DeepLink] install referrer unavailable: $e');
+    }
+  }
+
+  /// content_type (backend store redirect) -> path segment of the shared link.
+  static const _typePaths = <String, String>{
+    'buy_vehicle': 'vehicle',
+    'vehicle': 'vehicle',
+    'approved_vehicle': 'approved-vehicle',
+    'live_auction': 'auction',
+    'upcoming_auction': 'auction',
+    'closed_auction': 'auction',
+    'auction_vehicle': 'auction-vehicle',
+    'referral': 'referral',
+    'referral_dashboard': 'referral',
+  };
+
+  static final _safeSegment = RegExp(r'^[A-Za-z0-9_-]{1,64}$');
+
+  /// The Play install referrer as the shared link it came from, or null for any other install.
+  ///
+  /// Website /open page: `ref=VB1&content=vehicle%2FBSVEH1` -> https://www.vahaanbazar.com/open/vehicle/BSVEH1?ref=VB1
+  /// Backend store redirect: `ref=VB1&content_type=buy_vehicle&content_id=BSVEH1` -> the same link.
+  @visibleForTesting
+  static Uri? installReferrerUri(String? referrer) {
+    if (referrer == null || referrer.trim().isEmpty) return null;
+    final Map<String, String> q;
+    try {
+      q = Uri.splitQueryString(referrer);
+    } catch (_) {
+      return null;
+    }
+    List<String> path;
+    if ((q['content'] ?? '').isNotEmpty) {
+      path = q['content']!.split('/').where((s) => s.isNotEmpty).toList();
+    } else if (_typePaths.containsKey(q['content_type'])) {
+      path = [_typePaths[q['content_type']]!, if ((q['content_id'] ?? '').isNotEmpty) q['content_id']!];
+    } else {
+      return null; // organic install, ad campaign, etc.
+    }
+    if (path.isEmpty || path.length > 2 || !path.every(_safeSegment.hasMatch)) return null;
+    final known = _pathTypes.containsKey(path.first) || path.first == 'referral';
+    if (!known || (path.first != 'referral' && path.length < 2)) return null;
+    final ref = q['ref'] ?? '';
+    return Uri(
+      scheme: 'https',
+      host: 'www.vahaanbazar.com',
+      pathSegments: ['open', ...path],
+      queryParameters: _safeSegment.hasMatch(ref) ? {'ref': ref} : null,
+    );
   }
 
   void _persistPending({String? ref, String? contentType, String? contentId}) {
