@@ -9,8 +9,9 @@ import '../../../routes/app_routes.dart';
 import '../../subscription/models/user_subscription.dart';
 import '../../subscription/services/subscription_guard_service.dart';
 
-/// Approved vehicles open only for an active Gold plan (SUBT001 / PLAN001).
-/// Silver, Bronze, the auction deposit (SUBT008) and no plan see them locked.
+/// Approved vehicles open only for an active Gold plan (SUBT001 / PLAN001), or access an admin gave the user for a
+/// period (the server's has_approved_vehicle_access). Silver, Bronze, ₹399 Monthly, the auction deposit (SUBT008)
+/// and no plan see them locked.
 ///
 /// Every way into approved vehicles (auction type card, vendor Buy, search,
 /// shared links, Vaani) goes through [ensureApprovedVehicleAccess].
@@ -22,9 +23,14 @@ const approvedLockedMessage =
 const approvedPlanRequiredCode = 'APPROVED_VEHICLE_PLAN_REQUIRED';
 
 /// Whether the user may open approved vehicles (loads the plans if needed).
+///
+/// A "no" from the cached plans is checked with the server once more: access may have been bought since, or
+/// given by an admin for a period (the server's has_approved_vehicle_access counts that too).
 Future<bool> hasApprovedVehicleAccess() async {
   final guard = SubscriptionGuardService.to;
   await guard.ensureLoaded();
+  if (guard.hasApprovedVehicleAccess) return true;
+  await guard.invalidateAndReload();
   return guard.hasApprovedVehicleAccess;
 }
 
