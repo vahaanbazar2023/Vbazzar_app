@@ -7397,4 +7397,38 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get adLeadRequestReceived => 'അഭ്യർത്ഥന ലഭിച്ചു';
+
+  @override
+  String get deleteAccountTitle => 'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കണോ?';
+
+  @override
+  String get deleteAccountBody =>
+      'ഇത് നിങ്ങളുടെ VahaanBazar അക്കൗണ്ട് സ്ഥിരമായി ഇല്ലാതാക്കും. നിങ്ങളുടെ പേര്, ഫോൺ നമ്പർ, ഇമെയിൽ, ലൊക്കേഷൻ എന്നിവ മായ്‌ക്കപ്പെടും, എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും നിങ്ങൾ സൈൻ ഔട്ട് ആകും. ഈ അക്കൗണ്ടിലെ വാലറ്റ് ബാലൻസ്, റിവാർഡ് കോയിനുകൾ, സജീവ പ്ലാനുകൾ എന്നിവ നഷ്ടപ്പെടും. നിയമം ആവശ്യപ്പെടുന്നിടത്ത് മാത്രം പേയ്‌മെന്റ് രേഖകൾ സൂക്ഷിക്കും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get deleteAccountConfirmButton => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
+
+  @override
+  String get accountDeleted => 'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കി.';
+
+  @override
+  String get deleteAccountFailed =>
+      'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കാൻ കഴിഞ്ഞില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get exploreWithoutSignIn => 'സൈൻ ഇൻ ചെയ്യാതെ കാണുക';
+
+  @override
+  String get guestSignInTitle => 'തുടരാൻ സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get guestSignInBody =>
+      'അക്കൗണ്ട് ഇല്ലാതെ തന്നെ നിങ്ങൾക്ക് വാഹനങ്ങൾ കാണാം. ബിഡ് ചെയ്യാനും പ്ലാൻ വാങ്ങാനും വാഹനങ്ങൾ സേവ് ചെയ്യാനും വിൽപ്പനക്കാരെ ബന്ധപ്പെടാനും നിങ്ങളുടെ വാഹനം വിൽക്കാനും മൊബൈൽ നമ്പർ ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
+  String get notNow => 'ഇപ്പോൾ വേണ്ട';
+
+  @override
+  String get guestSessionFailed =>
+      'ഇപ്പോൾ ആപ്പ് തുറക്കാൻ കഴിഞ്ഞില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
 }

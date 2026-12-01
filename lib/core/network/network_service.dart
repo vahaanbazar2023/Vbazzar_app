@@ -8,6 +8,7 @@ import '../storage/local_storage_service.dart';
 import '../storage/storage_keys.dart';
 import 'api_constants.dart';
 import '../extensions/context_extensions.dart';
+import '../services/guest_session.dart';
 
 class NetworkService extends GetxService {
   static NetworkService get to {
@@ -71,6 +72,7 @@ class NetworkService extends GetxService {
     '/api/v1/auth/refresh-token',
     '/api/v1/auth/verify-otp',
     '/api/v1/auth/logout',
+    '/api/v2/auth/delete-account',
 
     // Auction endpoints
     '/api/v1/auctions/auction-listings-pagination',
@@ -293,12 +295,35 @@ class NetworkService extends GetxService {
             }
           }
           if (error.response?.statusCode == 403) {
+            _maybeAskGuestToSignIn(error.requestOptions.path, error.response?.data);
             _maybeShowIncompleteProfileWarning(error.response?.data);
           }
           handler.next(error);
         },
       ),
     );
+  }
+
+  /// Reads screens make on their own (profile, wallet, notifications ...). A guest gets 403 on these too,
+  /// but that must not pop up a sign-in prompt while they are just browsing.
+  static const _guestBackgroundPaths = [
+    '/api/v1/dashboard/profile',
+    '/api/v1/dashboard/activity-summary',
+    '/api/v1/wallet/',
+    '/api/v1/reward-coins/',
+    '/api/v1/push-notifications/',
+    '/api/v1/subscription/',
+    '/api/v2/auth/language',
+  ];
+
+  /// The server answers the browse-only guest with 403 "Please sign in to continue" on account actions
+  /// that the app did not gate itself: ask them to sign in.
+  void _maybeAskGuestToSignIn(String path, dynamic body) {
+    if (!GuestSession.isGuest) return;
+    final message = body is Map ? '${body['message'] ?? body['detail'] ?? ''}' : '$body';
+    if (!message.toLowerCase().contains('sign in')) return;
+    if (_guestBackgroundPaths.any(path.contains)) return;
+    GuestSession.promptSignIn();
   }
 
   bool _incompleteProfileWarningShown = false;
@@ -370,6 +395,7 @@ class NetworkService extends GetxService {
   Future<void> _handleSessionExpiredFallback() async {
     await SecureStorageService.to.delete(StorageKeys.authToken);
     await SecureStorageService.to.delete(StorageKeys.refreshToken);
+    LocalStorageService.to.setBool(StorageKeys.isGuest, false);
     LocalStorageService.to.setBool('is_logged_in', false);
 
     Get.snackbar(

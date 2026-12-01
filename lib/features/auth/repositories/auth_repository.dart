@@ -11,6 +11,7 @@ import '../models/complete_profile_models.dart';
 import '../models/forgot_password_models.dart';
 import 'dart:async';
 import '../services/profile_gate.dart';
+import '../../../core/services/guest_session.dart';
 
 /// Auth repository — V2 unified login+registration flow
 class AuthRepository {
@@ -111,6 +112,8 @@ class AuthRepository {
     // Same "profile completed" flag as OTP sign-in. The server sends it as `profile_completed`;
     // an older server doesn't, so then we ask for the profile once and remember the answer.
     final completed = map['profile_completed'];
+    // A guest's stored "profile completed" flag belongs to the guest, not to this person.
+    if (GuestSession.isGuest) await _secureStorage.delete(StorageKeys.profileCompleted);
     await Future.wait([
       _secureStorage.write(StorageKeys.authToken, token),
       _secureStorage.write(
@@ -127,6 +130,7 @@ class AuthRepository {
           completed.toString(),
         ),
     ]);
+    GuestSession.end();
     if (completed is! bool) {
       unawaited(ProfileGate.rememberServerStatus());
     }
@@ -171,6 +175,7 @@ class AuthRepository {
         data.profileCompleted.toString(),
       ),
     ]);
+    GuestSession.end(); // the stored token is now this person's own
     LoggerService.to.info('Auth data saved for user: ${data.userId}');
   }
 
@@ -204,5 +209,6 @@ class AuthRepository {
       _secureStorage.delete(StorageKeys.profileCompleted),
       _secureStorage.delete(StorageKeys.profileRequiredAfterPayment),
     ]);
+    GuestSession.end();
   }
 }

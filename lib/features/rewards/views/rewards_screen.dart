@@ -11,6 +11,7 @@ import '../../../routes/app_routes.dart';
 import '../../profile/controllers/profile_controller.dart';
 import '../../profile/models/wallet_models.dart';
 import 'referral_widgets.dart';
+import '../../../core/services/guest_session.dart';
 
 class RewardsScreen extends StatefulWidget {
   const RewardsScreen({super.key});
@@ -50,7 +51,9 @@ class _RewardsScreenState extends State<RewardsScreen>
       actions: [],
       bodyColor: const Color(0xFFF5F5F5),
       body: Obx(() {
-        if (_ctrl.isLoadingWallet.value) {
+        final loading = _ctrl.isLoadingWallet.value; // Obx needs an observable on every path
+        if (GuestSession.isGuest) return const GuestSignInPanel();
+        if (loading) {
           return const _RewardsSkeleton();
         }
         final wallet = _ctrl.walletData.value;

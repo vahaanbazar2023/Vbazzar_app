@@ -7303,4 +7303,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adLeadRequestReceived => 'Request received';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'This permanently deletes your VahaanBazar account. Your name, phone number, email and location are erased and you are signed out on every device. Any wallet balance, reward coins and active plans on this account are lost. Payment records are kept only where the law requires it. This cannot be undone.';
+
+  @override
+  String get deleteAccountConfirmButton => 'Delete account';
+
+  @override
+  String get accountDeleted => 'Your account has been deleted.';
+
+  @override
+  String get deleteAccountFailed =>
+      'We couldn\'t delete your account. Please check your connection and try again.';
+
+  @override
+  String get exploreWithoutSignIn => 'Explore without signing in';
+
+  @override
+  String get guestSignInTitle => 'Sign in to continue';
+
+  @override
+  String get guestSignInBody =>
+      'You can browse vehicles without an account. To bid, buy a plan, save vehicles, contact sellers or sell your vehicle, sign in with your mobile number.';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get guestSessionFailed =>
+      'Couldn\'t open the app right now. Please check your connection and try again.';
 }

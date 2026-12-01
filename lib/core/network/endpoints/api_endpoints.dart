@@ -17,6 +17,10 @@ class ApiEndpoints {
   // GET/PUT — current / change the app language (Bearer). The language chosen before login is
   // sent on login + verify-otp instead.
   static const String userLanguage = '/api/v2/auth/language';
+  // POST — delete the signed-in user's account (Bearer). Wipes personal data, revokes every token.
+  static const String deleteAccount = '/api/v2/auth/delete-account';
+  // POST (API key only) — browse-only guest token for people who skip sign-in.
+  static const String guestSession = '/api/v2/auth/guest-session';
 
   // ─── Revvot (finance buying power) ───────────────────────────
   static const String revvotSessions = '/api/v1/revvot/sessions';
