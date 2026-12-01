@@ -13375,25 +13375,25 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete your account?'**
+  /// **'Request account deletion?'**
   String get deleteAccountTitle;
 
   /// No description provided for @deleteAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'This permanently deletes your VahaanBazar account. Your name, phone number, email and location are erased and you are signed out on every device. Any wallet balance, reward coins and active plans on this account are lost. Payment records are kept only where the law requires it. This cannot be undone.'**
+  /// **'We\'ll delete your VahaanBazar account and its personal data (name, phone number, email and location) within 30 days. You\'ll be signed out on all your devices now. Any wallet balance, reward coins and active plans on this account will be lost. Payment records are kept only where the law requires it. Changed your mind? Sign in again before then and the request is cancelled.'**
   String get deleteAccountBody;
 
   /// No description provided for @deleteAccountConfirmButton.
   ///
   /// In en, this message translates to:
-  /// **'Delete account'**
+  /// **'Request deletion'**
   String get deleteAccountConfirmButton;
 
   /// No description provided for @accountDeleted.
   ///
   /// In en, this message translates to:
-  /// **'Your account has been deleted.'**
+  /// **'Deletion requested. Your account will be deleted within 30 days.'**
   String get accountDeleted;
 
   /// No description provided for @deleteAccountFailed.
