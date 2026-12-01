@@ -13,6 +13,10 @@ class ComboIncludedPlan {
   final String planMetricValue;
   final String status;
 
+  /// Days this plan runs for when bought in the combo (`plans[].validity_days`: the combo's admin-set validity,
+  /// else the plan's own days). Null from older backends.
+  final int? validityDays;
+
   const ComboIncludedPlan({
     required this.planCode,
     required this.typeCode,
@@ -21,6 +25,7 @@ class ComboIncludedPlan {
     required this.planMetric,
     required this.planMetricValue,
     required this.status,
+    this.validityDays,
   });
 
   factory ComboIncludedPlan.fromJson(Map<String, dynamic> j) =>
@@ -32,7 +37,16 @@ class ComboIncludedPlan {
         planMetric: j['plan_metric'] as String? ?? 'days',
         planMetricValue: j['plan_metric_value'] as String? ?? '',
         status: j['status'] as String? ?? '',
+        validityDays: (j['validity_days'] as num?)?.toInt(),
       );
+
+  /// Days the buyer gets for this plan: `validity_days`, else the plan's own day count.
+  int? get effectiveDays {
+    if (validityDays != null && validityDays! > 0) return validityDays;
+    if (planMetric.toLowerCase() != 'days') return null;
+    final own = int.tryParse(planMetricValue.split('.').first);
+    return own != null && own > 0 ? own : null;
+  }
 
   /// Human-readable label: "Auction Access", "Vehicle Details", etc.
   String get displayName {
@@ -66,6 +80,12 @@ class ComboProduct {
   final String status;
   final List<ComboIncludedPlan> plans;
 
+  /// Admin-set days for every plan in the combo; null = each plan keeps its own days.
+  final int? validityDays;
+
+  /// Admin tag shown on the card, e.g. "Recommended", "Best value".
+  final String? supportLabel;
+
   const ComboProduct({
     required this.comboCode,
     required this.name,
@@ -76,6 +96,8 @@ class ComboProduct {
     required this.displayOrder,
     required this.status,
     required this.plans,
+    this.validityDays,
+    this.supportLabel,
   });
 
   factory ComboProduct.fromJson(Map<String, dynamic> j) => ComboProduct(
@@ -90,9 +112,19 @@ class ComboProduct {
     plans: ((j['plans'] as List<dynamic>?) ?? [])
         .map((e) => ComboIncludedPlan.fromJson(e as Map<String, dynamic>))
         .toList(),
+    validityDays: (j['validity_days'] as num?)?.toInt(),
+    supportLabel: (j['support_label'] as String?)?.trim(),
   );
 
   bool get isActive => status.toLowerCase() == 'active';
+
+  /// One validity for the whole combo: the admin-set days, or the plans' days when they all match. Null when the
+  /// plans run for different lengths (each plan then shows its own days).
+  int? get commonValidityDays {
+    if (validityDays != null && validityDays! > 0) return validityDays;
+    final days = plans.map((p) => p.effectiveDays).toSet();
+    return days.length == 1 ? days.first : null;
+  }
 }
 
 class OwnerPackProduct {
