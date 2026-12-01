@@ -84,6 +84,7 @@ import '../features/profile/views/cash_out_screen.dart';
 import '../features/partner/partner_binding.dart';
 import '../features/partner/views/partner_with_us_view.dart';
 import '../core/extensions/context_extensions.dart';
+import '../core/services/guest_session.dart';
 
 class AppPages {
   AppPages._();
@@ -126,6 +127,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.completeProfile,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const CompleteProfileScreen(),
       binding: AuthBinding(),
       transition: Transition.rightToLeft,
@@ -144,12 +146,14 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.manageProfile,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const ManageProfileView(),
       binding: ProfileBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.walletDashboard,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const WalletDashboardView(),
       binding: ProfileBinding(),
       transition: Transition.rightToLeft,
@@ -185,6 +189,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.subscriptionConfirm,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const SubscriptionConfirmScreen(),
       binding: BindingsBuilder(() {
         Get.put(PaymentController());
@@ -246,6 +251,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.myBids,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyBidsView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => MyBidsController());
@@ -254,6 +260,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.myWins,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyWinsView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => MyWinsController());
@@ -262,11 +269,13 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.myGatePasses,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyGatePassesView(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.myWishlist,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyWishlistView(),
       binding: BindingsBuilder(() {
         // WishlistController needs the listing service, which is otherwise only
@@ -281,6 +290,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.myWatchlist,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyWatchlistView(),
       binding: BindingsBuilder(() {
         if (!Get.isRegistered<VehicleListingService>()) {
@@ -292,6 +302,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.walletPayment,
+      middlewares: [SignInRequiredMiddleware()],
       page: () {
         final args = Get.arguments as Map<String, dynamic>;
         // Pass all extra args through so INSPECTION/SUBT003 etc. keep
@@ -320,6 +331,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.sellVehicle,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const SellVehicleView(),
       binding: BuySellBinding(),
       transition: Transition.rightToLeft,
@@ -374,18 +386,21 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.approvedVehicleSellForm,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const SellVehicleFormScreen(),
       binding: ApprovedVehicleBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.approvedVehicleMyBookings,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyBookingsScreen(),
       binding: ApprovedVehicleBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.approvedVehicleMyInspections,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyBookingsScreen(),
       binding: ApprovedVehicleBinding(),
       transition: Transition.rightToLeft,
@@ -413,6 +428,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.spareOrders,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const SpareOrdersView(),
       binding: SpareFmsBinding(),
       transition: Transition.rightToLeft,
@@ -420,6 +436,7 @@ class AppPages {
     // ── Initiate Refund ──────────────────────────────────────
     GetPage(
       name: AppRoutes.initiateRefund,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const InitiateRefundView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => InitiateRefundController());
@@ -435,6 +452,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.myQuotes,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyQuotesView(),
       binding: InsuranceFinanceBinding(),
       transition: Transition.rightToLeft,
@@ -461,30 +479,35 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.customerValuationForm,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const CustomerValuationFormView(),
       binding: InspectionValuationBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.agentValuationForm,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const AgentValuationFormView(),
       binding: InspectionValuationBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.myInspections,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const MyInspectionsView(),
       binding: InspectionValuationBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.inspectionDetail,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const InspectionDetailView(),
       binding: InspectionValuationBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.notifications,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const NotificationScreen(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => nc.NotificationController());
@@ -510,11 +533,13 @@ class AppPages {
     // ── Wallet Cash-Out ────────────────────────────────────────
     GetPage(
       name: AppRoutes.cashOut,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const CashOutScreen(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.partnerWithUs,
+      middlewares: [SignInRequiredMiddleware()],
       page: () => const PartnerWithUsView(),
       binding: PartnerBinding(),
       transition: Transition.rightToLeft,

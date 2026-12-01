@@ -3159,5 +3159,15 @@
       }
     }
   },
-  "authReferralExistingUser": "You're already registered on Vahaan Bazar, so the referral code can't be applied. Referral codes are for new users only."
+  "authReferralExistingUser": "You're already registered on Vahaan Bazar, so the referral code can't be applied. Referral codes are for new users only.",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "This permanently deletes your VahaanBazar account. Your name, phone number, email and location are erased and you are signed out on every device. Any wallet balance, reward coins and active plans on this account are lost. Payment records are kept only where the law requires it. This cannot be undone.",
+  "deleteAccountConfirmButton": "Delete account",
+  "accountDeleted": "Your account has been deleted.",
+  "deleteAccountFailed": "We couldn't delete your account. Please check your connection and try again.",
+  "exploreWithoutSignIn": "Explore without signing in",
+  "guestSignInTitle": "Sign in to continue",
+  "guestSignInBody": "You can browse vehicles without an account. To bid, buy a plan, save vehicles, contact sellers or sell your vehicle, sign in with your mobile number.",
+  "notNow": "Not now",
+  "guestSessionFailed": "Couldn't open the app right now. Please check your connection and try again."
 }

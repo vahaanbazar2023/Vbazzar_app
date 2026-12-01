@@ -7409,4 +7409,38 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'நீங்கள் ஏற்கனவே வாகன் பஜாரில் பதிவு செய்துள்ளீர்கள், எனவே பரிந்துரைக் குறியீட்டைப் பயன்படுத்த முடியாது. பரிந்துரைக் குறியீடுகள் புதிய பயனர்களுக்கு மட்டுமே.';
+
+  @override
+  String get deleteAccountTitle => 'உங்கள் கணக்கை நீக்கவா?';
+
+  @override
+  String get deleteAccountBody =>
+      'இது உங்கள் VahaanBazar கணக்கை நிரந்தரமாக நீக்கும். உங்கள் பெயர், தொலைபேசி எண், மின்னஞ்சல் மற்றும் இருப்பிடம் அழிக்கப்படும், மேலும் எல்லா சாதனங்களிலிருந்தும் நீங்கள் வெளியேற்றப்படுவீர்கள். இந்தக் கணக்கில் உள்ள வாலட் இருப்பு, ரிவார்டு காயின்கள் மற்றும் செயலில் உள்ள திட்டங்கள் இழக்கப்படும். சட்டம் கோரும் இடங்களில் மட்டுமே கட்டணப் பதிவுகள் வைக்கப்படும். இதைத் திரும்பப் பெற முடியாது.';
+
+  @override
+  String get deleteAccountConfirmButton => 'கணக்கை நீக்கு';
+
+  @override
+  String get accountDeleted => 'உங்கள் கணக்கு நீக்கப்பட்டது.';
+
+  @override
+  String get deleteAccountFailed =>
+      'உங்கள் கணக்கை நீக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get exploreWithoutSignIn => 'உள்நுழையாமல் பாருங்கள்';
+
+  @override
+  String get guestSignInTitle => 'தொடர உள்நுழையவும்';
+
+  @override
+  String get guestSignInBody =>
+      'கணக்கு இல்லாமலேயே வாகனங்களைப் பார்க்கலாம். ஏலம் கேட்க, திட்டம் வாங்க, வாகனங்களைச் சேமிக்க, விற்பனையாளர்களைத் தொடர்புகொள்ள அல்லது உங்கள் வாகனத்தை விற்க, உங்கள் மொபைல் எண்ணுடன் உள்நுழையவும்.';
+
+  @override
+  String get notNow => 'இப்போது வேண்டாம்';
+
+  @override
+  String get guestSessionFailed =>
+      'இப்போது ஆப்பைத் திறக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
 }

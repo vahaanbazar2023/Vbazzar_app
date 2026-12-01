@@ -7353,4 +7353,38 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'ನೀವು ಈಗಾಗಲೇ ವಾಹನ್ ಬಜಾರ್‌ನಲ್ಲಿ ನೋಂದಾಯಿಸಿದ್ದೀರಿ, ಆದ್ದರಿಂದ ರೆಫರಲ್ ಕೋಡ್ ಅನ್ವಯಿಸಲಾಗುವುದಿಲ್ಲ. ರೆಫರಲ್ ಕೋಡ್‌ಗಳು ಹೊಸ ಬಳಕೆದಾರರಿಗೆ ಮಾತ್ರ.';
+
+  @override
+  String get deleteAccountTitle => 'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಬೇಕೆ?';
+
+  @override
+  String get deleteAccountBody =>
+      'ಇದು ನಿಮ್ಮ VahaanBazar ಖಾತೆಯನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುತ್ತದೆ. ನಿಮ್ಮ ಹೆಸರು, ಫೋನ್ ಸಂಖ್ಯೆ, ಇಮೇಲ್ ಮತ್ತು ಸ್ಥಳವನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ನೀವು ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಸೈನ್ ಔಟ್ ಆಗುತ್ತೀರಿ. ಈ ಖಾತೆಯ ವಾಲೆಟ್ ಬ್ಯಾಲೆನ್ಸ್, ರಿವಾರ್ಡ್ ಕಾಯಿನ್‌ಗಳು ಮತ್ತು ಸಕ್ರಿಯ ಪ್ಲಾನ್‌ಗಳು ಕಳೆದುಹೋಗುತ್ತವೆ. ಕಾನೂನು ಬಯಸುವಲ್ಲಿ ಮಾತ್ರ ಪಾವತಿ ದಾಖಲೆಗಳನ್ನು ಇರಿಸಲಾಗುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.';
+
+  @override
+  String get deleteAccountConfirmButton => 'ಖಾತೆ ಅಳಿಸಿ';
+
+  @override
+  String get accountDeleted => 'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ.';
+
+  @override
+  String get deleteAccountFailed =>
+      'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get exploreWithoutSignIn => 'ಸೈನ್ ಇನ್ ಮಾಡದೆ ನೋಡಿ';
+
+  @override
+  String get guestSignInTitle => 'ಮುಂದುವರಿಯಲು ಸೈನ್ ಇನ್ ಮಾಡಿ';
+
+  @override
+  String get guestSignInBody =>
+      'ಖಾತೆ ಇಲ್ಲದೆಯೇ ನೀವು ವಾಹನಗಳನ್ನು ನೋಡಬಹುದು. ಬಿಡ್ ಮಾಡಲು, ಪ್ಲಾನ್ ಖರೀದಿಸಲು, ವಾಹನಗಳನ್ನು ಉಳಿಸಲು, ಮಾರಾಟಗಾರರನ್ನು ಸಂಪರ್ಕಿಸಲು ಅಥವಾ ನಿಮ್ಮ ವಾಹನವನ್ನು ಮಾರಾಟ ಮಾಡಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.';
+
+  @override
+  String get notNow => 'ಈಗ ಬೇಡ';
+
+  @override
+  String get guestSessionFailed =>
+      'ಈಗ ಆ್ಯಪ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 }

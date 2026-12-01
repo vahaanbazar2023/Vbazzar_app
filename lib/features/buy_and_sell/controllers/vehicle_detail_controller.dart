@@ -19,6 +19,7 @@ import '../domain/entities/vehicle_category_entity.dart';
 import '../domain/entities/vehicle_tire_entity.dart';
 import '../domain/repositories/buy_sell_repository.dart';
 import '../../../core/utils/scroll_chrome.dart';
+import '../../../core/services/guest_session.dart';
 
 /// Controller managing the Buy tab: category-driven vehicle listing,
 /// dynamic filters, search, pagination, and subscribed vehicles.
@@ -96,6 +97,7 @@ class BuyVehicleController extends GetxController {
   /// Toggles wishlist state and tells the server (`is_interested` yes / no).
   /// Keeps the heart in its new state optimistically; reverts on failure.
   Future<void> toggleWishlist(BuyVehicleEntity vehicle) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     final id = vehicle.sbVehicleId;
     final wasWishlisted = wishlistedIds.contains(id);
 
@@ -621,6 +623,7 @@ class BuyVehicleController extends GetxController {
 
   /// Sends "is_interested: yes" for the given vehicle.
   Future<void> submitInterest(BuyVehicleEntity vehicle) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     final uid = await _userId;
     try {
       final result = await repository.userInterest(
@@ -657,6 +660,7 @@ class BuyVehicleController extends GetxController {
   /// Submits a vehicle offer. Returns error message string on validation failure,
   /// null on success.
   Future<String?> submitOffer(BuyVehicleEntity vehicle, int offerAmount) async {
+    if (!GuestSession.requireSignIn()) return appL10n.guestSignInTitle; // browsing as guest: ask to sign in
     final uid = await _userId;
     try {
       final result = await repository.userInterest(
@@ -693,6 +697,7 @@ class BuyVehicleController extends GetxController {
   /// list (fetched on Buy & Sell entry). If payment is required, navigates to
   /// the subscription screen. Otherwise calls the API directly.
   Future<void> requestInspection(BuyVehicleEntity vehicle) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     // Find the category from the already-loaded list
     final category = categories.firstWhereOrNull(
       (c) => c.categoryCode == vehicle.categoryCode,
@@ -778,6 +783,7 @@ class BuyVehicleController extends GetxController {
   ///   1. Call userInterest(inspectionRequest: "yes")
   ///   2. Silent-refresh vehicle detail so button flips to "Inspection Requested"
   Future<void> unlockInspectionAndRequest(String vehicleId) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     debugPrint('🔵 unlockInspectionAndRequest: $vehicleId');
     await _submitInspectionRequest(vehicleId);
     // Silently refresh so inspection_requested flips to "yes" in the UI
@@ -896,6 +902,7 @@ class BuyVehicleController extends GetxController {
     String sbVehicleId, {
     String categoryCode = '',
   }) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     // Step 1: unlock owner contact
     try {
       final uid = await _userId;
@@ -985,6 +992,7 @@ class BuyVehicleController extends GetxController {
   ///   - VEHICLE_DETAILS_PLAN_REQUIRED → push SUBT004 subscription screen
   /// Returns true if access was granted, false if paywall was shown.
   Future<bool> requestVehicleDetails(BuyVehicleEntity vehicle) async {
+    if (!GuestSession.requireSignIn()) return false; // browsing as guest: ask to sign in
     final vehicleId = vehicle.sbVehicleId;
 
     // Already unlocked this session — free re-open
@@ -1048,6 +1056,7 @@ class BuyVehicleController extends GetxController {
   ///   - OWNER_CONTACT_PACK_REQUIRED → push SUBT003 pack screen
   /// Returns true if phone was granted.
   Future<bool> requestOwnerContact(BuyVehicleEntity vehicle) async {
+    if (!GuestSession.requireSignIn()) return false; // browsing as guest: ask to sign in
     final vehicleId = vehicle.sbVehicleId;
 
     // Already revealed this session — free re-open
