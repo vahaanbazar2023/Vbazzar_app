@@ -9,6 +9,7 @@ import '../../../features/profile/repositories/profile_repository.dart';
 import '../data/models/dashboard_model.dart';
 import '../data/repositories/dashboard_repository.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/services/guest_session.dart';
 
 class HomeController extends GetxController {
   final DashboardRepository _repository = DashboardRepository();
@@ -93,6 +94,7 @@ class HomeController extends GetxController {
   // ─── User name ───────────────────────────────────────────────
 
   Future<void> _loadUserName() async {
+    if (GuestSession.isGuest) return;
     try {
       final response = await _profileRepository.fetchProfile();
       if (response.isSuccess && response.data != null) {

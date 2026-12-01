@@ -17,6 +17,7 @@ import '../domain/entities/shop_entity.dart';
 import '../domain/entities/spare_order_entity.dart';
 import '../domain/entities/spare_part_entity.dart';
 import '../domain/repositories/spare_fms_repository.dart';
+import '../../../core/services/guest_session.dart';
 
 /// Main controller for the Spare & FMS module.
 ///
@@ -183,6 +184,7 @@ class SpareAndFmsController extends GetxController
   // ─── Spare Parts ────────────────────────────────────────────
 
   Future<void> recordSpareInterest(SparePartEntity spare) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (_currentUserId == null) {
       Get.snackbar(
         appL10n.spareLoginRequired,
@@ -417,6 +419,7 @@ class SpareAndFmsController extends GetxController
   /// show SinglePlanPaymentScreen → after payment → POST user-shop-subscription
   /// → refresh shops → dial.
   Future<void> contactShop(ShopEntity shop) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     // Number already revealed by the API — dial directly
     if (shop.hasValidMobileNumber) {
       _launchDialer(shop.mobileNumber);

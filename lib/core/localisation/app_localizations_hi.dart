@@ -7287,4 +7287,38 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'आप पहले से वाहन बाज़ार पर रजिस्टर्ड हैं, इसलिए रेफ़रल कोड लागू नहीं हो सकता। रेफ़रल कोड केवल नए यूज़र्स के लिए है।';
+
+  @override
+  String get deleteAccountTitle => 'अपना खाता हटाएं?';
+
+  @override
+  String get deleteAccountBody =>
+      'इससे आपका VahaanBazar खाता हमेशा के लिए हट जाएगा। आपका नाम, फ़ोन नंबर, ईमेल और स्थान मिटा दिए जाएंगे और आप हर डिवाइस से साइन आउट हो जाएंगे। इस खाते का वॉलेट बैलेंस, रिवॉर्ड कॉइन और सक्रिय प्लान खत्म हो जाएंगे। भुगतान रिकॉर्ड केवल वहीं रखे जाते हैं जहां कानून इसकी मांग करता है। इसे वापस नहीं किया जा सकता।';
+
+  @override
+  String get deleteAccountConfirmButton => 'खाता हटाएं';
+
+  @override
+  String get accountDeleted => 'आपका खाता हटा दिया गया है।';
+
+  @override
+  String get deleteAccountFailed =>
+      'हम आपका खाता नहीं हटा सके। कृपया अपना कनेक्शन जांचें और फिर से कोशिश करें।';
+
+  @override
+  String get exploreWithoutSignIn => 'साइन इन किए बिना देखें';
+
+  @override
+  String get guestSignInTitle => 'जारी रखने के लिए साइन इन करें';
+
+  @override
+  String get guestSignInBody =>
+      'आप बिना खाते के वाहन देख सकते हैं। बोली लगाने, प्लान खरीदने, वाहन सेव करने, विक्रेता से संपर्क करने या अपना वाहन बेचने के लिए अपने मोबाइल नंबर से साइन इन करें।';
+
+  @override
+  String get notNow => 'अभी नहीं';
+
+  @override
+  String get guestSessionFailed =>
+      'अभी ऐप नहीं खुल सका। कृपया अपना कनेक्शन जांचें और फिर से कोशिश करें।';
 }

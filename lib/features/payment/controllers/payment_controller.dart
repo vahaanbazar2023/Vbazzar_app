@@ -10,6 +10,7 @@ import '../services/hash_service.dart';
 import '../services/payment_service.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/services/guest_session.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Payment controller — orchestrates PayU SDK checkout flow
@@ -59,6 +60,7 @@ class PaymentController extends GetxController
     String? approvedVehicleId,
     String? purpose,
   }) async {
+    if (!GuestSession.requireSignIn()) return false; // browsing as guest: ask to sign in
     try {
       status.value = PaymentStatus.initiating;
       errorMessage.value = '';
