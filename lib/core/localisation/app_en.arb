@@ -3159,5 +3159,33 @@
       }
     }
   },
-  "authReferralExistingUser": "You're already registered on Vahaan Bazar, so the referral code can't be applied. Referral codes are for new users only."
+  "authReferralExistingUser": "You're already registered on Vahaan Bazar, so the referral code can't be applied. Referral codes are for new users only.",
+  "adLeadThanksTitle": "Thank you for your interest!",
+  "adLeadThanksBody": "We've noted your request for {service}. Our team will call you back shortly.",
+  "@adLeadThanksBody": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "adLeadThanksBodyGeneric": "We've noted your request. Our team will call you back shortly.",
+  "adLeadOk": "Okay",
+  "adLeadFailed": "Couldn't send your request. Please try again.",
+  "profSubValidityDays": "{days} days validity",
+  "@profSubValidityDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "profSubPlanDays": "{days} days",
+  "@profSubPlanDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  }
 }

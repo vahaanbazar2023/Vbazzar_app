@@ -18,6 +18,7 @@ import '../../buy_and_sell/domain/entities/paginated_buy_vehicles_response.dart'
 import '../controllers/approved_vehicle_controller.dart';
 import '../domain/entities/approved_vehicle_category_entity.dart';
 import '../domain/entities/approved_vehicle_listing_entity.dart';
+import '../../../core/ads/ad_tap_actions.dart';
 
 class VehicleListingsScreen extends StatefulWidget {
   const VehicleListingsScreen({super.key});
@@ -615,6 +616,14 @@ class _ApprAdBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
+        // Call-back (CRM lead) ads and the Rewards tab are handled centrally.
+        if (await AdTapActions.handle(
+          adId: ad.id,
+          redirectType: ad.redirectType,
+          redirectValue: ad.redirectValue,
+        )) {
+          return;
+        }
         if (ad.isInternal) {
           final route = _resolveRoute(ad.redirectValue);
           if (route != null) Get.toNamed(route);

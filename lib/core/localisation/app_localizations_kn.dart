@@ -7353,4 +7353,33 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'ನೀವು ಈಗಾಗಲೇ ವಾಹನ್ ಬಜಾರ್‌ನಲ್ಲಿ ನೋಂದಾಯಿಸಿದ್ದೀರಿ, ಆದ್ದರಿಂದ ರೆಫರಲ್ ಕೋಡ್ ಅನ್ವಯಿಸಲಾಗುವುದಿಲ್ಲ. ರೆಫರಲ್ ಕೋಡ್‌ಗಳು ಹೊಸ ಬಳಕೆದಾರರಿಗೆ ಮಾತ್ರ.';
+
+  @override
+  String get adLeadThanksTitle => 'ನಿಮ್ಮ ಆಸಕ್ತಿಗೆ ಧನ್ಯವಾದಗಳು!';
+
+  @override
+  String adLeadThanksBody(String service) {
+    return '$service ಗಾಗಿ ನಿಮ್ಮ ವಿನಂತಿ ನಮಗೆ ತಲುಪಿದೆ. ನಮ್ಮ ತಂಡ ಶೀಘ್ರದಲ್ಲೇ ನಿಮಗೆ ಕರೆ ಮಾಡುತ್ತದೆ.';
+  }
+
+  @override
+  String get adLeadThanksBodyGeneric =>
+      'ನಿಮ್ಮ ವಿನಂತಿ ನಮಗೆ ತಲುಪಿದೆ. ನಮ್ಮ ತಂಡ ಶೀಘ್ರದಲ್ಲೇ ನಿಮಗೆ ಕರೆ ಮಾಡುತ್ತದೆ.';
+
+  @override
+  String get adLeadOk => 'ಸರಿ';
+
+  @override
+  String get adLeadFailed =>
+      'ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String profSubValidityDays(String days) {
+    return '$days ದಿನಗಳ ಮಾನ್ಯತೆ';
+  }
+
+  @override
+  String profSubPlanDays(String days) {
+    return '$days ದಿನಗಳು';
+  }
 }
