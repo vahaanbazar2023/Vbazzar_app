@@ -7358,4 +7358,33 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'మీరు ఇప్పటికే వాహన్ బజార్‌లో నమోదై ఉన్నారు, కాబట్టి రిఫరల్ కోడ్ వర్తించదు. రిఫరల్ కోడ్‌లు కొత్త యూజర్లకు మాత్రమే.';
+
+  @override
+  String get adLeadThanksTitle => 'మీ ఆసక్తికి ధన్యవాదాలు!';
+
+  @override
+  String adLeadThanksBody(String service) {
+    return '$service కోసం మీ అభ్యర్థన మాకు అందింది. మా బృందం త్వరలో మీకు కాల్ చేస్తుంది.';
+  }
+
+  @override
+  String get adLeadThanksBodyGeneric =>
+      'మీ అభ్యర్థన మాకు అందింది. మా బృందం త్వరలో మీకు కాల్ చేస్తుంది.';
+
+  @override
+  String get adLeadOk => 'సరే';
+
+  @override
+  String get adLeadFailed =>
+      'మీ అభ్యర్థనను పంపలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String profSubValidityDays(String days) {
+    return '$days రోజుల చెల్లుబాటు';
+  }
+
+  @override
+  String profSubPlanDays(String days) {
+    return '$days రోజులు';
+  }
 }

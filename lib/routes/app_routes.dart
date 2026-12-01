@@ -9,6 +9,8 @@ class AppRoutes {
   static const verifyOtp = '/verify-otp';
   static const completeProfile = '/complete-profile';
   static const home = '/home';
+  /// Not a registered page: ads with this value switch the main shell to its Rewards tab (AdTapActions).
+  static const rewards = '/rewards';
   static const profile = '/profile';
   static const manageProfile = '/manage-profile';
   static const walletDashboard = '/wallet-dashboard';
