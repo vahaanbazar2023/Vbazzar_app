@@ -7272,4 +7272,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'You\'re already registered on Vahaan Bazar, so the referral code can\'t be applied. Referral codes are for new users only.';
+
+  @override
+  String get adLeadThanksTitle => 'Thank you for your interest!';
+
+  @override
+  String adLeadThanksBody(String service) {
+    return 'We\'ve noted your request for $service. Our team will call you back shortly.';
+  }
+
+  @override
+  String get adLeadThanksBodyGeneric =>
+      'We\'ve noted your request. Our team will call you back shortly.';
+
+  @override
+  String get adLeadOk => 'Okay';
+
+  @override
+  String get adLeadFailed => 'Couldn\'t send your request. Please try again.';
+
+  @override
+  String profSubValidityDays(String days) {
+    return '$days days validity';
+  }
+
+  @override
+  String profSubPlanDays(String days) {
+    return '$days days';
+  }
 }

@@ -16,6 +16,7 @@ import '../../partner/models/partner_models.dart';
 import '../../partner/widgets/partner_cta_banner.dart';
 import '../controllers/service_support_controller.dart';
 import '../data/models/mechanic_model.dart';
+import '../../../core/ads/ad_tap_actions.dart';
 
 class ServiceProviderListView extends GetView<ServiceSupportController> {
   const ServiceProviderListView({super.key});
@@ -749,6 +750,14 @@ class _MechanicAdBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
+        // Call-back (CRM lead) ads and the Rewards tab are handled centrally.
+        if (await AdTapActions.handle(
+          adId: ad.id,
+          redirectType: ad.redirectType,
+          redirectValue: ad.redirectValue,
+        )) {
+          return;
+        }
         if (ad.isInternal) {
           final route = _resolveRoute(ad.redirectValue);
           if (route != null) Get.toNamed(route);

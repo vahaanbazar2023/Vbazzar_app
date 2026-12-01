@@ -7409,4 +7409,33 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'நீங்கள் ஏற்கனவே வாகன் பஜாரில் பதிவு செய்துள்ளீர்கள், எனவே பரிந்துரைக் குறியீட்டைப் பயன்படுத்த முடியாது. பரிந்துரைக் குறியீடுகள் புதிய பயனர்களுக்கு மட்டுமே.';
+
+  @override
+  String get adLeadThanksTitle => 'உங்கள் ஆர்வத்திற்கு நன்றி!';
+
+  @override
+  String adLeadThanksBody(String service) {
+    return '$service க்கான உங்கள் கோரிக்கை எங்களுக்குக் கிடைத்தது. எங்கள் குழு விரைவில் உங்களை அழைக்கும்.';
+  }
+
+  @override
+  String get adLeadThanksBodyGeneric =>
+      'உங்கள் கோரிக்கை எங்களுக்குக் கிடைத்தது. எங்கள் குழு விரைவில் உங்களை அழைக்கும்.';
+
+  @override
+  String get adLeadOk => 'சரி';
+
+  @override
+  String get adLeadFailed =>
+      'உங்கள் கோரிக்கையை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String profSubValidityDays(String days) {
+    return '$days நாள் செல்லுபடி';
+  }
+
+  @override
+  String profSubPlanDays(String days) {
+    return '$days நாட்கள்';
+  }
 }
