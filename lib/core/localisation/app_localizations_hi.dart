@@ -7287,4 +7287,33 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'आप पहले से वाहन बाज़ार पर रजिस्टर्ड हैं, इसलिए रेफ़रल कोड लागू नहीं हो सकता। रेफ़रल कोड केवल नए यूज़र्स के लिए है।';
+
+  @override
+  String get adLeadThanksTitle => 'आपकी रुचि के लिए धन्यवाद!';
+
+  @override
+  String adLeadThanksBody(String service) {
+    return '$service के लिए आपका अनुरोध हमें मिल गया है। हमारी टीम जल्द ही आपको कॉल करेगी।';
+  }
+
+  @override
+  String get adLeadThanksBodyGeneric =>
+      'आपका अनुरोध हमें मिल गया है। हमारी टीम जल्द ही आपको कॉल करेगी।';
+
+  @override
+  String get adLeadOk => 'ठीक है';
+
+  @override
+  String get adLeadFailed =>
+      'आपका अनुरोध नहीं भेजा जा सका। कृपया फिर से कोशिश करें।';
+
+  @override
+  String profSubValidityDays(String days) {
+    return '$days दिन की वैधता';
+  }
+
+  @override
+  String profSubPlanDays(String days) {
+    return '$days दिन';
+  }
 }

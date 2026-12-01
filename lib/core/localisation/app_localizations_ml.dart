@@ -7365,4 +7365,33 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get authReferralExistingUser =>
       'നിങ്ങൾ ഇതിനകം വാഹൻ ബസാറിൽ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്, അതിനാൽ റഫറൽ കോഡ് പ്രയോഗിക്കാനാകില്ല. റഫറൽ കോഡുകൾ പുതിയ ഉപയോക്താക്കൾക്ക് മാത്രം.';
+
+  @override
+  String get adLeadThanksTitle => 'നിങ്ങളുടെ താൽപ്പര്യത്തിന് നന്ദി!';
+
+  @override
+  String adLeadThanksBody(String service) {
+    return '$service എന്നതിനായുള്ള നിങ്ങളുടെ അഭ്യർത്ഥന ഞങ്ങൾക്ക് ലഭിച്ചു. ഞങ്ങളുടെ ടീം ഉടൻ നിങ്ങളെ വിളിക്കും.';
+  }
+
+  @override
+  String get adLeadThanksBodyGeneric =>
+      'നിങ്ങളുടെ അഭ്യർത്ഥന ഞങ്ങൾക്ക് ലഭിച്ചു. ഞങ്ങളുടെ ടീം ഉടൻ നിങ്ങളെ വിളിക്കും.';
+
+  @override
+  String get adLeadOk => 'ശരി';
+
+  @override
+  String get adLeadFailed =>
+      'നിങ്ങളുടെ അഭ്യർത്ഥന അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String profSubValidityDays(String days) {
+    return '$days ദിവസത്തെ സാധുത';
+  }
+
+  @override
+  String profSubPlanDays(String days) {
+    return '$days ദിവസം';
+  }
 }

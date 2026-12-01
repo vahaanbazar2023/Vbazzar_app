@@ -13371,6 +13371,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re already registered on Vahaan Bazar, so the referral code can\'t be applied. Referral codes are for new users only.'**
   String get authReferralExistingUser;
+
+  /// No description provided for @adLeadThanksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your interest!'**
+  String get adLeadThanksTitle;
+
+  /// No description provided for @adLeadThanksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve noted your request for {service}. Our team will call you back shortly.'**
+  String adLeadThanksBody(String service);
+
+  /// No description provided for @adLeadThanksBodyGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve noted your request. Our team will call you back shortly.'**
+  String get adLeadThanksBodyGeneric;
+
+  /// No description provided for @adLeadOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get adLeadOk;
+
+  /// No description provided for @adLeadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your request. Please try again.'**
+  String get adLeadFailed;
+
+  /// No description provided for @profSubValidityDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days validity'**
+  String profSubValidityDays(String days);
+
+  /// No description provided for @profSubPlanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String profSubPlanDays(String days);
 }
 
 class _AppLocalizationsDelegate
