@@ -31,6 +31,7 @@ import '../../app_tour/home_tour.dart';
 import '../data/models/dashboard_model.dart';
 import '../../categories/controllers/categories_controller.dart';
 import '../../categories/models/category_item.dart';
+import '../../../core/ads/ad_tap_actions.dart';
 
 /// Gate for any auction navigation from the home screen.
 /// Checks SUBT001 — if not active, redirects to the subscription screen.
@@ -1449,6 +1450,14 @@ class _AdBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
+        // Call-back (CRM lead) ads and the Rewards tab are handled centrally.
+        if (await AdTapActions.handle(
+          adId: ad.id,
+          redirectType: ad.redirectType,
+          redirectValue: ad.redirectValue,
+        )) {
+          return;
+        }
         if (ad.isInternal) {
           // Internal route — map redirect_value string to route
           final route = _resolveRoute(ad.redirectValue);

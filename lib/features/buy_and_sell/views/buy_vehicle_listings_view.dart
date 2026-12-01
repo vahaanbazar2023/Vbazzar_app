@@ -23,6 +23,7 @@ import '../domain/entities/buy_vehicle_entity.dart';
 import '../domain/entities/vehicle_category_entity.dart';
 import '../widgets/buy_sell_activity_fab.dart';
 import '../../app_tour/screen_tour.dart';
+import '../../../core/ads/ad_tap_actions.dart';
 
 class BuyVehicleListingsView extends GetView<BuyVehicleController> {
   const BuyVehicleListingsView({super.key});
@@ -408,6 +409,14 @@ class _ListingAdBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
+        // Call-back (CRM lead) ads and the Rewards tab are handled centrally.
+        if (await AdTapActions.handle(
+          adId: ad.id,
+          redirectType: ad.redirectType,
+          redirectValue: ad.redirectValue,
+        )) {
+          return;
+        }
         if (ad.isInternal) {
           final route = _resolveRoute(ad.redirectValue);
           if (route != null) Get.toNamed(route);

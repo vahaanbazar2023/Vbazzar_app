@@ -84,11 +84,11 @@ class ComboPlansTab extends StatelessWidget {
         color: AppColors.primary,
         onRefresh: () => ctrl.fetchCombos(isRefresh: true),
         child: ListView(
-          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
           children: [
             ...combos.asMap().entries.map(
               (e) => Padding(
-                padding: EdgeInsets.only(bottom: 14.h),
+                padding: EdgeInsets.only(bottom: 8.h),
                 child: _ComboCard(combo: e.value, index: e.key),
               ),
             ),
@@ -137,186 +137,168 @@ class _ComboCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final commonDays = combo.commonValidityDays;
+    // Validity badge: the one validity, or each plan's days in pill order ("30 / 15") when they differ.
+    final planDays = combo.plans.take(2).map((p) => p.effectiveDays).whereType<int>().toList();
+    final String? validityLabel = commonDays != null
+        ? l10n.profSubValidityDays('$commonDays')
+        : planDays.isNotEmpty
+        ? l10n.profSubPlanDays(planDays.join(' / '))
+        : null;
+    // Plan pills: the two API plans, labelled with their API names (days live in the header badge).
+    final pills = <Widget>[
+      for (final plan in combo.plans.take(2))
+        _PlanPill(
+          image: _chipImage(plan.typeCode, index),
+          // The plan's own name from the API (e.g. "Gold", "Pro"); the type label only if it has none.
+          label: plan.name.trim().isNotEmpty ? plan.name.trim() : plan.displayName,
+        ),
+    ];
+    // Small note on the right edge: the admin's support_label from the API, else the old support line.
+    final apiLabel = combo.supportLabel ?? '';
+    final supportLabel = apiLabel.isNotEmpty ? apiLabel : (index == 0
+        ? l10n.profSubPrioritySupport
+        : index == 1
+        ? l10n.profSubStandardSupport
+        : l10n.profSubEmailSupport)
+        .replaceAll('\n', ' '); // the strings carry a line break for the old 3-column chips
+
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: AppColors.grey300),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 12,
-            offset: const Offset(0, 3),
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
           ),
         ],
       ),
-      padding: EdgeInsets.all(16.r),
+      padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 8.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // ── Header: image + name + description ────────────────
+          // ── Header: icon + name + validity badge ───────────────
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 52.r,
-                height: 52.r,
+                width: 32.r,
+                height: 32.r,
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFF0F0),
-                  borderRadius: BorderRadius.circular(14.r),
+                  borderRadius: BorderRadius.circular(9.r),
                 ),
-                padding: EdgeInsets.all(8.r),
+                padding: EdgeInsets.all(5.r),
                 child: Image.asset(
                   _comboHeaderImage(index),
                   fit: BoxFit.contain,
                 ),
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 10.w),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      combo.name,
-                      style: TextStyle(
-                        fontFamily: 'Montserrat',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15.sp,
-                        color: AppColors.black,
-                      ),
-                    ),
-                    SizedBox(height: 3.h),
-                    Text(
-                      combo.description?.isNotEmpty == true
-                          ? combo.description!
-                          : context.l10n.profSubGetBestValue,
-                      style: TextStyle(
-                        fontFamily: 'Montserrat',
-                        fontSize: 11.sp,
-                        color: AppColors.grey500,
-                        height: 1.4,
-                      ),
-                      maxLines: 2,
-                    ),
-                  ],
+                child: Text(
+                  combo.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14.sp,
+                    color: AppColors.black,
+                  ),
+                ),
+              ),
+              if (validityLabel != null) ...[
+                SizedBox(width: 8.w),
+                _ValidityBadge(label: validityLabel),
+              ],
+            ],
+          ),
+          SizedBox(height: 6.h),
+          // ── Included plans ─────────────────────────────────────
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Wrap(spacing: 6.w, runSpacing: 6.h, children: pills),
+              ),
+              SizedBox(width: 6.w),
+              Text(
+                supportLabel,
+                maxLines: 1,
+                softWrap: false,
+                style: TextStyle(
+                  fontFamily: 'Montserrat',
+                  fontSize: 9.sp,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.grey500,
                 ),
               ),
             ],
           ),
-          SizedBox(height: 14.h),
-          // ── 3 chips: API plans (2) + 1 static support chip ────
-          IntrinsicHeight(
-            child: Row(
-              children: [
-                // Chip 1
-                Expanded(
-                  child: _PlanChip(
-                    image: combo.plans.isNotEmpty
-                        ? _chipImage(combo.plans[0].typeCode, index)
-                        : AppAssets.subIconKing,
-                    label: combo.plans.isNotEmpty
-                        ? combo.plans[0].displayName
-                        : context.l10n.profSubAuctionAccessPlan,
-                  ),
-                ),
-                // Divider
-                VerticalDivider(
-                  width: 1,
-                  thickness: 2,
-                  color: AppColors.grey200,
-                ),
-                // Chip 2
-                Expanded(
-                  child: _PlanChip(
-                    image: combo.plans.length > 1
-                        ? _chipImage(combo.plans[1].typeCode, index)
-                        : AppAssets.subIconShield,
-                    label: combo.plans.length > 1
-                        ? combo.plans[1].displayName
-                        : context.l10n.profSubVehicleDetailsPlan,
-                  ),
-                ),
-                // Divider
-                VerticalDivider(
-                  width: 1,
-                  thickness: 2,
-                  color: AppColors.grey200,
-                ),
-                // Chip 3 — static support
-                Expanded(
-                  child: _PlanChip(
-                    image: AppAssets.subIconSupport,
-                    label: index == 0
-                        ? context.l10n.profSubPrioritySupport
-                        : index == 1
-                        ? context.l10n.profSubStandardSupport
-                        : context.l10n.profSubEmailSupport,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: 14.h),
-          const Divider(height: 1, color: Color(0xFFF0F0F0)),
-          SizedBox(height: 12.h),
+          SizedBox(height: 8.h),
           // ── Price + Pay Now ────────────────────────────────────
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          '₹${_fmt(combo.sellingPrice)}',
-                          style: TextStyle(
-                            fontFamily: 'Montserrat',
-                            fontWeight: FontWeight.w800,
-                            fontSize: 20.sp,
-                            color: AppColors.primary,
-                          ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    children: [
+                      Text(
+                        '₹${_fmt(combo.sellingPrice)}',
+                        style: TextStyle(
+                          fontFamily: 'Montserrat',
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16.sp,
+                          color: AppColors.primary,
                         ),
-                        SizedBox(width: 8.w),
-                        Container(
-                          width: 1,
-                          height: 16.h,
-                          color: AppColors.grey300,
-                        ),
-                        SizedBox(width: 8.w),
+                      ),
+                      if (combo.actualPrice > combo.sellingPrice) ...[
+                        SizedBox(width: 6.w),
                         Text(
                           '₹${_fmt(combo.actualPrice)}',
                           style: TextStyle(
                             fontFamily: 'Montserrat',
-                            fontSize: 13.sp,
+                            fontSize: 11.sp,
                             color: AppColors.grey400,
                             decoration: TextDecoration.lineThrough,
                             decorationColor: AppColors.grey400,
                           ),
                         ),
                       ],
-                    ),
-                    if (combo.savings > 0) ...[
-                      SizedBox(height: 2.h),
-                      Text(
-                        context.l10n.profSubSave(_fmt(combo.savings)),
-                        style: TextStyle(
-                          fontFamily: 'Montserrat',
-                          fontSize: 10.sp,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF2E7D32),
+                      if (combo.savings > 0) ...[
+                        SizedBox(width: 6.w),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE8F5E9),
+                            borderRadius: BorderRadius.circular(6.r),
+                          ),
+                          child: Text(
+                            l10n.profSubSave(_fmt(combo.savings)),
+                            style: TextStyle(
+                              fontFamily: 'Montserrat',
+                              fontSize: 9.sp,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF2E7D32),
+                            ),
+                          ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
               SizedBox(width: 8.w),
               _PayNowButton(
-                label: context.l10n.profSubPayNow,
+                label: l10n.profSubPayNow,
                 onTap: () => _onPayNow(
                   context,
                   combo.comboCode,
@@ -507,33 +489,35 @@ class _OwnerPackCard extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Plan chip — bordered box: PNG icon top + label bottom
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _PlanChip extends StatelessWidget {
+/// Compact included-plan pill: small icon + one-line label.
+class _PlanPill extends StatelessWidget {
   final String image;
   final String label;
-  const _PlanChip({required this.image, required this.label});
+  const _PlanPill({required this.image, required this.label});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.h),
-      child: Column(
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF7F7F7),
+        borderRadius: BorderRadius.circular(8.r),
+        border: Border.all(color: AppColors.grey200),
+      ),
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(image, width: 30.r, height: 30.r, fit: BoxFit.contain),
-          SizedBox(height: 6.h),
+          Image.asset(image, width: 14.r, height: 14.r, fit: BoxFit.contain),
+          SizedBox(width: 4.w),
           Text(
             label,
-            textAlign: TextAlign.center,
+            maxLines: 1,
+            softWrap: false,
             style: TextStyle(
               fontFamily: 'Montserrat',
               fontSize: 10.sp,
-              color: AppColors.grey600,
-              height: 1.3,
               fontWeight: FontWeight.w500,
+              color: AppColors.textPrimary,
             ),
           ),
         ],
@@ -542,9 +526,38 @@ class _PlanChip extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Pay Now button — GradientButton.filled
-// ─────────────────────────────────────────────────────────────────────────────
+/// "365 days validity" — the admin-set combo validity (or the plans' shared days).
+class _ValidityBadge extends StatelessWidget {
+  final String label;
+  const _ValidityBadge({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.schedule_rounded, size: 11.r, color: AppColors.primary),
+          SizedBox(width: 3.w),
+          Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Montserrat',
+              fontSize: 9.5.sp,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 class _PayNowButton extends StatelessWidget {
   final String label;
@@ -568,9 +581,8 @@ class _PayNowButton extends StatelessWidget {
 // Shimmer skeleton
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// Mirrors the loaded screen: two combo cards (header, three plan chips with
-/// dividers, price row with the Pay Now button) and the owner-contact-pack
-/// section, in the same cards, padding and spacing.
+/// Mirrors the loaded screen: four compact combo cards (header with validity
+/// badge, plan pills, price row with the Pay Now button).
 class _ComboShimmer extends StatelessWidget {
   BoxDecoration _cardDecoration(Color border) => BoxDecoration(
     color: Colors.white,
@@ -585,101 +597,39 @@ class _ComboShimmer extends StatelessWidget {
     ],
   );
 
-  Widget _chip() => Padding(
-    padding: EdgeInsets.symmetric(vertical: 8.h),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SkeletonBox(width: 30.r, height: 30.r, radius: 8),
-        SizedBox(height: 6.h),
-        SkeletonBox(width: 60.w, height: 10.h),
-        SizedBox(height: 3.h),
-        SkeletonBox(width: 40.w, height: 10.h),
-      ],
-    ),
-  );
-
   Widget _comboCard() => Container(
     decoration: _cardDecoration(AppColors.grey300),
-    padding: EdgeInsets.all(16.r),
+    padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 10.h),
     child: AppShimmer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SkeletonBox(width: 52.r, height: 52.r, radius: 14),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SkeletonBox(width: 150.w, height: 15.h),
-                    SizedBox(height: 6.h),
-                    SkeletonBox(height: 11.h),
-                    SizedBox(height: 4.h),
-                    SkeletonBox(width: 120.w, height: 11.h),
-                  ],
-                ),
-              ),
+              SkeletonBox(width: 32.r, height: 32.r, radius: 9),
+              SizedBox(width: 10.w),
+              SkeletonBox(width: 140.w, height: 14.h),
+              const Spacer(),
+              SkeletonBox(width: 80.w, height: 16.h, radius: 20),
             ],
           ),
-          SizedBox(height: 14.h),
-          IntrinsicHeight(
-            child: Row(
-              children: [
-                Expanded(child: _chip()),
-                VerticalDivider(width: 1, thickness: 2, color: AppColors.grey200),
-                Expanded(child: _chip()),
-                VerticalDivider(width: 1, thickness: 2, color: AppColors.grey200),
-                Expanded(child: _chip()),
-              ],
-            ),
-          ),
-          SizedBox(height: 14.h),
-          const Divider(height: 1, color: Color(0xFFF0F0F0)),
-          SizedBox(height: 12.h),
+          SizedBox(height: 8.h),
           Row(
             children: [
-              SkeletonBox(width: 72.w, height: 20.h),
-              SizedBox(width: 8.w),
-              SkeletonBox(width: 1, height: 16.h, radius: 0),
-              SizedBox(width: 8.w),
-              SkeletonBox(width: 48.w, height: 13.h),
-              const Spacer(),
-              SkeletonBox(width: 100.w, height: 28.h, radius: 20),
+              SkeletonBox(width: 96.w, height: 22.h, radius: 8),
+              SizedBox(width: 6.w),
+              SkeletonBox(width: 96.w, height: 22.h, radius: 8),
+              SizedBox(width: 6.w),
+              SkeletonBox(width: 80.w, height: 22.h, radius: 8),
             ],
           ),
-        ],
-      ),
-    ),
-  );
-
-  Widget _packCard() => Container(
-    decoration: _cardDecoration(const Color(0xFFEEEEEE)),
-    padding: EdgeInsets.all(16.r),
-    child: AppShimmer(
-      child: Row(
-        children: [
-          SkeletonBox(width: 52.r, height: 52.r, radius: 14),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SkeletonBox(width: 130.w, height: 14.h),
-                SizedBox(height: 5.h),
-                SkeletonBox(width: 90.w, height: 11.h),
-              ],
-            ),
-          ),
-          SizedBox(width: 10.w),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          SizedBox(height: 10.h),
+          Row(
             children: [
               SkeletonBox(width: 64.w, height: 18.h),
-              SizedBox(height: 8.h),
+              SizedBox(width: 6.w),
+              SkeletonBox(width: 40.w, height: 11.h),
+              const Spacer(),
               SkeletonBox(width: 100.w, height: 28.h, radius: 20),
             ],
           ),
@@ -690,19 +640,13 @@ class _ComboShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),
+    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
     physics: const NeverScrollableScrollPhysics(),
     children: [
-      _comboCard(),
-      SizedBox(height: 14.h),
-      _comboCard(),
-      SizedBox(height: 18.h),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: AppShimmer(child: SkeletonBox(width: 160.w, height: 14.h)),
-      ),
-      SizedBox(height: 10.h),
-      _packCard(),
+      for (var i = 0; i < 4; i++) ...[
+        _comboCard(),
+        SizedBox(height: 10.h),
+      ],
     ],
   );
 }
