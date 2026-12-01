@@ -7305,17 +7305,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adLeadRequestReceived => 'Request received';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'Request account deletion?';
 
   @override
   String get deleteAccountBody =>
-      'This permanently deletes your VahaanBazar account. Your name, phone number, email and location are erased and you are signed out on every device. Any wallet balance, reward coins and active plans on this account are lost. Payment records are kept only where the law requires it. This cannot be undone.';
+      'We\'ll delete your VahaanBazar account and its personal data (name, phone number, email and location) within 30 days. You\'ll be signed out on all your devices now. Any wallet balance, reward coins and active plans on this account will be lost. Payment records are kept only where the law requires it. Changed your mind? Sign in again before then and the request is cancelled.';
 
   @override
-  String get deleteAccountConfirmButton => 'Delete account';
+  String get deleteAccountConfirmButton => 'Request deletion';
 
   @override
-  String get accountDeleted => 'Your account has been deleted.';
+  String get accountDeleted =>
+      'Deletion requested. Your account will be deleted within 30 days.';
 
   @override
   String get deleteAccountFailed =>

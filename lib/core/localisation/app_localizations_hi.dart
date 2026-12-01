@@ -7321,17 +7321,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get adLeadRequestReceived => 'अनुरोध प्राप्त हुआ';
 
   @override
-  String get deleteAccountTitle => 'अपना खाता हटाएं?';
+  String get deleteAccountTitle => 'खाता हटाने का अनुरोध करें?';
 
   @override
   String get deleteAccountBody =>
-      'इससे आपका VahaanBazar खाता हमेशा के लिए हट जाएगा। आपका नाम, फ़ोन नंबर, ईमेल और स्थान मिटा दिए जाएंगे और आप हर डिवाइस से साइन आउट हो जाएंगे। इस खाते का वॉलेट बैलेंस, रिवॉर्ड कॉइन और सक्रिय प्लान खत्म हो जाएंगे। भुगतान रिकॉर्ड केवल वहीं रखे जाते हैं जहां कानून इसकी मांग करता है। इसे वापस नहीं किया जा सकता।';
+      'हम 30 दिनों के भीतर आपका VahaanBazar खाता और उसका व्यक्तिगत डेटा (नाम, फ़ोन नंबर, ईमेल और स्थान) हटा देंगे। आप अभी अपने सभी डिवाइस से साइन आउट हो जाएंगे। इस खाते का वॉलेट बैलेंस, रिवॉर्ड कॉइन और सक्रिय प्लान खत्म हो जाएंगे। भुगतान रिकॉर्ड केवल वहीं रखे जाते हैं जहां कानून इसकी मांग करता है। मन बदल गया? उससे पहले फिर से साइन इन करें, अनुरोध रद्द हो जाएगा।';
 
   @override
-  String get deleteAccountConfirmButton => 'खाता हटाएं';
+  String get deleteAccountConfirmButton => 'हटाने का अनुरोध करें';
 
   @override
-  String get accountDeleted => 'आपका खाता हटा दिया गया है।';
+  String get accountDeleted =>
+      'अनुरोध दर्ज हो गया। आपका खाता 30 दिनों के भीतर हटा दिया जाएगा।';
 
   @override
   String get deleteAccountFailed =>
