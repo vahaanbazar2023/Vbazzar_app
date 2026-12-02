@@ -896,22 +896,36 @@ class BuyVehicleController extends GetxController {
     String sbVehicleId, {
     String categoryCode = '',
   }) async {
-    // Step 1: unlock owner contact
-    try {
-      final uid = await _userId;
-      await repository.userInterest(
-        vehicleId: sbVehicleId,
-        userId: uid,
-        vehicleOffer: null,
-        isInterested: '',
-        ownerDetailsAccess: 'yes',
-        vehicleDetailsAccess: '',
-        inspectionRequest: '',
-      );
-      debugPrint('✅ unlockOwnerContact: userInterest sent for $sbVehicleId');
-    } catch (e) {
-      debugPrint('⚠️ unlockOwnerContact: userInterest failed: $e');
-      // Continue to fetch anyway — might already be unlocked
+    // Step 1: unlock owner contact. The paid credit is created when the backend records the payment; if this call
+    // still gets there first it is refused (OWNER_CONTACT_PACK_REQUIRED), so retry a few times instead of leaving
+    // the vehicle locked and the paid credit to be used on the next vehicle.
+    const retryDelays = [Duration(seconds: 1), Duration(seconds: 2), Duration(seconds: 3)];
+    for (var attempt = 0; attempt <= retryDelays.length; attempt++) {
+      try {
+        final uid = await _userId;
+        final result = await repository.userInterest(
+          vehicleId: sbVehicleId,
+          userId: uid,
+          vehicleOffer: null,
+          isInterested: '',
+          ownerDetailsAccess: 'yes',
+          vehicleDetailsAccess: '',
+          inspectionRequest: '',
+        );
+        if (result['status'] == 'success') {
+          unlockedOwnerVehicleIds.add(sbVehicleId);
+          debugPrint('✅ unlockOwnerContact: unlocked $sbVehicleId');
+          break;
+        }
+        final code = _extractErrorCode(result);
+        final creditNotReady = _is402(result) || code == 'OWNER_CONTACT_PACK_REQUIRED';
+        debugPrint('⚠️ unlockOwnerContact: attempt ${attempt + 1} refused ($code)');
+        if (!creditNotReady || attempt == retryDelays.length) break;
+      } catch (e) {
+        debugPrint('⚠️ unlockOwnerContact: attempt ${attempt + 1} failed: $e');
+        if (attempt == retryDelays.length) break;
+      }
+      await Future.delayed(retryDelays[attempt]);
     }
 
     // Step 2: silent refresh — keeps existing UI visible while fetching.
