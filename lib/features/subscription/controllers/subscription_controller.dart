@@ -9,6 +9,7 @@ import '../models/subscription_image.dart';
 import '../models/user_subscription.dart';
 import '../services/subscription_guard_service.dart';
 import '../services/subscription_service.dart';
+import '../../../core/services/guest_session.dart';
 
 class SubscriptionController extends GetxController {
   final SubscriptionService _service;
@@ -96,6 +97,7 @@ class SubscriptionController extends GetxController {
   }
 
   void onContinue() {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (selectedPlan == null) return;
     Get.toNamed(
       AppRoutes.subscriptionConfirm,

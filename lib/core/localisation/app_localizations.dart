@@ -13419,6 +13419,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request received'**
   String get adLeadRequestReceived;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request account deletion?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll delete your VahaanBazar account and its personal data (name, phone number, email and location) within 30 days. You\'ll be signed out on all your devices now. Any wallet balance, reward coins and active plans on this account will be lost. Payment records are kept only where the law requires it. Changed your mind? Sign in again before then and the request is cancelled.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Request deletion'**
+  String get deleteAccountConfirmButton;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion requested. Your account will be deleted within 30 days.'**
+  String get accountDeleted;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t delete your account. Please check your connection and try again.'**
+  String get deleteAccountFailed;
+
+  /// No description provided for @exploreWithoutSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore without signing in'**
+  String get exploreWithoutSignIn;
+
+  /// No description provided for @guestSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get guestSignInTitle;
+
+  /// No description provided for @guestSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can browse vehicles without an account. To bid, buy a plan, save vehicles, contact sellers or sell your vehicle, sign in with your mobile number.'**
+  String get guestSignInBody;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @guestSessionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the app right now. Please check your connection and try again.'**
+  String get guestSessionFailed;
 }
 
 class _AppLocalizationsDelegate
