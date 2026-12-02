@@ -7385,4 +7385,39 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get adLeadRequestReceived => 'ವಿನಂತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ';
+
+  @override
+  String get deleteAccountTitle => 'ಖಾತೆ ಅಳಿಸಲು ವಿನಂತಿಸಬೇಕೆ?';
+
+  @override
+  String get deleteAccountBody =>
+      '30 ದಿನಗಳೊಳಗೆ ನಿಮ್ಮ VahaanBazar ಖಾತೆ ಮತ್ತು ಅದರ ವೈಯಕ್ತಿಕ ಡೇಟಾವನ್ನು (ಹೆಸರು, ಫೋನ್ ಸಂಖ್ಯೆ, ಇಮೇಲ್ ಮತ್ತು ಸ್ಥಳ) ಅಳಿಸುತ್ತೇವೆ. ನೀವು ಈಗಲೇ ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಸೈನ್ ಔಟ್ ಆಗುತ್ತೀರಿ. ಈ ಖಾತೆಯ ವಾಲೆಟ್ ಬ್ಯಾಲೆನ್ಸ್, ರಿವಾರ್ಡ್ ಕಾಯಿನ್‌ಗಳು ಮತ್ತು ಸಕ್ರಿಯ ಪ್ಲಾನ್‌ಗಳು ಕಳೆದುಹೋಗುತ್ತವೆ. ಕಾನೂನು ಬಯಸುವಲ್ಲಿ ಮಾತ್ರ ಪಾವತಿ ದಾಖಲೆಗಳನ್ನು ಇರಿಸಲಾಗುತ್ತದೆ. ಮನಸ್ಸು ಬದಲಾಯಿತೇ? ಅದಕ್ಕೂ ಮೊದಲು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿದರೆ ವಿನಂತಿ ರದ್ದಾಗುತ್ತದೆ.';
+
+  @override
+  String get deleteAccountConfirmButton => 'ಅಳಿಸಲು ವಿನಂತಿಸಿ';
+
+  @override
+  String get accountDeleted =>
+      'ವಿನಂತಿ ದಾಖಲಾಗಿದೆ. ನಿಮ್ಮ ಖಾತೆಯನ್ನು 30 ದಿನಗಳೊಳಗೆ ಅಳಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get deleteAccountFailed =>
+      'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get exploreWithoutSignIn => 'ಸೈನ್ ಇನ್ ಮಾಡದೆ ನೋಡಿ';
+
+  @override
+  String get guestSignInTitle => 'ಮುಂದುವರಿಯಲು ಸೈನ್ ಇನ್ ಮಾಡಿ';
+
+  @override
+  String get guestSignInBody =>
+      'ಖಾತೆ ಇಲ್ಲದೆಯೇ ನೀವು ವಾಹನಗಳನ್ನು ನೋಡಬಹುದು. ಬಿಡ್ ಮಾಡಲು, ಪ್ಲಾನ್ ಖರೀದಿಸಲು, ವಾಹನಗಳನ್ನು ಉಳಿಸಲು, ಮಾರಾಟಗಾರರನ್ನು ಸಂಪರ್ಕಿಸಲು ಅಥವಾ ನಿಮ್ಮ ವಾಹನವನ್ನು ಮಾರಾಟ ಮಾಡಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.';
+
+  @override
+  String get notNow => 'ಈಗ ಬೇಡ';
+
+  @override
+  String get guestSessionFailed =>
+      'ಈಗ ಆ್ಯಪ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 }

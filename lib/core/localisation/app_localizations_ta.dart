@@ -7441,4 +7441,39 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get adLeadRequestReceived => 'கோரிக்கை பெறப்பட்டது';
+
+  @override
+  String get deleteAccountTitle => 'கணக்கை நீக்கக் கோரவா?';
+
+  @override
+  String get deleteAccountBody =>
+      '30 நாட்களுக்குள் உங்கள் VahaanBazar கணக்கையும் அதன் தனிப்பட்ட தரவையும் (பெயர், தொலைபேசி எண், மின்னஞ்சல், இருப்பிடம்) நீக்குவோம். இப்போதே உங்கள் எல்லா சாதனங்களிலிருந்தும் வெளியேற்றப்படுவீர்கள். இந்தக் கணக்கில் உள்ள வாலட் இருப்பு, ரிவார்டு காயின்கள் மற்றும் செயலில் உள்ள திட்டங்கள் இழக்கப்படும். சட்டம் கோரும் இடங்களில் மட்டுமே கட்டணப் பதிவுகள் வைக்கப்படும். மனம் மாறிவிட்டதா? அதற்கு முன் மீண்டும் உள்நுழைந்தால் கோரிக்கை ரத்தாகும்.';
+
+  @override
+  String get deleteAccountConfirmButton => 'நீக்கக் கோரு';
+
+  @override
+  String get accountDeleted =>
+      'கோரிக்கை பதிவானது. உங்கள் கணக்கு 30 நாட்களுக்குள் நீக்கப்படும்.';
+
+  @override
+  String get deleteAccountFailed =>
+      'உங்கள் கணக்கை நீக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get exploreWithoutSignIn => 'உள்நுழையாமல் பாருங்கள்';
+
+  @override
+  String get guestSignInTitle => 'தொடர உள்நுழையவும்';
+
+  @override
+  String get guestSignInBody =>
+      'கணக்கு இல்லாமலேயே வாகனங்களைப் பார்க்கலாம். ஏலம் கேட்க, திட்டம் வாங்க, வாகனங்களைச் சேமிக்க, விற்பனையாளர்களைத் தொடர்புகொள்ள அல்லது உங்கள் வாகனத்தை விற்க, உங்கள் மொபைல் எண்ணுடன் உள்நுழையவும்.';
+
+  @override
+  String get notNow => 'இப்போது வேண்டாம்';
+
+  @override
+  String get guestSessionFailed =>
+      'இப்போது ஆப்பைத் திறக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
 }

@@ -15,6 +15,7 @@ import '../../subscription/models/subscription_plan.dart';
 import '../../subscription/services/subscription_service.dart';
 import '../../subscription/views/single_plan_payment_screen.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/services/guest_session.dart';
 
 class ServiceSupportController extends GetxController
     with WidgetsBindingObserver {
@@ -293,6 +294,7 @@ class ServiceSupportController extends GetxController
   /// - mobile_number non-empty → open dialer directly.
   /// - mobile_number empty → show SinglePlanPaymentScreen (SUBT007).
   Future<void> contactMechanic(Mechanic mechanic) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (mechanic.hasValidMobile) {
       _launchDialer(mechanic.mobileNumber);
       return;

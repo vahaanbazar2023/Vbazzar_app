@@ -10,6 +10,8 @@ import '../../../core/extensions/context_extensions.dart';
 import '../../../core/utils/input_formatters.dart';
 import '../controllers/auth_controller.dart';
 import 'login_widgets.dart';
+import '../../../core/services/guest_session.dart';
+import '../../../routes/app_routes.dart';
 
 class LoginWithOtp extends StatefulWidget {
   const LoginWithOtp({super.key});
@@ -543,6 +545,10 @@ class _LoginWithOtpState extends State<LoginWithOtp> {
                                                   ),
                                           );
                                         }),
+                                        // Browsing needs no account (App Store 5.1.1(v)). A guest sent here
+                                        // to sign in uses the same link to go back to browsing.
+                                        SizedBox(height: 6.h),
+                                        Center(child: _ExploreAsGuestButton()),
                                       ],
                                     ),
                             ),
@@ -662,6 +668,62 @@ extension _ReferralStatusView on _LoginWithOtpState {
         ),
       );
     });
+  }
+}
+
+class _ExploreAsGuestButton extends StatefulWidget {
+  @override
+  State<_ExploreAsGuestButton> createState() => _ExploreAsGuestButtonState();
+}
+
+class _ExploreAsGuestButtonState extends State<_ExploreAsGuestButton> {
+  bool _busy = false;
+
+  Future<void> _go() async {
+    if (GuestSession.isGuest) {
+      // Already browsing as a guest: just go back to where they were.
+      if (Navigator.of(context).canPop()) {
+        Get.back();
+      } else {
+        Get.offAllNamed(AppRoutes.home);
+      }
+      return;
+    }
+    setState(() => _busy = true);
+    final ok = await GuestSession.browseAsGuest();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!ok) {
+      CustomSnackbar.show(
+        message: context.l10n.guestSessionFailed,
+        type: SnackbarType.error,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      key: const Key('exploreWithoutSignIn'),
+      onPressed: _busy ? null : _go,
+      child: _busy
+          ? SizedBox(
+              width: 18.r,
+              height: 18.r,
+              child: const CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Text(
+              context.l10n.exploreWithoutSignIn,
+              style: TextStyle(
+                fontFamily: 'Montserrat',
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.primary,
+                decoration: TextDecoration.underline,
+                decorationColor: AppColors.primary,
+              ),
+            ),
+    );
   }
 }
 

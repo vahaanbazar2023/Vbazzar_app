@@ -7390,4 +7390,39 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get adLeadRequestReceived => 'అభ్యర్థన అందింది';
+
+  @override
+  String get deleteAccountTitle => 'ఖాతా తొలగింపు కోసం అభ్యర్థించాలా?';
+
+  @override
+  String get deleteAccountBody =>
+      '30 రోజుల్లో మీ VahaanBazar ఖాతాను మరియు దాని వ్యక్తిగత డేటాను (పేరు, ఫోన్ నంబర్, ఈమెయిల్, లొకేషన్) తొలగిస్తాము. మీరు ఇప్పుడే మీ అన్ని పరికరాల నుండి సైన్ అవుట్ అవుతారు. ఈ ఖాతాలోని వాలెట్ బ్యాలెన్స్, రివార్డ్ కాయిన్లు మరియు యాక్టివ్ ప్లాన్‌లు పోతాయి. చట్టం కోరిన చోట మాత్రమే చెల్లింపు రికార్డులు ఉంచబడతాయి. మనసు మార్చుకున్నారా? ఆలోపు మళ్లీ సైన్ ఇన్ చేస్తే అభ్యర్థన రద్దవుతుంది.';
+
+  @override
+  String get deleteAccountConfirmButton => 'తొలగింపు అభ్యర్థించు';
+
+  @override
+  String get accountDeleted =>
+      'అభ్యర్థన నమోదైంది. మీ ఖాతా 30 రోజుల్లో తొలగించబడుతుంది.';
+
+  @override
+  String get deleteAccountFailed =>
+      'మీ ఖాతాను తొలగించలేకపోయాము. దయచేసి మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get exploreWithoutSignIn => 'సైన్ ఇన్ చేయకుండా చూడండి';
+
+  @override
+  String get guestSignInTitle => 'కొనసాగించడానికి సైన్ ఇన్ చేయండి';
+
+  @override
+  String get guestSignInBody =>
+      'ఖాతా లేకుండానే మీరు వాహనాలను చూడవచ్చు. బిడ్ చేయడానికి, ప్లాన్ కొనడానికి, వాహనాలను సేవ్ చేయడానికి, విక్రేతలను సంప్రదించడానికి లేదా మీ వాహనాన్ని అమ్మడానికి మీ మొబైల్ నంబర్‌తో సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get notNow => 'ఇప్పుడు కాదు';
+
+  @override
+  String get guestSessionFailed =>
+      'ఇప్పుడు యాప్‌ను తెరవలేకపోయాము. దయచేసి మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
 }

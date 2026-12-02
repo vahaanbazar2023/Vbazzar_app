@@ -3188,5 +3188,15 @@
       }
     }
   },
-  "adLeadRequestReceived": "Request received"
+  "adLeadRequestReceived": "Request received",
+  "deleteAccountTitle": "Request account deletion?",
+  "deleteAccountBody": "We'll delete your VahaanBazar account and its personal data (name, phone number, email and location) within 30 days. You'll be signed out on all your devices now. Any wallet balance, reward coins and active plans on this account will be lost. Payment records are kept only where the law requires it. Changed your mind? Sign in again before then and the request is cancelled.",
+  "deleteAccountConfirmButton": "Request deletion",
+  "accountDeleted": "Deletion requested. Your account will be deleted within 30 days.",
+  "deleteAccountFailed": "We couldn't delete your account. Please check your connection and try again.",
+  "exploreWithoutSignIn": "Explore without signing in",
+  "guestSignInTitle": "Sign in to continue",
+  "guestSignInBody": "You can browse vehicles without an account. To bid, buy a plan, save vehicles, contact sellers or sell your vehicle, sign in with your mobile number.",
+  "notNow": "Not now",
+  "guestSessionFailed": "Couldn't open the app right now. Please check your connection and try again."
 }
