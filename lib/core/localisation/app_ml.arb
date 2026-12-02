@@ -2250,5 +2250,6 @@
   "adLeadOk": "ശരി",
   "adLeadFailed": "നിങ്ങളുടെ അഭ്യർത്ഥന അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
   "profSubValidityDays": "{days} ദിവസത്തെ സാധുത",
-  "profSubPlanDays": "{days} ദിവസം"
+  "profSubPlanDays": "{days} ദിവസം",
+  "adLeadRequestReceived": "അഭ്യർത്ഥന ലഭിച്ചു"
 }

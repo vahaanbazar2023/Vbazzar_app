@@ -2250,5 +2250,6 @@
   "adLeadOk": "சரி",
   "adLeadFailed": "உங்கள் கோரிக்கையை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
   "profSubValidityDays": "{days} நாள் செல்லுபடி",
-  "profSubPlanDays": "{days} நாட்கள்"
+  "profSubPlanDays": "{days} நாட்கள்",
+  "adLeadRequestReceived": "கோரிக்கை பெறப்பட்டது"
 }
