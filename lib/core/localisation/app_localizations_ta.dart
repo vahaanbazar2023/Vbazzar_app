@@ -7438,4 +7438,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String profSubPlanDays(String days) {
     return '$days நாட்கள்';
   }
+
+  @override
+  String get adLeadRequestReceived => 'கோரிக்கை பெறப்பட்டது';
 }

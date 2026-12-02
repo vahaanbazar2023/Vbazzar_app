@@ -7300,4 +7300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String profSubPlanDays(String days) {
     return '$days days';
   }
+
+  @override
+  String get adLeadRequestReceived => 'Request received';
 }
