@@ -7387,4 +7387,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String profSubPlanDays(String days) {
     return '$days రోజులు';
   }
+
+  @override
+  String get adLeadRequestReceived => 'అభ్యర్థన అందింది';
 }

@@ -2312,5 +2312,6 @@
   "adLeadOk": "ठीक है",
   "adLeadFailed": "आपका अनुरोध नहीं भेजा जा सका। कृपया फिर से कोशिश करें।",
   "profSubValidityDays": "{days} दिन की वैधता",
-  "profSubPlanDays": "{days} दिन"
+  "profSubPlanDays": "{days} दिन",
+  "adLeadRequestReceived": "अनुरोध प्राप्त हुआ"
 }
