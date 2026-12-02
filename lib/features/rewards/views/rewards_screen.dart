@@ -22,7 +22,12 @@ class RewardsScreen extends StatefulWidget {
 
 class _RewardsScreenState extends State<RewardsScreen>
     with AutomaticKeepAliveClientMixin {
-  late final ProfileController _ctrl;
+  // Same guard as ProfileScreen: popping a pushed /profile (or wallet) route disposes the ProfileController its
+  // binding created, together with the shell's lazy factory, so a plain Get.find crashed this tab with
+  // "ProfileController not found". Re-create it on demand, also after this kept-alive tab was built.
+  ProfileController get _ctrl => Get.isRegistered<ProfileController>()
+      ? Get.find<ProfileController>()
+      : Get.put(ProfileController());
 
   @override
   bool get wantKeepAlive => true;
@@ -30,7 +35,6 @@ class _RewardsScreenState extends State<RewardsScreen>
   @override
   void initState() {
     super.initState();
-    _ctrl = Get.find<ProfileController>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _ctrl.fetchWalletDashboard();
       _ctrl.fetchCoinConversionEligibility();
