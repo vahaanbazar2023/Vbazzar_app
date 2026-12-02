@@ -272,13 +272,22 @@ class PaymentController extends GetxController
   }
 
   @override
-  void onPaymentSuccess(dynamic response) {
+  void onPaymentSuccess(dynamic response) async {
     status.value = PaymentStatus.success;
 
     final responseData = _extractResponseData(response);
     final callback = _buildCallback(responseData, 'success');
 
-    _service.reportPaymentSuccess(callback);
+    // Wait for the backend to record the payment before running onSuccess: that call is what activates the plan or
+    // credit, and the success handlers use it straight away (e.g. a paid owner number unlocks the pending vehicle).
+    // Without the wait the unlock reached the server first, failed, and left the paid credit for the next vehicle.
+    // Capped so a slow server never strands the user on the payment screen.
+    await _service
+        .reportPaymentSuccess(callback)
+        .timeout(const Duration(seconds: 15), onTimeout: () {
+          debugPrint('⚠️ /payments/success still pending after 15s; continuing');
+          return InitiatePaymentRes(status: 'pending', code: 0, message: '');
+        });
     onSuccess?.call(paymentData.value!, callback);
     ProfileGate.onPaymentSuccess();
 
