@@ -7394,4 +7394,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String profSubPlanDays(String days) {
     return '$days ദിവസം';
   }
+
+  @override
+  String get adLeadRequestReceived => 'അഭ്യർത്ഥന ലഭിച്ചു';
 }

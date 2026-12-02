@@ -7382,4 +7382,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String profSubPlanDays(String days) {
     return '$days ದಿನಗಳು';
   }
+
+  @override
+  String get adLeadRequestReceived => 'ವಿನಂತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ';
 }
