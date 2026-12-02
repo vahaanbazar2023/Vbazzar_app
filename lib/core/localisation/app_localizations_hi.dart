@@ -7319,4 +7319,39 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get adLeadRequestReceived => 'अनुरोध प्राप्त हुआ';
+
+  @override
+  String get deleteAccountTitle => 'खाता हटाने का अनुरोध करें?';
+
+  @override
+  String get deleteAccountBody =>
+      'हम 30 दिनों के भीतर आपका VahaanBazar खाता और उसका व्यक्तिगत डेटा (नाम, फ़ोन नंबर, ईमेल और स्थान) हटा देंगे। आप अभी अपने सभी डिवाइस से साइन आउट हो जाएंगे। इस खाते का वॉलेट बैलेंस, रिवॉर्ड कॉइन और सक्रिय प्लान खत्म हो जाएंगे। भुगतान रिकॉर्ड केवल वहीं रखे जाते हैं जहां कानून इसकी मांग करता है। मन बदल गया? उससे पहले फिर से साइन इन करें, अनुरोध रद्द हो जाएगा।';
+
+  @override
+  String get deleteAccountConfirmButton => 'हटाने का अनुरोध करें';
+
+  @override
+  String get accountDeleted =>
+      'अनुरोध दर्ज हो गया। आपका खाता 30 दिनों के भीतर हटा दिया जाएगा।';
+
+  @override
+  String get deleteAccountFailed =>
+      'हम आपका खाता नहीं हटा सके। कृपया अपना कनेक्शन जांचें और फिर से कोशिश करें।';
+
+  @override
+  String get exploreWithoutSignIn => 'साइन इन किए बिना देखें';
+
+  @override
+  String get guestSignInTitle => 'जारी रखने के लिए साइन इन करें';
+
+  @override
+  String get guestSignInBody =>
+      'आप बिना खाते के वाहन देख सकते हैं। बोली लगाने, प्लान खरीदने, वाहन सेव करने, विक्रेता से संपर्क करने या अपना वाहन बेचने के लिए अपने मोबाइल नंबर से साइन इन करें।';
+
+  @override
+  String get notNow => 'अभी नहीं';
+
+  @override
+  String get guestSessionFailed =>
+      'अभी ऐप नहीं खुल सका। कृपया अपना कनेक्शन जांचें और फिर से कोशिश करें।';
 }

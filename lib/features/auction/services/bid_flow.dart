@@ -13,6 +13,7 @@ import '../domain/repositories/auction_repository.dart';
 import '../models/pending_bid.dart';
 import '../models/vehicle_listing.dart';
 import '../widgets/bid_confirm_dialog.dart';
+import '../../../core/services/guest_session.dart';
 
 /// The manual bid flow shared by the auction listing and the watchlist:
 /// minimum / highest checks → SUBT002 plan check → bid-limit check → API.
@@ -34,6 +35,7 @@ class BidFlow {
     RxBool? isPlacing,
     Future<bool> Function(int amount)? confirm,
   }) async {
+    if (!GuestSession.requireSignIn()) return cancelled; // browsing as guest: ask to sign in
     debugPrint(
       '🔵 [placeBid] START amount=$bidAmount minPrice=${vehicle.minimumPrice} availableBalance=${vehicle.availableBalance}',
     );

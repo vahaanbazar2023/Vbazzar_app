@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 2.0.8+109   # iOS: 108 is already on App Store Connect; Play versionCode must exceed every earlier upload
+version: 2.0.8+114   # iOS: builds 108, 109, 112 and 113 were built for 2.0.8; 114 is above every iOS and Play build
 
 environment:
   sdk: ^3.11.0

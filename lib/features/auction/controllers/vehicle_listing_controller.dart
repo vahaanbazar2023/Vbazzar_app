@@ -20,6 +20,7 @@ import '../services/auto_bid_service.dart';
 import '../services/bid_flow.dart';
 import '../services/vehicle_listing_service.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/services/guest_session.dart';
 
 class VehicleListingController extends GetxController
     with GetTickerProviderStateMixin {
@@ -702,6 +703,7 @@ class VehicleListingController extends GetxController
   /// Toggles wishlist status for a vehicle.
   /// Optimistically updates UI, then calls API.
   Future<void> toggleWishlist(VehicleListing vehicle) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (isTogglingWishlist.contains(vehicle.vehicleId)) {
       return; // Prevent double-tap
     }
@@ -766,6 +768,7 @@ class VehicleListingController extends GetxController
 
   /// Adds the vehicle to the auction watchlist, or removes it (which also switches its auto-bid off).
   Future<void> toggleWatchlist(VehicleListing vehicle) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (isTogglingWatchlist.contains(vehicle.vehicleId)) return;
     isTogglingWatchlist.add(vehicle.vehicleId);
     try {

@@ -16,6 +16,8 @@ class StorageKeys {
 
   // User prefs (local storage)
   static const String hasSeenIntro = 'has_seen_intro';
+  // True while using the shared browse-only guest token (see GuestSession).
+  static const String isGuest = 'is_guest';
   static const String isOnboardingDone = 'is_onboarding_done';
 
   /// Set once the first-run Home tour has been finished or skipped.

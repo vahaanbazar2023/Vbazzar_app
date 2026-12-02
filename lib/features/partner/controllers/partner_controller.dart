@@ -10,6 +10,7 @@ import '../../profile/models/profile_models.dart';
 import '../../profile/repositories/profile_repository.dart';
 import '../data/partner_data_source.dart';
 import '../models/partner_models.dart';
+import '../../../core/services/guest_session.dart';
 
 /// Drives the "Partner with us" screen.
 ///
@@ -198,6 +199,7 @@ class PartnerController extends GetxController {
   }
 
   Future<void> submit() async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (isSubmitting.value) return;
     if (!_validate()) return;
 

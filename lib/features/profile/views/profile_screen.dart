@@ -23,6 +23,7 @@ import '../../buy_and_sell/views/subscribed_vehicles_view.dart';
 import '../../buy_and_sell/controllers/sell_vehicle_controller.dart';
 import '../../buy_and_sell/controllers/vehicle_detail_controller.dart';
 import '../../buy_and_sell/data/repositories/buy_sell_repository_impl.dart';
+import '../../../core/services/guest_session.dart';
 
 /// Back from Profile always lands on the Categories tab.
 ///
@@ -59,7 +60,12 @@ class ProfileScreen extends GetView<ProfileController> {
       child: Scaffold(
         backgroundColor: const Color(0xFFFFF6F5),
         body: Obx(() {
-          if (controller.isLoading.value) {
+          final loading = controller.isLoading.value; // Obx needs an observable on every path
+          if (GuestSession.isGuest) {
+            // Browsing without an account: no profile, just a way to sign in.
+            return const SafeArea(child: GuestSignInPanel());
+          }
+          if (loading) {
             return const _ProfileSkeleton();
           }
 
@@ -389,6 +395,10 @@ class _ProfilePage extends StatelessWidget {
                 SizedBox(height: 16.h),
 
                 _LogoutButton(controller: controller),
+
+                SizedBox(height: 4.h),
+
+                _DeleteAccountButton(controller: controller),
 
                 SizedBox(height: 8.h),
               ],
@@ -1371,6 +1381,127 @@ class _LogoutButton extends StatelessWidget {
           width: 140.w,
           height: 36.h,
         ),
+      ),
+    );
+  }
+}
+
+// ============================================================================
+// DELETE ACCOUNT (App Store guideline 5.1.1(v): deletion must start in the app)
+// ============================================================================
+
+class _DeleteAccountButton extends StatelessWidget {
+  final ProfileController controller;
+
+  const _DeleteAccountButton({required this.controller});
+
+  void _confirm(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          title: Text(
+            context.l10n.deleteAccountTitle,
+            style: const TextStyle(
+              fontFamily: 'Montserrat',
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          content: SingleChildScrollView(
+            child: Text(
+              context.l10n.deleteAccountBody,
+              style: const TextStyle(fontFamily: 'Montserrat'),
+            ),
+          ),
+          actionsPadding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 16.h),
+          actions: [
+            Row(
+              children: [
+                Expanded(
+                  child: GradientButton.outlined(
+                    text: context.l10n.cancel.toUpperCase(),
+                    onPressed: () => Get.back(),
+                    width: double.infinity,
+                    height: _kCompactButtonH.h,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: 'Montserrat',
+                    letterSpacing: 0.8,
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: SizedBox(
+                    height: _kCompactButtonH.h,
+                    child: ElevatedButton(
+                      key: const Key('confirmDeleteAccount'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red.shade700,
+                        foregroundColor: Colors.white,
+                        padding: EdgeInsets.symmetric(horizontal: 6.w),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                      onPressed: () {
+                        Get.back();
+                        controller.deleteAccount();
+                      },
+                      child: FittedBox(
+                        child: Text(
+                          context.l10n.deleteAccountConfirmButton.toUpperCase(),
+                          style: TextStyle(
+                            fontFamily: 'Montserrat',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(
+      () => Center(
+        child: controller.isDeletingAccount.value
+            ? Padding(
+                padding: EdgeInsets.all(8.w),
+                child: SizedBox(
+                  width: 20.w,
+                  height: 20.w,
+                  child: const CircularProgressIndicator(strokeWidth: 2),
+                ),
+              )
+            : TextButton(
+                key: const Key('deleteAccountButton'),
+                onPressed: controller.isLoading.value
+                    ? null
+                    : () => _confirm(context),
+                child: Text(
+                  context.l10n.deleteAccount,
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.red.shade700,
+                    decoration: TextDecoration.underline,
+                    decorationColor: Colors.red.shade700,
+                  ),
+                ),
+              ),
       ),
     );
   }
