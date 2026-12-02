@@ -13413,6 +13413,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days} days'**
   String profSubPlanDays(String days);
+
+  /// No description provided for @adLeadRequestReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Request received'**
+  String get adLeadRequestReceived;
 }
 
 class _AppLocalizationsDelegate

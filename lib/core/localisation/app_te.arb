@@ -2078,5 +2078,6 @@
   "adLeadOk": "సరే",
   "adLeadFailed": "మీ అభ్యర్థనను పంపలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.",
   "profSubValidityDays": "{days} రోజుల చెల్లుబాటు",
-  "profSubPlanDays": "{days} రోజులు"
+  "profSubPlanDays": "{days} రోజులు",
+  "adLeadRequestReceived": "అభ్యర్థన అందింది"
 }

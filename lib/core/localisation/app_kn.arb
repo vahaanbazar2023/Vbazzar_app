@@ -2250,5 +2250,6 @@
   "adLeadOk": "ಸರಿ",
   "adLeadFailed": "ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "profSubValidityDays": "{days} ದಿನಗಳ ಮಾನ್ಯತೆ",
-  "profSubPlanDays": "{days} ದಿನಗಳು"
+  "profSubPlanDays": "{days} ದಿನಗಳು",
+  "adLeadRequestReceived": "ವಿನಂತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ"
 }

@@ -7316,4 +7316,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String profSubPlanDays(String days) {
     return '$days दिन';
   }
+
+  @override
+  String get adLeadRequestReceived => 'अनुरोध प्राप्त हुआ';
 }

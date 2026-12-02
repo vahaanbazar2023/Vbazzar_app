@@ -92,75 +92,227 @@ class AdTapActions {
   }
 
   static Future<void> _showThanks(String service) {
-    return Get.bottomSheet(
-      _CallBackSheet(service: service.trim()),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+    return Get.dialog(
+      _CallBackDialog(service: service.trim()),
+      barrierColor: Colors.black.withValues(alpha: 0.55),
     );
   }
 }
 
-class _CallBackSheet extends StatelessWidget {
+/// "We will call you back" confirmation: a centred card in the app theme (brand-red gradient header with the
+/// contact-us illustration overlapping it, a green "request received" chip, the service highlighted, and the
+/// standard 140 x 36 gradient Okay button used by the app's other dialogs).
+class _CallBackDialog extends StatelessWidget {
   final String service;
-  const _CallBackSheet({required this.service});
+  const _CallBackDialog({required this.service});
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return SafeArea(
-      top: false,
+    final headerHeight = 96.h;
+    final avatar = 112.w;
+
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      insetPadding: EdgeInsets.symmetric(horizontal: 28.w),
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+          borderRadius: BorderRadius.circular(20.r),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.primaryDark.withValues(alpha: 0.25),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+          ],
         ),
-        padding: EdgeInsets.fromLTRB(24.w, 10.h, 24.w, 20.h),
+        clipBehavior: Clip.antiAlias,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 40.w,
-              height: 4.h,
-              decoration: BoxDecoration(
-                color: AppColors.grey300,
-                borderRadius: BorderRadius.circular(2.r),
+            // ── Header: brand gradient, decorative rings, illustration overlapping the edge ──
+            SizedBox(
+              height: headerHeight + avatar / 2,
+              child: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.topCenter,
+                children: [
+                  Container(
+                    height: headerHeight,
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [AppColors.ctaGradientStart, AppColors.ctaGradientEnd],
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: -28.h,
+                    right: -22.w,
+                    child: _Ring(size: 96.w, opacity: 0.12),
+                  ),
+                  Positioned(
+                    top: 34.h,
+                    left: -30.w,
+                    child: _Ring(size: 70.w, opacity: 0.10),
+                  ),
+                  Positioned(
+                    top: 14.h,
+                    left: 20.w,
+                    child: Icon(Icons.phone_in_talk_rounded,
+                        size: 18.r, color: Colors.white.withValues(alpha: 0.55)),
+                  ),
+                  Positioned(
+                    top: 18.h,
+                    right: 26.w,
+                    child: Icon(Icons.support_agent_rounded,
+                        size: 18.r, color: Colors.white.withValues(alpha: 0.55)),
+                  ),
+                  Positioned(
+                    top: headerHeight - avatar / 2,
+                    child: Container(
+                      width: avatar,
+                      height: avatar,
+                      padding: EdgeInsets.all(12.r),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white,
+                        border: Border.all(color: Colors.white, width: 4),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.12),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.primary.withValues(alpha: 0.08),
+                        ),
+                        padding: EdgeInsets.all(8.r),
+                        child: Image.asset(AppAssets.contactUs, fit: BoxFit.contain),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            SizedBox(height: 16.h),
-            Image.asset(AppAssets.contactUs, height: 140.h, fit: BoxFit.contain),
-            SizedBox(height: 16.h),
-            Text(
-              l10n.adLeadThanksTitle,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Montserrat',
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w700,
-                color: AppColors.black,
+            Padding(
+              padding: EdgeInsets.fromLTRB(22.w, 12.h, 22.w, 20.h),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // ── Status chip ──
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                    decoration: BoxDecoration(
+                      color: AppColors.successBackground,
+                      borderRadius: BorderRadius.circular(20.r),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.check_circle_rounded, size: 13.r, color: AppColors.successDark),
+                        SizedBox(width: 5.w),
+                        Text(
+                          l10n.adLeadRequestReceived,
+                          style: TextStyle(
+                            fontFamily: 'Montserrat',
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.successDark,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 10.h),
+                  Text(
+                    l10n.adLeadThanksTitle,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Montserrat',
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  if (service.isNotEmpty) ...[
+                    SizedBox(height: 10.h),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.07),
+                        borderRadius: BorderRadius.circular(10.r),
+                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.18)),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.verified_rounded, size: 14.r, color: AppColors.primary),
+                          SizedBox(width: 6.w),
+                          Flexible(
+                            child: Text(
+                              service,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Montserrat',
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  SizedBox(height: 10.h),
+                  Text(
+                    service.isEmpty ? l10n.adLeadThanksBodyGeneric : l10n.adLeadThanksBody(service),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Plus Jakarta Sans',
+                      fontSize: 13.sp,
+                      height: 1.45,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  GradientButton.filled(
+                    text: l10n.adLeadOk,
+                    width: 140.w,
+                    height: 36.h,
+                    onPressed: () => Get.back(),
+                  ),
+                ],
               ),
-            ),
-            SizedBox(height: 8.h),
-            Text(
-              service.isEmpty
-                  ? l10n.adLeadThanksBodyGeneric
-                  : l10n.adLeadThanksBody(service),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Montserrat',
-                fontSize: 13.sp,
-                height: 1.45,
-                color: AppColors.grey500,
-              ),
-            ),
-            SizedBox(height: 20.h),
-            PrimaryButton(
-              text: l10n.adLeadOk,
-              width: double.infinity,
-              onPressed: () => Get.back(),
             ),
           ],
         ),
       ),
     );
   }
+}
+
+class _Ring extends StatelessWidget {
+  final double size;
+  final double opacity;
+  const _Ring({required this.size, required this.opacity});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white.withValues(alpha: opacity), width: 10),
+        ),
+      );
 }
