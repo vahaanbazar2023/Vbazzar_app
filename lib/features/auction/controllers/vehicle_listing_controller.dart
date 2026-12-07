@@ -310,9 +310,23 @@ class VehicleListingController extends GetxController
     }
   }
 
-  Future<void> refresh() => _reloadAll();
+  Future<void> refresh() async {
+    await Future.wait([_reloadAll(), _refreshSearch()]);
+  }
 
-  Future<void> silentRefresh() => _loadTab(tabController.index, refresh: true);
+  /// Reloads the open tab and, while a search is showing, its results too:
+  /// the search list is a separate copy, so a bid would otherwise keep showing
+  /// the old figures there (typing the same text again does not search again).
+  Future<void> silentRefresh() async {
+    await Future.wait([
+      _loadTab(tabController.index, refresh: true),
+      _refreshSearch(),
+    ]);
+  }
+
+  Future<void> _refreshSearch() async {
+    if (isSearchActive) await _performSearch(searchQuery.value, silent: true);
+  }
 
   Future<void> _reloadAll() async {
     for (int i = 0; i < 3; i++) {
@@ -594,7 +608,10 @@ class VehicleListingController extends GetxController
     return _tabVehicles[tab];
   }
 
-  Future<void> _performSearch(String query) async {
+  /// Runs the search for [query] in the open tab. [silent] re-fetches the
+  /// current results in the background (after a bid, a bid push or a pull to
+  /// refresh): no loader, and on failure the results already shown stay.
+  Future<void> _performSearch(String query, {bool silent = false}) async {
     final trimmed = query.trim();
 
     // Clear search results if query is too short
@@ -610,8 +627,10 @@ class VehicleListingController extends GetxController
     final seq = ++_searchSeq;
     final tab = tabController.index.clamp(0, 2);
     _searchTab = tab;
-    isSearching.value = true;
-    searchError.value = '';
+    if (!silent) {
+      isSearching.value = true;
+      searchError.value = '';
+    }
     _searchPage = 1;
 
     try {
@@ -632,13 +651,13 @@ class VehicleListingController extends GetxController
       searchResults.assignAll(result.vehicles);
       searchPagination.value = result.pagination;
 
-      if (result.vehicles.isEmpty) {
-        searchError.value = appL10n.aucNoVehiclesFoundMatching(trimmed);
-      }
+      searchError.value = result.vehicles.isEmpty
+          ? appL10n.aucNoVehiclesFoundMatching(trimmed)
+          : '';
     } catch (e, st) {
       if (seq != _searchSeq) return;
       debugPrint('❌ [VehicleListing._performSearch] $e\n$st');
-      searchError.value = appL10n.aucSearchFailed;
+      if (!silent) searchError.value = appL10n.aucSearchFailed;
     } finally {
       if (seq == _searchSeq) isSearching.value = false;
     }
@@ -744,6 +763,12 @@ class VehicleListingController extends GetxController
           );
           _tabVehicles[i][index] = updatedVehicle;
         }
+      }
+      final si = searchResults.indexWhere((v) => v.vehicleId == vehicle.vehicleId);
+      if (si != -1) {
+        searchResults[si] = searchResults[si].copyWith(
+          isWishlisted: newWishlistState,
+        );
       }
 
       // Show success message
