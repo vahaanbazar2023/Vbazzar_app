@@ -4,6 +4,7 @@ import 'dart:io' show Platform;
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:facebook_app_events/facebook_app_events.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 import 'logger_service.dart';
 
@@ -65,19 +66,41 @@ class MetaEventsService {
 
   /// iOS: asks for App Tracking Transparency once (the system shows it only
   /// while the status is undetermined). The Meta SDK reads the answer itself.
-  /// Call when a screen is up: iOS drops the prompt while the app is inactive.
+  ///
+  /// iOS silently drops the prompt while the app is inactive, which it is
+  /// while another system alert (location, notifications) is closing. So this
+  /// waits until the app is active again, then a moment longer.
   Future<void> requestTrackingAuthorization() async {
     if (kIsWeb || !Platform.isIOS) return;
     try {
-      final status =
-          await AppTrackingTransparency.trackingAuthorizationStatus;
-      if (status != TrackingStatus.notDetermined) return;
+      if (await AppTrackingTransparency.trackingAuthorizationStatus !=
+          TrackingStatus.notDetermined) {
+        return;
+      }
+      await _untilResumed();
+      await Future<void>.delayed(const Duration(milliseconds: 800));
+      await _untilResumed();
       final result =
           await AppTrackingTransparency.requestTrackingAuthorization();
       _log.info('ATT status: $result');
     } catch (e) {
       _log.error('ATT request failed: $e');
     }
+  }
+
+  Future<void> _untilResumed() {
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      return Future<void>.value();
+    }
+    final resumed = Completer<void>();
+    late final AppLifecycleListener listener;
+    listener = AppLifecycleListener(
+      onResume: () {
+        listener.dispose();
+        if (!resumed.isCompleted) resumed.complete();
+      },
+    );
+    return resumed.future;
   }
 
   /// A new account finished OTP sign-up (standard CompleteRegistration).
