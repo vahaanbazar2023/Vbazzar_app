@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import '../../../core/services/deep_link_service.dart';
+import '../../../core/services/meta_events_service.dart';
 import '../../../core/storage/secure_storage_service.dart';
 import '../../../core/storage/storage_keys.dart';
 import '../../../features/profile/repositories/profile_repository.dart';
@@ -26,7 +27,11 @@ class HomeController extends GetxController {
   void onReady() {
     super.onReady();
     _loadUserName();
-    _loadLocationLabel();
+    // ATT waits for the location prompt: iOS drops a second system prompt
+    // that is asked for while the first is on screen.
+    _loadLocationLabel().whenComplete(
+      MetaEventsService.to.requestTrackingAuthorization,
+    );
     fetchDashboard();
     // Handle any pending deep link from cold start (e.g. shared vehicle link)
     WidgetsBinding.instance.addPostFrameCallback((_) {
