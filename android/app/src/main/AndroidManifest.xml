@@ -70,6 +70,15 @@
             </intent-filter>
         </activity>
         
+        <!-- Meta (Facebook) SDK for app events and ads attribution. Values come from
+             android/meta.properties through build.gradle.kts. -->
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="@string/facebook_client_token" />
+
         <!-- Firebase Cloud Messaging -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
