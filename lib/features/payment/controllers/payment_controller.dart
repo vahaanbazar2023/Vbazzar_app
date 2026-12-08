@@ -11,6 +11,7 @@ import '../services/payment_service.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/services/guest_session.dart';
+import '../../../core/services/meta_events_service.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Payment controller — orchestrates PayU SDK checkout flow
@@ -26,6 +27,9 @@ class PaymentController extends GetxController
   final status = PaymentStatus.idle.obs;
   final errorMessage = ''.obs;
   final paymentData = Rxn<PaymentData>();
+
+  /// Plan code of the payment in progress (for the Meta Purchase event).
+  String _planCode = '';
 
   // ── PayU SDK instance ─────────────────────────────────────────────────────
   late PayUCheckoutProFlutter _checkoutPro;
@@ -65,6 +69,7 @@ class PaymentController extends GetxController
       status.value = PaymentStatus.initiating;
       errorMessage.value = '';
 
+      _planCode = planCode;
       final req = InitiatePaymentReq(
         userId: userId,
         planCode: planCode,
@@ -290,6 +295,14 @@ class PaymentController extends GetxController
           debugPrint('⚠️ /payments/success still pending after 15s; continuing');
           return InitiatePaymentRes(status: 'pending', code: 0, message: '');
         });
+    final paid = paymentData.value;
+    if (paid != null) {
+      MetaEventsService.to.logPurchase(
+        amount: double.tryParse(paid.payuFormData.amount) ?? 0,
+        planCode: _planCode,
+        orderId: paid.txnId,
+      );
+    }
     onSuccess?.call(paymentData.value!, callback);
     ProfileGate.onPaymentSuccess();
 
