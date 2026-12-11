@@ -1196,6 +1196,7 @@
   "aucYouAreWinning": "നിങ്ങൾ മുന്നിലാണ്",
   "aucYourFavoriteVehicles": "നിങ്ങളുടെ ഇഷ്ടപ്പെട്ട വാഹനങ്ങൾ",
   "aucSearchVehicles": "വാഹനങ്ങൾ തിരയുക",
+  "aucSearchMyBids": "വാഹനം അല്ലെങ്കിൽ രജി. നമ്പർ ഉപയോഗിച്ച് തിരയുക",
   "aucStartBiddingStartPrice": "ആരംഭ വില ₹ {price}",
   "coreSearchEllipsis": "തിരയുക...",
   "coreNoOptionsAvailable": "ഓപ്ഷനുകളൊന്നും ലഭ്യമല്ല",

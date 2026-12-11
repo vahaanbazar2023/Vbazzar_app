@@ -3851,6 +3851,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get aucSearchVehicles => 'ವಾಹನಗಳನ್ನು ಹುಡುಕಿ';
 
   @override
+  String get aucSearchMyBids => 'ವಾಹನ ಅಥವಾ ನೋಂದಣಿ ಸಂಖ್ಯೆಯಿಂದ ಹುಡುಕಿ';
+
+  @override
   String aucStartBiddingStartPrice(String price) {
     return 'ಆರಂಭಿಕ ಬೆಲೆ ₹ $price';
   }

@@ -1196,6 +1196,7 @@
   "aucYouAreWinning": "நீங்கள் முன்னிலையில் உள்ளீர்கள்",
   "aucYourFavoriteVehicles": "உங்கள் விருப்பமான வாகனங்கள்",
   "aucSearchVehicles": "வாகனங்களைத் தேடுங்கள்",
+  "aucSearchMyBids": "வாகனம் அல்லது பதிவு எண் மூலம் தேடுங்கள்",
   "aucStartBiddingStartPrice": "தொடக்க விலை ₹ {price}",
   "coreSearchEllipsis": "தேடு...",
   "coreNoOptionsAvailable": "விருப்பங்கள் இல்லை",

@@ -7282,6 +7282,12 @@ abstract class AppLocalizations {
   /// **'Search Vehicles'**
   String get aucSearchVehicles;
 
+  /// No description provided for @aucSearchMyBids.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by vehicle or reg. no.'**
+  String get aucSearchMyBids;
+
   /// No description provided for @aucStartBiddingStartPrice.
   ///
   /// In en, this message translates to:
