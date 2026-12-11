@@ -3825,6 +3825,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aucSearchVehicles => 'Search Vehicles';
 
   @override
+  String get aucSearchMyBids => 'Search by vehicle or reg. no.';
+
+  @override
   String aucStartBiddingStartPrice(String price) {
     return 'Start Price ₹ $price';
   }

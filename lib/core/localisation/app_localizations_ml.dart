@@ -3852,6 +3852,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get aucSearchVehicles => 'വാഹനങ്ങൾ തിരയുക';
 
   @override
+  String get aucSearchMyBids => 'വാഹനം അല്ലെങ്കിൽ രജി. നമ്പർ ഉപയോഗിച്ച് തിരയുക';
+
+  @override
   String aucStartBiddingStartPrice(String price) {
     return 'ആരംഭ വില ₹ $price';
   }

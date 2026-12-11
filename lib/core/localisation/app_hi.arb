@@ -1258,6 +1258,7 @@
   "aucYouAreWinning": "आप आगे चल रहे हैं",
   "aucYourFavoriteVehicles": "आपके पसंदीदा वाहन",
   "aucSearchVehicles": "वाहन खोजें",
+  "aucSearchMyBids": "वाहन या रजि. नंबर से खोजें",
   "aucStartBiddingStartPrice": "शुरुआती मूल्य ₹ {price}",
   "coreSearchEllipsis": "खोजें...",
   "coreNoOptionsAvailable": "कोई विकल्प उपलब्ध नहीं",
