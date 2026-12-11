@@ -3805,6 +3805,12 @@ class AppLocalizationsKn extends AppLocalizations {
   String get aucAllStates => 'ಎಲ್ಲಾ ರಾಜ್ಯಗಳು';
 
   @override
+  String get aucAllCities => 'ಎಲ್ಲಾ ನಗರಗಳು';
+
+  @override
+  String get aucSelectStateFirst => 'ಮೊದಲು ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
   String get aucClientName => 'ಕ್ಲೈಂಟ್ ಹೆಸರು';
 
   @override

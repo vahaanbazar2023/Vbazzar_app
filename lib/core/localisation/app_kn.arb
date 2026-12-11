@@ -1181,6 +1181,8 @@
   "aucStatusWon": "ಗೆದ್ದಿದೆ",
   "aucAllCategories": "ಎಲ್ಲಾ ವರ್ಗಗಳು",
   "aucAllStates": "ಎಲ್ಲಾ ರಾಜ್ಯಗಳು",
+  "aucAllCities": "ಎಲ್ಲಾ ನಗರಗಳು",
+  "aucSelectStateFirst": "ಮೊದಲು ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "aucClientName": "ಕ್ಲೈಂಟ್ ಹೆಸರು",
   "aucAllClients": "ಎಲ್ಲಾ ಕ್ಲೈಂಟ್‌ಗಳು",
   "aucApply": "ಅನ್ವಯಿಸಿ",

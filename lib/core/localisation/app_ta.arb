@@ -1181,6 +1181,8 @@
   "aucStatusWon": "வென்றது",
   "aucAllCategories": "அனைத்து வகைகள்",
   "aucAllStates": "அனைத்து மாநிலங்கள்",
+  "aucAllCities": "அனைத்து நகரங்கள்",
+  "aucSelectStateFirst": "முதலில் மாநிலத்தைத் தேர்ந்தெடுக்கவும்",
   "aucClientName": "கிளையன்ட் பெயர்",
   "aucAllClients": "அனைத்து கிளையன்ட்கள்",
   "aucApply": "பயன்படுத்து",
