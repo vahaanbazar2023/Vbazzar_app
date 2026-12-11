@@ -299,7 +299,12 @@ class VehicleListingController extends GetxController
         _tabVehicles[i].assignAll(merged);
         if (i == 0) vehicles.assignAll(merged);
       }
-      if (isSearchActive) await _refreshSearch();
+      // Search results on this tab get the same in-place update (this branch's
+      // search has no silent mode, and re-running it would show its spinner).
+      if (isSearchActive) {
+        final s = mergeLiveVehicles(searchResults, fresh);
+        if (s != null) searchResults.assignAll(s);
+      }
     } catch (e) {
       debugPrint('⚠️ [VehicleListing.pollLiveBids] $e');
     } finally {
