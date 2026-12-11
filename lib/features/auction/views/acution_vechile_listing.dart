@@ -825,12 +825,6 @@ class _VehicleCardState extends State<_VehicleCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _OptGridRow(
-                        context.l10n.aucBankName,
-                        v.displayBankName,
-                        '',
-                        '',
-                      ),
-                      _OptGridRow(
                         context.l10n.rc_availability,
                         v.rcAvailability,
                         context.l10n.repo_date,
