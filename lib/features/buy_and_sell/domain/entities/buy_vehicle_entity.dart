@@ -12,6 +12,12 @@ class BuyVehicleEntity {
   final String? tonnage;
   final String? kv;
   final String? noOfTyres;
+
+  /// Tyre-master display name for [noOfTyres] (`"6"`, `"Other"`), from `tyres_name`.
+  final String? tyresName;
+
+  /// What the seller typed when the tyre count is "Other", from `other_tyre`.
+  final String? otherTyre;
   final String? fuelType;
   final String? bodyType;
   final String? state;
@@ -77,6 +83,8 @@ class BuyVehicleEntity {
     this.tonnage,
     this.kv,
     this.noOfTyres,
+    this.tyresName,
+    this.otherTyre,
     this.fuelType,
     this.bodyType,
     this.state,
@@ -199,6 +207,8 @@ class BuyVehicleEntity {
       model: j['asset_desc_or_model'] as String?,
       year: j['manufacturing_year']?.toString(),
       noOfTyres: j['no_of_tyres'] as String?,
+      tyresName: j['tyres_name']?.toString(),
+      otherTyre: j['other_tyre']?.toString(),
       fuelType: j['fuel_type'] as String?,
       bodyType: j['body_type'] as String?,
       state: j['state_name'] as String?,
@@ -215,6 +225,25 @@ class BuyVehicleEntity {
       gstApplicability: parseFlag(j['gst_applicability']),
       isInterested: parseFlag(j['is_interested']) ?? false,
     );
+  }
+
+  /// No. of tyres for display: `tyre_6` reads as "6" and "Other" as the seller's own text,
+  /// never the raw tyre code. Null when the listing has no tyre count.
+  String? get noOfTyresLabel => tyreLabel(noOfTyres, tyresName, otherTyre);
+
+  static String? tyreLabel(String? code, String? name, String? other) {
+    final c = code?.trim() ?? '';
+    if (c.isEmpty) return null;
+    final n = name?.trim() ?? '';
+    final o = other?.trim() ?? '';
+    final isOther =
+        c.toLowerCase().contains('other') || n.toLowerCase() == 'other';
+    if (isOther && o.isNotEmpty) return o;
+    if (n.isNotEmpty) return n;
+    final m = RegExp(r'^tyres?_(\d+)$', caseSensitive: false).firstMatch(c);
+    if (m != null) return m.group(1);
+    if (isOther) return 'Other';
+    return c;
   }
 
   /// Lenient bool parser for API flags (true/'true'/'yes'/1). Null if absent.

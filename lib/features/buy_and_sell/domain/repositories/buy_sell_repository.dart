@@ -19,8 +19,12 @@ abstract class BuySellRepository {
     String? userId,
   });
 
-  /// Fetches tyre options
-  Future<List<VehicleTireEntity>> getTyres({String? userId});
+  /// Fetches the tyre master (POST /sell-buy/tyres), ordered by tyre count with "Other" last.
+  /// Tipper and truck listings both store these codes in `no_of_tyres`.
+  Future<List<VehicleTireEntity>> getTyres({
+    String? userId,
+    String tyreCategory = 'tipper',
+  });
 
   /// Fetches vehicles filtered by category and dynamic filters
   Future<Map<String, dynamic>> getVehiclesByFilters({
