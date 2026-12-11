@@ -137,30 +137,52 @@ class BuySellRepositoryImpl implements BuySellRepository {
   }
 
   @override
-  Future<List<VehicleTireEntity>> getTyres({String? userId}) async {
+  Future<List<VehicleTireEntity>> getTyres({
+    String? userId,
+    String tyreCategory = 'tipper',
+  }) async {
     final uid = userId ?? await _getUserId();
     try {
-      final response = await _network.get(
+      final response = await _network.post(
         ApiEndpoints.vehicleTyres,
-        queryParameters: {if (uid != null) 'user_id': uid},
+        data: {
+          'user_id': uid ?? '',
+          'tyre_category': tyreCategory,
+          'status': 'active',
+        },
       );
       if (response.statusCode == 200) {
-        final data = response.data;
-        if (data['status'] == 'success' && data['data'] != null) {
-          final List<dynamic> tyres = data['data'] is List ? data['data'] : [];
-          return tyres
-              .map(
-                (json) =>
-                    VehicleTireModel.fromJson(json as Map<String, dynamic>),
-              )
-              .toList();
-        }
+        return parseTyres(response.data);
       }
       return [];
     } on DioException catch (e) {
       print('❌ getTyres error: ${e.message}');
       return [];
     }
+  }
+
+  /// Reads the tyres list from the `/tyres` body (`{tyres: [...]}`, or the same wrapped in
+  /// `data`) and orders it by tyre count, with non-numeric entries such as "Other" last.
+  @visibleForTesting
+  static List<VehicleTireEntity> parseTyres(dynamic body) {
+    dynamic list;
+    if (body is Map) {
+      list =
+          body['tyres'] ??
+          (body['data'] is Map ? body['data']['tyres'] : body['data']);
+    } else {
+      list = body;
+    }
+    if (list is! List) return [];
+    final tyres = list
+        .whereType<Map>()
+        .map((j) => VehicleTireModel.fromJson(Map<String, dynamic>.from(j)))
+        .where((t) => t.tireCode.isNotEmpty)
+        .toList();
+    int rank(VehicleTireEntity t) =>
+        int.tryParse(t.tireLabel.trim()) ?? 1 << 30;
+    tyres.sort((a, b) => rank(a).compareTo(rank(b)));
+    return tyres;
   }
 
   @override
