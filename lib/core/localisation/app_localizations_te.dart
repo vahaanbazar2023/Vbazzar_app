@@ -3864,6 +3864,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get aucSearchVehicles => 'వాహనాలను వెతకండి';
 
   @override
+  String get aucSearchMyBids => 'వాహనం లేదా రిజి. నంబర్‌తో వెతకండి';
+
+  @override
   String aucStartBiddingStartPrice(String price) {
     return 'ప్రారంభ ధర ₹ $price';
   }

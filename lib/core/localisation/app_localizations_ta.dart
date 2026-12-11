@@ -3881,6 +3881,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get aucSearchVehicles => 'வாகனங்களைத் தேடுங்கள்';
 
   @override
+  String get aucSearchMyBids => 'வாகனம் அல்லது பதிவு எண் மூலம் தேடுங்கள்';
+
+  @override
   String aucStartBiddingStartPrice(String price) {
     return 'தொடக்க விலை ₹ $price';
   }

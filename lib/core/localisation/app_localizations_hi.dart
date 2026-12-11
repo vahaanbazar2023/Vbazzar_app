@@ -3830,6 +3830,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aucSearchVehicles => 'वाहन खोजें';
 
   @override
+  String get aucSearchMyBids => 'वाहन या रजि. नंबर से खोजें';
+
+  @override
   String aucStartBiddingStartPrice(String price) {
     return 'शुरुआती मूल्य ₹ $price';
   }
