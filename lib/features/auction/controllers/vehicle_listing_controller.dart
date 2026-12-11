@@ -92,6 +92,12 @@ class VehicleListingController extends GetxController
   // ─── Filter state ─────────────────────────────────────────────
   final selectedRegion = Rxn<RegionEntity>();
   final selectedState = Rxn<StateByRegionEntity>();
+
+  /// City filter: `{city_id, city_name}` from GET /location/cities for the
+  /// chosen state, sent as `city_id`. Cleared whenever the state changes.
+  final selectedCity = Rxn<Map<String, String>>();
+  final cities = <Map<String, String>>[].obs;
+  final isLoadingCities = false.obs;
   final selectedCategory = RxnString();
   final selectedVehicleTypeFilter = RxnString(); // For filter dropdown
 
@@ -117,6 +123,8 @@ class VehicleListingController extends GetxController
   // backup for cancel
   RegionEntity? _backupRegion;
   StateByRegionEntity? _backupState;
+  Map<String, String>? _backupCity;
+  List<Map<String, String>> _backupCities = const [];
   String? _backupCategory;
   String? _backupVehicleTypeFilter;
   String? _backupBank;
@@ -124,6 +132,7 @@ class VehicleListingController extends GetxController
   bool get hasActiveFilters =>
       selectedRegion.value != null ||
       selectedState.value != null ||
+      selectedCity.value != null ||
       selectedCategory.value != null ||
       selectedBank.value != null ||
       selectedVehicleTypeFilter.value != null;
@@ -263,6 +272,7 @@ class VehicleListingController extends GetxController
         category: selectedCategory.value ?? '',
         regionId: '', // Region removed
         stateId: selectedState.value?.stateId ?? '',
+        cityId: selectedCity.value?['city_id'] ?? '',
         bankName: selectedBank.value ?? '',
         page: 1,
       );
@@ -298,6 +308,7 @@ class VehicleListingController extends GetxController
         category: selectedCategory.value ?? '',
         regionId: '', // Region removed
         stateId: selectedState.value?.stateId ?? '',
+        cityId: selectedCity.value?['city_id'] ?? '',
         bankName: selectedBank.value ?? '',
         page: nextPage,
       );
@@ -328,6 +339,8 @@ class VehicleListingController extends GetxController
   void backupCurrentFilters() {
     _backupRegion = selectedRegion.value;
     _backupState = selectedState.value;
+    _backupCity = selectedCity.value;
+    _backupCities = cities.toList();
     _backupCategory = selectedCategory.value;
     _backupVehicleTypeFilter = selectedVehicleTypeFilter.value;
     _backupBank = selectedBank.value;
@@ -336,6 +349,8 @@ class VehicleListingController extends GetxController
   void restoreFilters() {
     selectedRegion.value = _backupRegion;
     selectedState.value = _backupState;
+    selectedCity.value = _backupCity;
+    cities.assignAll(_backupCities);
     selectedCategory.value = _backupCategory;
     selectedVehicleTypeFilter.value = _backupVehicleTypeFilter;
     selectedBank.value = _backupBank;
@@ -349,9 +364,63 @@ class VehicleListingController extends GetxController
   void resetFiltersWithoutReload() {
     selectedRegion.value = null;
     selectedState.value = null;
+    selectedCity.value = null;
+    cities.clear();
     selectedCategory.value = null;
     selectedVehicleTypeFilter.value = null;
     selectedBank.value = null;
+  }
+
+  /// Picks a state for the filter and reloads its cities (the city choice
+  /// belongs to the old state, so it is cleared).
+  void onFilterStateSelected(StateByRegionEntity? state) {
+    if (state?.stateId == selectedState.value?.stateId) return;
+    selectedState.value = state;
+    selectedCity.value = null;
+    cities.clear();
+    if (state != null && state.stateId.isNotEmpty) {
+      fetchCities(state.stateId);
+    }
+  }
+
+  Future<void> fetchCities(String stateId) async {
+    isLoadingCities.value = true;
+    try {
+      final response = await Get.find<NetworkService>().get(
+        ApiEndpoints.cities,
+        queryParameters: {'state_id': stateId},
+      );
+      // Ignore a late answer for a state the user has already changed.
+      if (selectedState.value?.stateId != stateId) return;
+      cities.assignAll(parseCities(response.data));
+    } catch (e) {
+      debugPrint('❌ [VehicleListing.fetchCities] $e');
+    } finally {
+      isLoadingCities.value = false;
+    }
+  }
+
+  /// `{data: {cities: [...]}}`, `{data: [...]}` or a bare list → `{city_id, city_name}`,
+  /// skipping rows without an id or name, sorted by name.
+  @visibleForTesting
+  static List<Map<String, String>> parseCities(dynamic raw) {
+    final data = raw is Map ? raw['data'] : raw;
+    final list = data is Map ? data['cities'] : data;
+    if (list is! List) return [];
+    final out = <Map<String, String>>[];
+    for (final e in list) {
+      if (e is! Map) continue;
+      final id = e['city_id']?.toString().trim() ?? '';
+      final name = e['city_name']?.toString().trim() ?? '';
+      if (id.isEmpty || name.isEmpty) continue;
+      out.add({'city_id': id, 'city_name': name});
+    }
+    out.sort(
+      (a, b) => a['city_name']!.toLowerCase().compareTo(
+        b['city_name']!.toLowerCase(),
+      ),
+    );
+    return out;
   }
 
   void resetFilters() {

@@ -3818,6 +3818,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String get aucAllStates => 'అన్ని రాష్ట్రాలు';
 
   @override
+  String get aucAllCities => 'అన్ని నగరాలు';
+
+  @override
+  String get aucSelectStateFirst => 'ముందుగా రాష్ట్రాన్ని ఎంచుకోండి';
+
+  @override
   String get aucClientName => 'క్లయింట్ పేరు';
 
   @override

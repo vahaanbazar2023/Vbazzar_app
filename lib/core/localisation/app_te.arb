@@ -1009,6 +1009,8 @@
   "aucStatusWon": "గెలిచారు",
   "aucAllCategories": "అన్ని వర్గాలు",
   "aucAllStates": "అన్ని రాష్ట్రాలు",
+  "aucAllCities": "అన్ని నగరాలు",
+  "aucSelectStateFirst": "ముందుగా రాష్ట్రాన్ని ఎంచుకోండి",
   "aucClientName": "క్లయింట్ పేరు",
   "aucAllClients": "అన్ని క్లయింట్లు",
   "aucApply": "వర్తింపజేయండి",
