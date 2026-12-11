@@ -37,18 +37,63 @@ class MyBidsController extends GetxController {
   final scrollController = ScrollController();
   static const _limit = 20;
 
+  // ─── Search ───────────────────────────────────────────────────
+  /// Search box: make, model, registration, vehicle ID or auction title.
+  /// Sent to the API as `search` (every bid is searched, not just loaded ones)
+  /// and also applied to the loaded list, so it works with an older backend too.
+  final searchController = TextEditingController();
+  final searchQuery = ''.obs;
+  Worker? _searchDebouncer;
+
+  /// Bumped on every list load so a slower, older response never overwrites
+  /// the results for the newest search text.
+  int _loadSeq = 0;
+
+  String get _search => searchQuery.value.trim();
+
+  /// Bids to show: the loaded ones matching the search box.
+  List<MyBidItem> get visibleBids =>
+      bids.where((b) => matchesSearch(b, _search)).toList();
+
+  @visibleForTesting
+  static bool matchesSearch(MyBidItem b, String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    final v = b.vehicleDetails;
+    return [
+      v.make,
+      v.model,
+      '${v.make} ${v.model}',
+      v.registrationNo,
+      b.vehicleId,
+      b.auctionTitle,
+    ].any((f) => f.toLowerCase().contains(q));
+  }
+
   @override
   void onInit() {
     super.onInit();
     scrollController.addListener(_onScroll);
+    searchController.addListener(
+      () => searchQuery.value = searchController.text,
+    );
+    _searchDebouncer = debounce(
+      searchQuery,
+      (_) => _load(silent: true),
+      time: const Duration(milliseconds: 400),
+    );
     _load();
   }
 
   @override
   void onClose() {
+    _searchDebouncer?.dispose();
+    searchController.dispose();
     scrollController.dispose();
     super.onClose();
   }
+
+  void clearSearch() => searchController.clear();
 
   void _onScroll() {
     if (!scrollController.hasClients) return;
@@ -60,34 +105,52 @@ class MyBidsController extends GetxController {
     }
   }
 
-  Future<void> _load({bool refresh = false}) async {
-    isLoading.value = true;
+  @visibleForTesting
+  static Map<String, dynamic> requestBody(String uid, int page, String search) =>
+      {
+        'user_id': uid,
+        'page': page,
+        'limit': _limit,
+        // Sent only while searching, so the normal request is unchanged.
+        if (search.trim().isNotEmpty) 'search': search.trim(),
+      };
+
+  /// [silent]: a search reload keeps the current list on screen (no skeleton)
+  /// until the new results arrive.
+  Future<void> _load({bool refresh = false, bool silent = false}) async {
+    final seq = ++_loadSeq;
+    if (!silent) isLoading.value = true;
     errorMessage.value = null;
     try {
       final uid = await SecureStorageService.to.read(StorageKeys.userId) ?? '';
       final response = await NetworkService.to.post(
         ApiEndpoints.myBidsPaginated,
-        data: {'user_id': uid, 'page': 1, 'limit': _limit},
+        data: requestBody(uid, 1, _search),
       );
+      if (seq != _loadSeq) return; // newer search text meanwhile
       _parse(response.data, replace: true);
     } catch (e, st) {
+      if (seq != _loadSeq) return;
+      if (silent) return; // keep the list that is showing
       errorMessage.value = appL10n.aucFailedLoadBids;
       debugPrint('❌ MyBidsController._load: $e\n$st');
     } finally {
-      isLoading.value = false;
+      if (seq == _loadSeq) isLoading.value = false;
     }
   }
 
   Future<void> _loadMore() async {
     if (!pagination.value.hasNext) return;
     isLoadingMore.value = true;
+    final seq = _loadSeq;
     try {
       final uid = await SecureStorageService.to.read(StorageKeys.userId) ?? '';
       final nextPage = pagination.value.currentPage + 1;
       final response = await NetworkService.to.post(
         ApiEndpoints.myBidsPaginated,
-        data: {'user_id': uid, 'page': nextPage, 'limit': _limit},
+        data: requestBody(uid, nextPage, _search),
       );
+      if (seq != _loadSeq) return; // the search changed: this page is stale
       _parse(response.data, replace: false);
     } catch (_) {
       // silent

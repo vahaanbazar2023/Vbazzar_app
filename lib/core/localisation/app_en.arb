@@ -1426,6 +1426,7 @@
   "aucYouAreWinning": "You Are Winning",
   "aucYourFavoriteVehicles": "Your favorite vehicles",
   "aucSearchVehicles": "Search Vehicles",
+  "aucSearchMyBids": "Search by vehicle or reg. no.",
   "aucStartBiddingStartPrice": "Start Price ₹ {price}",
   "@aucStartBiddingStartPrice": {
     "placeholders": {

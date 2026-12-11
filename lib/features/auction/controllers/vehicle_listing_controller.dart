@@ -265,7 +265,10 @@ class VehicleListingController extends GetxController
     if (_tabLoading[i].value ||
         _tabLoadingMore[i].value ||
         !_tabInitialized[i] ||
-        isPlacingBid.value) {
+        isPlacingBid.value ||
+        _chrome.hidden.value) {
+      // Busy, or the user is scrolling: try again on the next tick so the
+      // refresh never shows (no loader, no rebuild mid-fling).
       return;
     }
     _livePolling = true;
