@@ -26,6 +26,9 @@ class ApprovedVehicleListingEntity {
   final String modifiedBy;
   final String isBooked;
   final String inspectionRequested;
+
+  /// Bank / NBFC selling the vehicle, as on auctions ("NIL" or empty = none).
+  final String bankName;
   final InspectionSubscriptionEntity? inspectionSubscription;
   final CategorySubscriptionEntity? categorySubscription;
 
@@ -64,6 +67,7 @@ class ApprovedVehicleListingEntity {
     required this.modifiedBy,
     required this.isBooked,
     required this.inspectionRequested,
+    this.bankName = '',
     this.inspectionSubscription,
     this.categorySubscription,
     this.bookingAmount,
@@ -74,6 +78,12 @@ class ApprovedVehicleListingEntity {
   // ── Derived helpers ──────────────────────────────────────────
 
   bool get isBookedVehicle => isBooked.toLowerCase() == 'yes';
+
+  /// Bank to show in the UI: empty when there is none (the API sends "NIL" for "not applicable").
+  String get displayBankName {
+    final t = bankName.trim();
+    return t.toUpperCase() == 'NIL' ? '' : t;
+  }
   bool get isInspectionRequested => inspectionRequested.toLowerCase() == 'yes';
   bool get hasFitnessCertificate => fitnessAvailable.toLowerCase() == 'yes';
   bool get hasOriginalInvoice =>
