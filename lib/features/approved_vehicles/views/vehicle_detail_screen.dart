@@ -694,6 +694,12 @@ class _ApprDetailsAccordionState extends State<_ApprDetailsAccordion> {
         context.l10n.category,
         l.categoryType,
       ),
+      if (l.displayBankName.isNotEmpty)
+        _ApprDetailRow(
+          Icons.account_balance_outlined,
+          context.l10n.aucBankName,
+          l.displayBankName,
+        ),
       if (l.chassisNumber.isNotEmpty)
         _ApprDetailRow(
           Icons.numbers_rounded,
