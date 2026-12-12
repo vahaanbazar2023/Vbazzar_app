@@ -1243,6 +1243,8 @@
   "aucStatusWon": "जीते",
   "aucAllCategories": "सभी श्रेणियां",
   "aucAllStates": "सभी राज्य",
+  "aucAllCities": "सभी शहर",
+  "aucSelectStateFirst": "पहले राज्य चुनें",
   "aucClientName": "क्लाइंट का नाम",
   "aucAllClients": "सभी क्लाइंट",
   "aucApply": "लागू करें",

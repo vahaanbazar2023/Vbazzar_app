@@ -3779,6 +3779,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aucAllStates => 'All States';
 
   @override
+  String get aucAllCities => 'All Cities';
+
+  @override
+  String get aucSelectStateFirst => 'Select a state first';
+
+  @override
   String get aucClientName => 'Client Name';
 
   @override

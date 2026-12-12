@@ -1411,6 +1411,8 @@
   "aucStatusWon": "Won",
   "aucAllCategories": "All Categories",
   "aucAllStates": "All States",
+  "aucAllCities": "All Cities",
+  "aucSelectStateFirst": "Select a state first",
   "aucClientName": "Client Name",
   "aucAllClients": "All Clients",
   "aucApply": "Apply",

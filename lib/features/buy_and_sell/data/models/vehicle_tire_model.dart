@@ -8,6 +8,7 @@ class VehicleTireModel extends VehicleTireEntity {
       tireCode:
           json['tyre_code']?.toString() ?? json['tire_code']?.toString() ?? '',
       tireLabel:
+          json['tyre_display_name']?.toString() ??
           json['display_name']?.toString() ??
           json['tire_label']?.toString() ??
           '',

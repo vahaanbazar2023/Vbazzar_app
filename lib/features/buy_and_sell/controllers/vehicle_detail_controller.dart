@@ -385,7 +385,7 @@ class BuyVehicleController extends GetxController {
 
       final filterOptions = data['filter_options'];
       if (filterOptions is Map<String, dynamic>) {
-        dynamicFilterOptions.assignAll(filterOptions);
+        dynamicFilterOptions.assignAll(await _withTyreOptions(filterOptions));
 
         // Load master data for master-source filters in parallel
         final futures = <Future>[];
@@ -405,6 +405,40 @@ class BuyVehicleController extends GetxController {
     } finally {
       isLoadingFilters.value = false;
     }
+  }
+
+  /// Tippers and trucks send `"Tyres": {"source": "master"}` with no option list, which left the
+  /// filter as an empty text box. Fill its options from the tyre master; the values are the
+  /// tyre codes (`tyre_10`, ...) that `vehicle-category-list-by-filters` matches on.
+  Future<Map<String, dynamic>> _withTyreOptions(
+    Map<String, dynamic> filterOptions,
+  ) async {
+    final def = filterOptions['Tyres'];
+    if (def is! Map || !needsMasterOptions(def)) return filterOptions;
+    try {
+      final tyres = await repository.getTyres(userId: await _userId);
+      if (tyres.isEmpty) return filterOptions;
+      return {
+        ...filterOptions,
+        'Tyres': {
+          ...Map<String, dynamic>.from(def),
+          'options': [
+            for (final t in tyres) {'label': t.tireLabel, 'value': t.tireCode},
+          ],
+        },
+      };
+    } catch (e) {
+      debugPrint('🔴 [FILTER TYRES ERROR] $e');
+      return filterOptions;
+    }
+  }
+
+  /// A master-sourced filter definition that came without its own option list.
+  @visibleForTesting
+  static bool needsMasterOptions(Map def) {
+    final options = def['options'];
+    return def['source']?.toString() == 'master' &&
+        (options is! List || options.isEmpty);
   }
 
   Future<void> _loadFilterBrands(String categoryCode) async {
@@ -1219,13 +1253,25 @@ class BuyVehicleController extends GetxController {
   }
 
   /// Get display label for a filter key
+  /// Shown on the applied-filter chips: the option's label (`10`, not `tyre_10`), and the
+  /// brand / state name rather than its code.
   String getFilterDisplayLabel(String key, dynamic value) {
+    final v = value?.toString() ?? '';
+    if (key == 'Brand') {
+      final b = brands.firstWhereOrNull((b) => b.brandCode == v);
+      if (b != null) return b.brandName;
+    }
+    if (key == 'State') {
+      final st = filterStates.firstWhereOrNull((s) => s['state_id'] == v);
+      final name = st?['state_name'];
+      if (name != null && name.isNotEmpty) return name;
+    }
     final filterDef = dynamicFilterOptions[key];
     if (filterDef is Map<String, dynamic>) {
       final options = filterDef['options'] as List<dynamic>?;
       if (options != null) {
         for (final opt in options) {
-          if (opt is Map<String, dynamic> && opt['value'] == value) {
+          if (opt is Map && opt['value']?.toString() == v) {
             return opt['label']?.toString() ?? value.toString();
           }
         }

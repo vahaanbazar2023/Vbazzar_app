@@ -1421,7 +1421,7 @@ class _CircleBidButton extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Filter bottom sheet: Category, State, Client Name (bank)
+// Filter bottom sheet: Category, State, City, Client Name (bank)
 // One searchable box per filter (CustomAutocompleteField): type to search, pick a match
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -1454,7 +1454,11 @@ class _AuctionFilterBottomSheetV2State
   // One text box per filter: type to search, pick from the matches.
   late final TextEditingController _categoryText;
   late final TextEditingController _stateText;
+  late final TextEditingController _cityText;
   late final TextEditingController _bankText;
+
+  /// Same field height as the Buy & Sell, Insurance and Finance forms.
+  double get _fieldHeight => 40.h;
 
   @override
   void initState() {
@@ -1465,13 +1469,22 @@ class _AuctionFilterBottomSheetV2State
     _stateText = TextEditingController(
       text: ctrl.selectedState.value?.stateName ?? '',
     );
+    _cityText = TextEditingController(
+      text: ctrl.selectedCity.value?['city_name'] ?? '',
+    );
     _bankText = TextEditingController(text: ctrl.selectedBank.value ?? '');
+    // Re-opened with a state already picked: make sure its cities are there.
+    final st = ctrl.selectedState.value;
+    if (st != null && ctrl.cities.isEmpty && st.stateId.isNotEmpty) {
+      ctrl.fetchCities(st.stateId);
+    }
   }
 
   @override
   void dispose() {
     _categoryText.dispose();
     _stateText.dispose();
+    _cityText.dispose();
     _bankText.dispose();
     super.dispose();
   }
@@ -1495,7 +1508,7 @@ class _AuctionFilterBottomSheetV2State
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: Container(
-      height: MediaQuery.of(context).size.height * 0.55,
+      height: MediaQuery.of(context).size.height * 0.62,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
@@ -1570,6 +1583,7 @@ class _AuctionFilterBottomSheetV2State
                       label: context.l10n.category,
                       placeholder: context.l10n.aucAllCategories,
                       prefixIcon: Icons.category_outlined,
+                      height: _fieldHeight,
                       isLoading: ctrl.isLoadingCategories.value,
                       displayStringForOption: _categoryName,
                       onSelected: (c) =>
@@ -1588,11 +1602,38 @@ class _AuctionFilterBottomSheetV2State
                       placeholder: context.l10n.aucAllStates,
                       prefixIcon: Icons.location_city_outlined,
                       isLoading: ctrl.isLoadingStatesByRegion.value,
+                      height: _fieldHeight,
                       displayStringForOption: (s) => s.stateName,
-                      onSelected: (s) => ctrl.selectedState.value = s,
+                      onSelected: (s) {
+                        if (s?.stateId != ctrl.selectedState.value?.stateId) {
+                          _cityText.clear();
+                        }
+                        ctrl.onFilterStateSelected(s);
+                      },
                       searchHint: context.l10n.coreSearchEllipsis,
                     ),
                   ),
+                  SizedBox(height: 20.h),
+
+                  // City: the chosen state's cities (GET /location/cities).
+                  Obx(() {
+                    final hasState = ctrl.selectedState.value != null;
+                    return CustomAutocompleteField<Map<String, String>>(
+                      controller: _cityText,
+                      options: ctrl.cities.toList(),
+                      label: context.l10n.city,
+                      placeholder: hasState
+                          ? context.l10n.aucAllCities
+                          : context.l10n.aucSelectStateFirst,
+                      prefixIcon: Icons.location_on_outlined,
+                      isLoading: ctrl.isLoadingCities.value,
+                      enabled: hasState,
+                      height: _fieldHeight,
+                      displayStringForOption: (c) => c['city_name'] ?? '',
+                      onSelected: (c) => ctrl.selectedCity.value = c,
+                      searchHint: context.l10n.coreSearchEllipsis,
+                    );
+                  }),
                   SizedBox(height: 20.h),
 
                   // Bank Name (bank / NBFC): only banks live in this
@@ -1605,6 +1646,7 @@ class _AuctionFilterBottomSheetV2State
                       placeholder: 'All Banks',
                       prefixIcon: Icons.account_balance_outlined,
                       isLoading: ctrl.isLoadingBanks.value,
+                      height: _fieldHeight,
                       displayStringForOption: (b) => b,
                       onSelected: (b) => ctrl.selectedBank.value = b,
                       searchHint: context.l10n.coreSearchEllipsis,
@@ -1623,28 +1665,30 @@ class _AuctionFilterBottomSheetV2State
               16.w,
               16.h + MediaQuery.of(context).viewPadding.bottom,
             ),
+            // Same compact, centred pair as the Buy & Sell filter sheet.
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Expanded(
-                  child: GradientButton.outlined(
-                    text: context.l10n.cancel,
-                    onPressed: () {
-                      ctrl.restoreFilters();
-                      Get.back();
-                    },
-                    height: 44.h,
-                  ),
+                GradientButton.outlined(
+                  text: context.l10n.cancel,
+                  onPressed: () {
+                    ctrl.restoreFilters();
+                    Get.back();
+                  },
+                  width: 140.w,
+                  height: 36.h,
+                  fontSize: 14.sp,
                 ),
                 SizedBox(width: 12.w),
-                Expanded(
-                  child: GradientButton.filled(
-                    text: context.l10n.aucApply,
-                    onPressed: () {
-                      ctrl.applyFilters();
-                      Get.back();
-                    },
-                    height: 44.h,
-                  ),
+                GradientButton.filled(
+                  text: context.l10n.aucApply,
+                  onPressed: () {
+                    ctrl.applyFilters();
+                    Get.back();
+                  },
+                  width: 140.w,
+                  height: 36.h,
+                  fontSize: 14.sp,
                 ),
               ],
             ),

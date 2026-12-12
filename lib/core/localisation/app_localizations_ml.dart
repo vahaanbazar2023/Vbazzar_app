@@ -3806,6 +3806,12 @@ class AppLocalizationsMl extends AppLocalizations {
   String get aucAllStates => 'എല്ലാ സംസ്ഥാനങ്ങളും';
 
   @override
+  String get aucAllCities => 'എല്ലാ നഗരങ്ങളും';
+
+  @override
+  String get aucSelectStateFirst => 'ആദ്യം സംസ്ഥാനം തിരഞ്ഞെടുക്കുക';
+
+  @override
   String get aucClientName => 'ക്ലയന്റിന്റെ പേര്';
 
   @override

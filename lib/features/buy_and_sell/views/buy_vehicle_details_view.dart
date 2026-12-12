@@ -1037,12 +1037,12 @@ class _KeySpecsCard extends StatelessWidget {
           vehicle.tonnage!,
         ),
       );
-    if (vehicle.noOfTyres != null)
+    if (vehicle.noOfTyresLabel != null)
       specs.add(
         _SpecItem(
           Icons.radio_button_unchecked_rounded,
           context.l10n.noOfTyres,
-          vehicle.noOfTyres!,
+          vehicle.noOfTyresLabel!,
         ),
       );
     if (vehicle.kv != null)
@@ -1274,11 +1274,11 @@ class _VehicleDetailsAccordionState extends State<_VehicleDetailsAccordion> {
         _DetailRowData(Icons.view_in_ar_outlined, l10n.bodyType, v.bodyType!),
       if (v.tonnage != null)
         _DetailRowData(Icons.fitness_center_outlined, l10n.tonnage, v.tonnage!),
-      if (v.noOfTyres != null)
+      if (v.noOfTyresLabel != null)
         _DetailRowData(
           Icons.radio_button_unchecked_rounded,
           l10n.noOfTyres,
-          v.noOfTyres!,
+          v.noOfTyresLabel!,
         ),
       if (v.kv != null)
         _DetailRowData(

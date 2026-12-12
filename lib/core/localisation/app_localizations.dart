@@ -7192,6 +7192,18 @@ abstract class AppLocalizations {
   /// **'All States'**
   String get aucAllStates;
 
+  /// No description provided for @aucAllCities.
+  ///
+  /// In en, this message translates to:
+  /// **'All Cities'**
+  String get aucAllCities;
+
+  /// No description provided for @aucSelectStateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a state first'**
+  String get aucSelectStateFirst;
+
   /// No description provided for @aucClientName.
   ///
   /// In en, this message translates to:

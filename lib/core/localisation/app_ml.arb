@@ -1181,6 +1181,8 @@
   "aucStatusWon": "വിജയിച്ചു",
   "aucAllCategories": "എല്ലാ വിഭാഗങ്ങളും",
   "aucAllStates": "എല്ലാ സംസ്ഥാനങ്ങളും",
+  "aucAllCities": "എല്ലാ നഗരങ്ങളും",
+  "aucSelectStateFirst": "ആദ്യം സംസ്ഥാനം തിരഞ്ഞെടുക്കുക",
   "aucClientName": "ക്ലയന്റിന്റെ പേര്",
   "aucAllClients": "എല്ലാ ക്ലയന്റുകളും",
   "aucApply": "പ്രയോഗിക്കുക",

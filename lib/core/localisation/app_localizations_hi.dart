@@ -3784,6 +3784,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aucAllStates => 'सभी राज्य';
 
   @override
+  String get aucAllCities => 'सभी शहर';
+
+  @override
+  String get aucSelectStateFirst => 'पहले राज्य चुनें';
+
+  @override
   String get aucClientName => 'क्लाइंट का नाम';
 
   @override
