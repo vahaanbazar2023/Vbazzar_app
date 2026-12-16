@@ -2477,5 +2477,16 @@
   "auctionUnlockTitle": "ಹರಾಜು ವಲಯ ಅನ್‌ಲಾಕ್ ಮಾಡಿ",
   "auctionUnlockSubtitle": "ಒಂದು ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ. ಪ್ರತಿಯೊಂದು ಯೋಜನೆಯಲ್ಲೂ ಲೈವ್ ಬಿಡ್ಡಿಂಗ್ ತೆರೆಯುತ್ತದೆ; ಯೋಜನೆ ನೀಡುವಲ್ಲಿ ಅನುಮೋದಿತ ವಾಹನಗಳು ಅಥವಾ ವಿಮಾ ಸಾಲ್ವೇಜ್ ಸೇರಿಸಿ.",
   "auctionUnlockNoPlans": "ಈಗ ಯಾವುದೇ ಹರಾಜು ಯೋಜನೆಗಳು ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪ್ರಯತ್ನಿಸಿ.",
-  "addonNotOnPlan": "ಈ ಯೋಜನೆಯಲ್ಲಿ ಇಲ್ಲ"
+  "addonNotOnPlan": "ಈ ಯೋಜನೆಯಲ್ಲಿ ಇಲ್ಲ",
+  "addonPageTitle": "ನಿಮ್ಮ ಪ್ಲಾನ್‌ಗೆ ಸೇರಿಸಿ",
+  "addonPageYourPlan": "ನಿಮ್ಮ ಪ್ಲಾನ್",
+  "addonPageValidTill": "{date} ವರೆಗೆ ಮಾನ್ಯ",
+  "addonPageDaysLeft": "{count, plural, =0{ಇಂದು ಕೊನೆಗೊಳ್ಳುತ್ತದೆ} =1{1 ದಿನ ಉಳಿದಿದೆ} other{{count} ದಿನಗಳು ಉಳಿದಿವೆ}}",
+  "addonPageChoose": "ನಿಮ್ಮ ಪ್ಲಾನ್‌ಗೆ ಆಡ್-ಆನ್‌ಗಳು",
+  "addonPageEndsOn": "ಆಡ್-ಆನ್‌ಗಳು ನಿಮ್ಮ ಪ್ಲಾನ್ ಇರುವವರೆಗೆ, {date} ವರೆಗೆ ಇರುತ್ತವೆ.",
+  "addonPageRunsTill": "{date} ವರೆಗೆ, ನಿಮ್ಮ ಪ್ಲಾನ್ ಜೊತೆ",
+  "addonPageAlreadyOpen": "ನಿಮಗೆ ಈಗಾಗಲೇ ತೆರೆದಿದೆ",
+  "addonPagePending": "ಪಾವತಿ ದೃಢೀಕರಿಸಲಾಗುತ್ತಿದೆ",
+  "addonPagePicked": "{count, plural, =1{1 ಆಡ್-ಆನ್} other{{count} ಆಡ್-ಆನ್‌ಗಳು}}",
+  "addonPageNonePicked": "ಒಂದು ಆಡ್-ಆನ್ ಆಯ್ಕೆಮಾಡಿ"
 }

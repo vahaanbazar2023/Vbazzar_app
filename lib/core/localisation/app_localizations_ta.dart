@@ -8212,4 +8212,60 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get addonNotOnPlan => 'இந்தத் திட்டத்தில் இல்லை';
+
+  @override
+  String get addonPageTitle => 'உங்கள் திட்டத்தில் சேர்க்கவும்';
+
+  @override
+  String get addonPageYourPlan => 'உங்கள் திட்டம்';
+
+  @override
+  String addonPageValidTill(String date) {
+    return '$date வரை செல்லும்';
+  }
+
+  @override
+  String addonPageDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count நாட்கள் உள்ளன',
+      one: '1 நாள் உள்ளது',
+      zero: 'இன்று முடிகிறது',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageChoose => 'உங்கள் திட்டத்திற்கான கூடுதல் சேவைகள்';
+
+  @override
+  String addonPageEndsOn(String date) {
+    return 'கூடுதல் சேவைகள் உங்கள் திட்டம் இருக்கும் வரை, $date வரை செயல்படும்.';
+  }
+
+  @override
+  String addonPageRunsTill(String date) {
+    return '$date வரை, உங்கள் திட்டத்துடன்';
+  }
+
+  @override
+  String get addonPageAlreadyOpen => 'உங்களுக்கு ஏற்கனவே திறந்துள்ளது';
+
+  @override
+  String get addonPagePending => 'கட்டணம் உறுதிசெய்யப்படுகிறது';
+
+  @override
+  String addonPagePicked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count கூடுதல் சேவைகள்',
+      one: '1 கூடுதல் சேவை',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageNonePicked => 'ஒரு கூடுதல் சேவையைத் தேர்ந்தெடுக்கவும்';
 }

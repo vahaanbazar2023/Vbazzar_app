@@ -8160,4 +8160,60 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get addonNotOnPlan => 'ఈ ప్లాన్‌లో లేదు';
+
+  @override
+  String get addonPageTitle => 'మీ ప్లాన్‌కు జోడించండి';
+
+  @override
+  String get addonPageYourPlan => 'మీ ప్లాన్';
+
+  @override
+  String addonPageValidTill(String date) {
+    return '$date వరకు చెల్లుతుంది';
+  }
+
+  @override
+  String addonPageDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count రోజులు మిగిలాయి',
+      one: '1 రోజు మిగిలింది',
+      zero: 'ఈరోజు ముగుస్తుంది',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageChoose => 'మీ ప్లాన్ కోసం యాడ్-ఆన్‌లు';
+
+  @override
+  String addonPageEndsOn(String date) {
+    return 'యాడ్-ఆన్‌లు మీ ప్లాన్ ఉన్నంత వరకు, $date వరకు పనిచేస్తాయి.';
+  }
+
+  @override
+  String addonPageRunsTill(String date) {
+    return '$date వరకు, మీ ప్లాన్‌తో';
+  }
+
+  @override
+  String get addonPageAlreadyOpen => 'మీకు ఇప్పటికే తెరిచి ఉంది';
+
+  @override
+  String get addonPagePending => 'చెల్లింపు నిర్ధారించబడుతోంది';
+
+  @override
+  String addonPagePicked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count యాడ్-ఆన్‌లు',
+      one: '1 యాడ్-ఆన్',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageNonePicked => 'ఒక యాడ్-ఆన్ ఎంచుకోండి';
 }

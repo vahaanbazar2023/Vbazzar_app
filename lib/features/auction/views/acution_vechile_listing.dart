@@ -609,20 +609,23 @@ class _VehicleCardState extends State<_VehicleCard> {
               // ─────────────────────────────────────────────────
               // ROW 1: Image | Make · Reg · See More
               // ─────────────────────────────────────────────────
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              // The text sets the row height (never under 108); the photo fills
+              // the whole left side, so no empty space shows under it.
+              Stack(
                 children: [
                   // Image panel
-                  SizedBox(
+                  Positioned(
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
                     width: 135.w,
-                    height: 108.h,
                     child: Stack(
                       fit: StackFit.expand,
                       clipBehavior: Clip.none,
                       children: [
                         NetworkImageCarousel(
                           imageUrls: v.images,
-                          height: 108.h,
+                          height: double.infinity,
                         ),
                         // Timer badge — top-left, arrow notch points right
                         Positioned(
@@ -656,9 +659,10 @@ class _VehicleCardState extends State<_VehicleCard> {
                   ),
 
                   // Right panel
-                  Expanded(
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: 108.h),
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(10.w, 8.h, 10.w, 8.h),
+                      padding: EdgeInsets.fromLTRB(145.w, 8.h, 10.w, 8.h),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,

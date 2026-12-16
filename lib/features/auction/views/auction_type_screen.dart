@@ -85,7 +85,7 @@ class _AuctionTypeScreenState extends State<AuctionTypeScreen> {
         // The three auction types share the screen height, so all of them show without scrolling on any phone.
         // The bottom padding keeps the last card clear of the bottom nav's raised Home button.
         child: Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 40.h),
+          padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 28.h),
           child: Column(
             children: [
               Expanded(
@@ -107,7 +107,7 @@ class _AuctionTypeScreenState extends State<AuctionTypeScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 10.h),
               // Approved vehicles: with a plan that includes them or the add-on; locked for anyone else.
               Expanded(
                 child: TourAnchor(
@@ -127,7 +127,7 @@ class _AuctionTypeScreenState extends State<AuctionTypeScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 10.h),
               // Insurance salvage auction: with a plan that includes salvage or the salvage add-on.
               Expanded(
                 child: TourAnchor(

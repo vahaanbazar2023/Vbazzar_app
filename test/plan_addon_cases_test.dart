@@ -11,6 +11,7 @@ import 'package:vahaan_mobile_2_0/features/subscription/models/subscription_plan
 import 'package:vahaan_mobile_2_0/features/subscription/services/plan_addon_gate.dart';
 import 'package:vahaan_mobile_2_0/features/subscription/views/plan_addon_sheet.dart';
 import 'package:vahaan_mobile_2_0/features/subscription/views/plan_addons_panel.dart';
+import 'package:vahaan_mobile_2_0/features/subscription/views/plan_addons_screen.dart';
 import 'package:vahaan_mobile_2_0/features/subscription/views/running_plan_addon_sheet.dart';
 import 'package:vahaan_mobile_2_0/theme/theme_config.dart';
 
@@ -249,15 +250,13 @@ void main() {
     });
   });
 
-  group('locked module dialog', () {
-    Future<String?> open(WidgetTester tester, RunningAuctionPlan plan) async {
-      String? result;
+  group('add-ons page for a running plan', () {
+    Future<PlanAddonsChoice?> open(WidgetTester tester, RunningAuctionPlan plan, {String focus = 'salvage_auction'}) async {
+      PlanAddonsChoice? result;
       await tester.pumpWidget(_app(Scaffold(
         body: Builder(
           builder: (_) => TextButton(
-            onPressed: () async => result = await Get.dialog<String>(
-              ModuleLockedDialog(addonCode: 'salvage_auction', plan: plan),
-            ),
+            onPressed: () async => result = await showPlanAddons(plan, focus),
             child: const Text('open'),
           ),
         ),
@@ -267,44 +266,97 @@ void main() {
       return result;
     }
 
-    testWidgets('the plan sells both: "Add both" pays for the two in one go', (tester) async {
+    testWidgets('plan on top with its end date; both add-ons ticked; one payment for both', (tester) async {
       await _phone(tester);
       final plan = _running('ACC1', 'PLAN001', '2027-03-01T00:00:00', [
         _addon('approved_vehicles', 'available', price: 399),
         _addon('salvage_auction', 'available', price: 299),
       ]);
-      String? result;
+      PlanAddonsChoice? result;
       await tester.pumpWidget(_app(Scaffold(
         body: Builder(
           builder: (_) => TextButton(
-            onPressed: () async => result = await Get.dialog<String>(
-              ModuleLockedDialog(addonCode: 'salvage_auction', plan: plan),
-            ),
+            onPressed: () async => result = await showPlanAddons(plan, 'salvage_auction'),
             child: const Text('open'),
           ),
         ),
       )));
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
-      expect(find.text('Add for ₹299'), findsOneWidget);
-      expect(find.text('Add both for ₹698'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('moduleLockedBuyBoth')));
+
+      expect(find.text('Gold'), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.byKey(const Key('planAddonsValidity'))).data,
+        startsWith('Valid till 1 Mar 2027'),
+      );
+      // Each add-on runs with the plan.
+      expect(
+        tester.widget<Text>(find.byKey(const Key('planAddonStatus_salvage_auction'))).data,
+        'Till 1 Mar 2027, with your plan',
+      );
+      expect(find.byKey(const Key('planAddonPickedBadge')), findsNWidgets(2));
+      expect(tester.widget<Text>(find.byKey(const Key('planAddonsTotal'))).data, '₹698');
+      // The tapped module is listed first.
+      expect(
+        tester.getTopLeft(find.byKey(const Key('planAddon_salvage_auction'))).dy,
+        lessThan(tester.getTopLeft(find.byKey(const Key('planAddon_approved_vehicles'))).dy),
+      );
+
+      // Untick one: the total follows.
+      await tester.tap(find.byKey(const Key('planAddon_approved_vehicles')));
+      await tester.pump();
+      expect(tester.widget<Text>(find.byKey(const Key('planAddonsTotal'))).data, '₹299');
+      await tester.tap(find.byKey(const Key('planAddon_approved_vehicles')));
+      await tester.pump();
+
+      await tester.tap(find.byKey(const Key('planAddonsPayButton')));
       await tester.pumpAndSettle();
-      expect(result, 'both');
+      expect(result, isA<PayPlanAddons>());
+      expect((result! as PayPlanAddons).addonCodes, ['salvage_auction', 'approved_vehicles']);
+      expect(tester.takeException(), isNull);
     });
 
-    testWidgets('no "Add both" when the other add-on is included, open already, or not sold', (tester) async {
+    testWidgets('only what can be bought is ticked: included, open, pending or not sold are not', (tester) async {
       await _phone(tester);
       for (final state in ['included', 'active', 'covered', 'pending', 'not_available']) {
         await open(tester, _running('ACC1', 'PLAN001', '2027-03-01T00:00:00', [
           _addon('approved_vehicles', state, price: state == 'pending' ? 399 : null),
           _addon('salvage_auction', 'available', price: 299),
         ]));
-        expect(find.text('Add for ₹299'), findsOneWidget, reason: state);
-        expect(find.byKey(const Key('moduleLockedBuyBoth')), findsNothing, reason: state);
+        expect(find.byKey(const Key('planAddonPickedBadge')), findsOneWidget, reason: state);
+        expect(find.byKey(const Key('planAddonPrice_approved_vehicles')), findsNothing, reason: state);
+        expect(tester.widget<Text>(find.byKey(const Key('planAddonsTotal'))).data, '₹299', reason: state);
         Get.back();
         await tester.pumpAndSettle();
       }
+    });
+
+    testWidgets('plan does not sell the module: nothing to pay, "See plans" points to other plans', (tester) async {
+      await _phone(tester);
+      PlanAddonsChoice? result;
+      final plan = _running('ACC2', 'PLAN002', '2027-01-10T00:00:00', [
+        _addon('approved_vehicles', 'not_available'),
+        _addon('salvage_auction', 'not_available'),
+      ]);
+      await tester.pumpWidget(_app(Scaffold(
+        body: Builder(
+          builder: (_) => TextButton(
+            onPressed: () async => result = await showPlanAddons(plan, 'salvage_auction'),
+            child: const Text('open'),
+          ),
+        ),
+      )));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('planAddonPickedBadge')), findsNothing);
+      expect(tester.widget<Text>(find.byKey(const Key('planAddonsTotal'))).data, '₹0');
+      // Pay does nothing with nothing ticked.
+      await tester.tap(find.byKey(const Key('planAddonsPayButton')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('planAddonsPay')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('planAddonsSeePlans')));
+      await tester.pumpAndSettle();
+      expect(result, isA<SeeOtherPlans>());
     });
   });
 }
