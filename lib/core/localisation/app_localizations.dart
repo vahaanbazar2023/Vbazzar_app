@@ -14775,6 +14775,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not on this plan'**
   String get addonNotOnPlan;
+
+  /// Full-screen add-ons page for a user who already has an auction plan: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to your plan'**
+  String get addonPageTitle;
+
+  /// Add-ons page: small label above the user's plan name.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR PLAN'**
+  String get addonPageYourPlan;
+
+  /// No description provided for @addonPageValidTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid till {date}'**
+  String addonPageValidTill(String date);
+
+  /// No description provided for @addonPageDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{ends today} =1{1 day left} other{{count} days left}}'**
+  String addonPageDaysLeft(int count);
+
+  /// No description provided for @addonPageChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons for your plan'**
+  String get addonPageChoose;
+
+  /// No description provided for @addonPageEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons run as long as your plan, till {date}.'**
+  String addonPageEndsOn(String date);
+
+  /// No description provided for @addonPageRunsTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Till {date}, with your plan'**
+  String addonPageRunsTill(String date);
+
+  /// No description provided for @addonPageAlreadyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Already open for you'**
+  String get addonPageAlreadyOpen;
+
+  /// No description provided for @addonPagePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment being confirmed'**
+  String get addonPagePending;
+
+  /// No description provided for @addonPagePicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 add-on} other{{count} add-ons}}'**
+  String addonPagePicked(int count);
+
+  /// No description provided for @addonPageNonePicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick an add-on'**
+  String get addonPageNonePicked;
 }
 
 class _AppLocalizationsDelegate

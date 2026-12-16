@@ -8160,4 +8160,60 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get addonNotOnPlan => 'ಈ ಯೋಜನೆಯಲ್ಲಿ ಇಲ್ಲ';
+
+  @override
+  String get addonPageTitle => 'ನಿಮ್ಮ ಪ್ಲಾನ್‌ಗೆ ಸೇರಿಸಿ';
+
+  @override
+  String get addonPageYourPlan => 'ನಿಮ್ಮ ಪ್ಲಾನ್';
+
+  @override
+  String addonPageValidTill(String date) {
+    return '$date ವರೆಗೆ ಮಾನ್ಯ';
+  }
+
+  @override
+  String addonPageDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ದಿನಗಳು ಉಳಿದಿವೆ',
+      one: '1 ದಿನ ಉಳಿದಿದೆ',
+      zero: 'ಇಂದು ಕೊನೆಗೊಳ್ಳುತ್ತದೆ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageChoose => 'ನಿಮ್ಮ ಪ್ಲಾನ್‌ಗೆ ಆಡ್-ಆನ್‌ಗಳು';
+
+  @override
+  String addonPageEndsOn(String date) {
+    return 'ಆಡ್-ಆನ್‌ಗಳು ನಿಮ್ಮ ಪ್ಲಾನ್ ಇರುವವರೆಗೆ, $date ವರೆಗೆ ಇರುತ್ತವೆ.';
+  }
+
+  @override
+  String addonPageRunsTill(String date) {
+    return '$date ವರೆಗೆ, ನಿಮ್ಮ ಪ್ಲಾನ್ ಜೊತೆ';
+  }
+
+  @override
+  String get addonPageAlreadyOpen => 'ನಿಮಗೆ ಈಗಾಗಲೇ ತೆರೆದಿದೆ';
+
+  @override
+  String get addonPagePending => 'ಪಾವತಿ ದೃಢೀಕರಿಸಲಾಗುತ್ತಿದೆ';
+
+  @override
+  String addonPagePicked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಆಡ್-ಆನ್‌ಗಳು',
+      one: '1 ಆಡ್-ಆನ್',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageNonePicked => 'ಒಂದು ಆಡ್-ಆನ್ ಆಯ್ಕೆಮಾಡಿ';
 }

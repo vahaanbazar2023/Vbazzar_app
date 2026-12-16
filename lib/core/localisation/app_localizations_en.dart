@@ -8091,4 +8091,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addonNotOnPlan => 'Not on this plan';
+
+  @override
+  String get addonPageTitle => 'Add to your plan';
+
+  @override
+  String get addonPageYourPlan => 'YOUR PLAN';
+
+  @override
+  String addonPageValidTill(String date) {
+    return 'Valid till $date';
+  }
+
+  @override
+  String addonPageDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'ends today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageChoose => 'Add-ons for your plan';
+
+  @override
+  String addonPageEndsOn(String date) {
+    return 'Add-ons run as long as your plan, till $date.';
+  }
+
+  @override
+  String addonPageRunsTill(String date) {
+    return 'Till $date, with your plan';
+  }
+
+  @override
+  String get addonPageAlreadyOpen => 'Already open for you';
+
+  @override
+  String get addonPagePending => 'Payment being confirmed';
+
+  @override
+  String addonPagePicked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count add-ons',
+      one: '1 add-on',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageNonePicked => 'Tick an add-on';
 }

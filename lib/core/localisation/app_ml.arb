@@ -2479,5 +2479,16 @@
   "auctionUnlockTitle": "ലേല മേഖല അൺലോക്ക് ചെയ്യുക",
   "auctionUnlockSubtitle": "ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കുക. എല്ലാ പ്ലാനിലും ലൈവ് ബിഡ്ഡിംഗ് തുറക്കും; പ്ലാൻ നൽകുന്നിടത്ത് അംഗീകൃത വാഹനങ്ങളോ ഇൻഷുറൻസ് സാൽവേജോ ചേർക്കുക.",
   "auctionUnlockNoPlans": "ഇപ്പോൾ ലേല പ്ലാനുകളൊന്നും ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.",
-  "addonNotOnPlan": "ഈ പ്ലാനിൽ ഇല്ല"
+  "addonNotOnPlan": "ഈ പ്ലാനിൽ ഇല്ല",
+  "addonPageTitle": "നിങ്ങളുടെ പ്ലാനിലേക്ക് ചേർക്കുക",
+  "addonPageYourPlan": "നിങ്ങളുടെ പ്ലാൻ",
+  "addonPageValidTill": "{date} വരെ സാധുത",
+  "addonPageDaysLeft": "{count, plural, =0{ഇന്ന് അവസാനിക്കും} =1{1 ദിവസം ബാക്കി} other{{count} ദിവസം ബാക്കി}}",
+  "addonPageChoose": "നിങ്ങളുടെ പ്ലാനിനുള്ള ആഡ്-ഓണുകൾ",
+  "addonPageEndsOn": "ആഡ്-ഓണുകൾ നിങ്ങളുടെ പ്ലാൻ ഉള്ളിടത്തോളം, {date} വരെ പ്രവർത്തിക്കും.",
+  "addonPageRunsTill": "{date} വരെ, നിങ്ങളുടെ പ്ലാനിനൊപ്പം",
+  "addonPageAlreadyOpen": "നിങ്ങൾക്ക് ഇതിനകം തുറന്നിരിക്കുന്നു",
+  "addonPagePending": "പേയ്‌മെന്റ് സ്ഥിരീകരിക്കുന്നു",
+  "addonPagePicked": "{count, plural, =1{1 ആഡ്-ഓൺ} other{{count} ആഡ്-ഓണുകൾ}}",
+  "addonPageNonePicked": "ഒരു ആഡ്-ഓൺ തിരഞ്ഞെടുക്കുക"
 }
