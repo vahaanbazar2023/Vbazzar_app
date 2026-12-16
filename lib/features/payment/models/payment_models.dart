@@ -15,6 +15,10 @@ class InitiatePaymentReq {
   final String? approvedVehicleId;
   final String? purpose;
 
+  /// Auction access plan (SUBT001) add-ons bought with it: 'approved_vehicles' / 'salvage_auction'. The server adds
+  /// their prices to the plan's; [forPayment] must be the total.
+  final List<String>? addons;
+
   const InitiatePaymentReq({
     required this.userId,
     required this.planCode,
@@ -24,6 +28,7 @@ class InitiatePaymentReq {
     this.inspectionId,
     this.approvedVehicleId,
     this.purpose,
+    this.addons,
   });
 
   Map<String, dynamic> toJson() {
@@ -45,6 +50,9 @@ class InitiatePaymentReq {
     }
     if (purpose != null && purpose!.isNotEmpty) {
       map['purpose'] = purpose;
+    }
+    if (addons != null && addons!.isNotEmpty) {
+      map['addons'] = addons;
     }
     return map;
   }

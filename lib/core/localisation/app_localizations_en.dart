@@ -7341,4 +7341,355 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guestSessionFailed =>
       'Couldn\'t open the app right now. Please check your connection and try again.';
+
+  @override
+  String get insuranceSalvageAuction => 'Insurance Salvage Auction';
+
+  @override
+  String get salvageAuction => 'Salvage auction';
+
+  @override
+  String get salvageAuctionSubtitle =>
+      'Accident, flood and fire vehicles from insurers';
+
+  @override
+  String get salvageBadge => 'Salvage';
+
+  @override
+  String get tourAucTypeSalvageTitle => 'Insurance salvage';
+
+  @override
+  String get tourAucTypeSalvageBody =>
+      'Bid on damaged vehicles from insurance claims. Opens with the salvage add-on on your auction plan.';
+
+  @override
+  String addonLockedTitle(String module) {
+    return '$module is locked';
+  }
+
+  @override
+  String addonLockedPickPlan(String module) {
+    return 'Choose an auction plan that includes $module or offers it as an add-on.';
+  }
+
+  @override
+  String addonLockedBuyOnPlan(String module, String plan, String date) {
+    return 'Add $module to your $plan plan. It runs until $date, when the plan ends.';
+  }
+
+  @override
+  String addonLockedBuyOnPlanNoEnd(String module, String plan) {
+    return 'Add $module to your $plan plan. It runs for as long as the plan does.';
+  }
+
+  @override
+  String addonAddFor(String price) {
+    return 'Add for $price';
+  }
+
+  @override
+  String get addonSeePlans => 'See plans';
+
+  @override
+  String get addonUnlock => 'Unlock';
+
+  @override
+  String addonAdded(String module) {
+    return '$module added to your plan';
+  }
+
+  @override
+  String addonPaymentPending(String module) {
+    return 'Your payment for $module is being confirmed. Please try again in a minute.';
+  }
+
+  @override
+  String addonPickPlanSubtitle(String module) {
+    return 'Pick a plan with $module';
+  }
+
+  @override
+  String get addonSalvageUnavailable =>
+      'Salvage auctions are not available yet. Please update the app or try again later.';
+
+  @override
+  String get addonSheetTitle => 'Add more to your plan';
+
+  @override
+  String get addonSheetSubtitle =>
+      'Tick the auctions you also want with this plan.';
+
+  @override
+  String get addonIncluded => 'Included';
+
+  @override
+  String addonAddModule(String module) {
+    return 'Add $module';
+  }
+
+  @override
+  String get addonEndsWithPlan => 'Add-ons end when the plan ends.';
+
+  @override
+  String get addonTotal => 'Total';
+
+  @override
+  String addonPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get salvTabLive => 'Live';
+
+  @override
+  String get salvTabUpcoming => 'Upcoming';
+
+  @override
+  String get salvTabClosingToday => 'Closing today';
+
+  @override
+  String get salvTabClosed => 'Closed';
+
+  @override
+  String get salvMyBids => 'My bids';
+
+  @override
+  String get salvMyWins => 'My wins';
+
+  @override
+  String get salvMyBidsTitle => 'My salvage bids';
+
+  @override
+  String get salvLoadFailed =>
+      'Couldn\'t load. Please check your connection and try again.';
+
+  @override
+  String get salvNoAuctions => 'No salvage auctions here right now.';
+
+  @override
+  String get salvNoVehicles => 'No vehicles found.';
+
+  @override
+  String get salvNoBids => 'You haven\'t bid on a salvage vehicle yet.';
+
+  @override
+  String get salvNoWins => 'No salvage wins yet.';
+
+  @override
+  String salvVehicleCount(int count) {
+    return '$count vehicles';
+  }
+
+  @override
+  String salvStartsIn(String time) {
+    return 'Starts in $time';
+  }
+
+  @override
+  String salvEndsIn(String time) {
+    return 'Ends in $time';
+  }
+
+  @override
+  String get salvEnded => 'Ended';
+
+  @override
+  String get salvSearchHint => 'Search make, model, registration, claim no.';
+
+  @override
+  String salvBidLimit(String amount) {
+    return 'Bid limit: $amount';
+  }
+
+  @override
+  String get salvYouAreHighest => 'You\'re highest';
+
+  @override
+  String get salvOutbid => 'Outbid';
+
+  @override
+  String get salvAutoBidOn => 'Auto-bid on';
+
+  @override
+  String salvStartPrice(String amount) {
+    return 'Starts at $amount';
+  }
+
+  @override
+  String salvHighestBid(String amount) {
+    return 'Highest bid $amount';
+  }
+
+  @override
+  String salvYourBid(String amount) {
+    return 'Your bid $amount';
+  }
+
+  @override
+  String get salvSalvageDetails => 'Salvage details';
+
+  @override
+  String get salvVehicleDetails => 'Vehicle details';
+
+  @override
+  String get salvYard => 'Yard and inspection';
+
+  @override
+  String get salvLossType => 'Loss type';
+
+  @override
+  String get salvInsurer => 'Insurer';
+
+  @override
+  String get salvAccidentDate => 'Date of loss';
+
+  @override
+  String get salvRcStatus => 'RC status';
+
+  @override
+  String get salvDrivable => 'Drivable';
+
+  @override
+  String get salvCertificate => 'Salvage certificate';
+
+  @override
+  String get salvClaimNumber => 'Claim no.';
+
+  @override
+  String get salvDamage => 'Damage';
+
+  @override
+  String get salvRegistration => 'Registration';
+
+  @override
+  String get salvFuel => 'Fuel';
+
+  @override
+  String get salvTransmission => 'Transmission';
+
+  @override
+  String get salvKms => 'Kilometres';
+
+  @override
+  String get salvRto => 'RTO';
+
+  @override
+  String get salvMarketValue => 'Market value';
+
+  @override
+  String get salvRemarks => 'Remarks';
+
+  @override
+  String get salvYardName => 'Yard';
+
+  @override
+  String get salvYardLocation => 'Location';
+
+  @override
+  String get salvParking => 'Parking charges';
+
+  @override
+  String get salvContact => 'Contact';
+
+  @override
+  String get salvLossAccident => 'Accident';
+
+  @override
+  String get salvLossFlood => 'Flood';
+
+  @override
+  String get salvLossFire => 'Fire';
+
+  @override
+  String get salvLossTheft => 'Theft recovery';
+
+  @override
+  String get salvLossOther => 'Other';
+
+  @override
+  String get salvRcActive => 'Active';
+
+  @override
+  String get salvRcCancelled => 'Cancelled';
+
+  @override
+  String get salvRcToBeCancelled => 'To be cancelled';
+
+  @override
+  String get salvStartPriceLabel => 'Start price';
+
+  @override
+  String get salvHighestBidLabel => 'Highest bid';
+
+  @override
+  String get salvYourBidLabel => 'Your bid';
+
+  @override
+  String salvBidsUsed(int used, int max) {
+    return 'Bids used $used/$max';
+  }
+
+  @override
+  String get salvWatch => 'Watch';
+
+  @override
+  String get salvWatching => 'Watching';
+
+  @override
+  String get salvAutoBid => 'Auto-bid';
+
+  @override
+  String get salvBiddingClosed => 'Bidding is closed';
+
+  @override
+  String get salvNoBidsLeft => 'No bids left on this vehicle';
+
+  @override
+  String salvPlaceBidFrom(String amount) {
+    return 'Place bid · from $amount';
+  }
+
+  @override
+  String get salvPlaceBid => 'Place bid';
+
+  @override
+  String salvMinNextBid(String amount) {
+    return 'Minimum bid $amount';
+  }
+
+  @override
+  String salvBidAtLeast(String amount) {
+    return 'Bid at least $amount';
+  }
+
+  @override
+  String get salvBidNote =>
+      'The amount is held from your bid limit (the same one live auctions use). Raising a bid holds only the difference.';
+
+  @override
+  String get salvConfirmBid => 'Confirm bid';
+
+  @override
+  String get salvAuctionExtended => 'The auction was extended by 2 minutes.';
+
+  @override
+  String get salvIncreaseBidLimit => 'Increase bid limit';
+
+  @override
+  String get salvStatusInProgress => 'In progress';
+
+  @override
+  String get salvStatusWon => 'Won';
+
+  @override
+  String get salvStatusWonPayPending => 'Won · payment pending';
+
+  @override
+  String get salvStatusRejected => 'Not approved';
+
+  @override
+  String get salvStatusBackedOut => 'Backed out';
+
+  @override
+  String get salvWinningLetter => 'Winning letter';
 }

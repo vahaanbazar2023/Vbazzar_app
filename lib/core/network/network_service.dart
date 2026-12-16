@@ -106,6 +106,11 @@ class NetworkService extends GetxService {
     '/api/v1/subscription/profile-subscription-categories',
     '/api/v1/subscription/combo-listing',
 
+    // Salvage auctions and auction plan add-ons: every endpoint needs the user's token. Without it the 401
+    // is treated as an expired session and logs the user out.
+    '/api/v1/salvage-auctions/',
+    '/api/v1/plan-addons/',
+
     // Location endpoints that require authentication
     '/api/v1/locations/regions',
 

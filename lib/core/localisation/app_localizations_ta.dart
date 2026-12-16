@@ -7479,4 +7479,356 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get guestSessionFailed =>
       'இப்போது ஆப்பைத் திறக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get insuranceSalvageAuction => 'காப்பீட்டு சால்வேஜ் ஏலம்';
+
+  @override
+  String get salvageAuction => 'சால்வேஜ் ஏலம்';
+
+  @override
+  String get salvageAuctionSubtitle =>
+      'காப்பீட்டாளர்களின் விபத்து, வெள்ளம், தீ வாகனங்கள்';
+
+  @override
+  String get salvageBadge => 'சால்வேஜ்';
+
+  @override
+  String get tourAucTypeSalvageTitle => 'காப்பீட்டு சால்வேஜ்';
+
+  @override
+  String get tourAucTypeSalvageBody =>
+      'காப்பீட்டு கோரிக்கைகளின் சேதமடைந்த வாகனங்களுக்கு ஏலம் கேளுங்கள். உங்கள் ஏல திட்டத்தில் சால்வேஜ் ஆட்-ஆன் மூலம் திறக்கும்.';
+
+  @override
+  String addonLockedTitle(String module) {
+    return '$module பூட்டப்பட்டுள்ளது';
+  }
+
+  @override
+  String addonLockedPickPlan(String module) {
+    return '$module அடங்கிய அல்லது ஆட்-ஆனாக வழங்கும் ஏல திட்டத்தைத் தேர்ந்தெடுக்கவும்.';
+  }
+
+  @override
+  String addonLockedBuyOnPlan(String module, String plan, String date) {
+    return '$module-ஐ உங்கள் $plan திட்டத்தில் சேர்க்கவும். திட்டம் முடியும் $date வரை இருக்கும்.';
+  }
+
+  @override
+  String addonLockedBuyOnPlanNoEnd(String module, String plan) {
+    return '$module-ஐ உங்கள் $plan திட்டத்தில் சேர்க்கவும். திட்டம் இருக்கும் வரை இருக்கும்.';
+  }
+
+  @override
+  String addonAddFor(String price) {
+    return '$priceக்கு சேர்க்கவும்';
+  }
+
+  @override
+  String get addonSeePlans => 'திட்டங்களைப் பார்க்கவும்';
+
+  @override
+  String get addonUnlock => 'திறக்கவும்';
+
+  @override
+  String addonAdded(String module) {
+    return '$module உங்கள் திட்டத்தில் சேர்க்கப்பட்டது';
+  }
+
+  @override
+  String addonPaymentPending(String module) {
+    return '$moduleக்கான உங்கள் கட்டணம் உறுதிசெய்யப்படுகிறது. ஒரு நிமிடம் கழித்து மீண்டும் முயலவும்.';
+  }
+
+  @override
+  String addonPickPlanSubtitle(String module) {
+    return '$module உள்ள திட்டத்தைத் தேர்ந்தெடுக்கவும்';
+  }
+
+  @override
+  String get addonSalvageUnavailable =>
+      'சால்வேஜ் ஏலங்கள் இன்னும் கிடைக்கவில்லை. ஆப்பைப் புதுப்பிக்கவும் அல்லது பிறகு முயலவும்.';
+
+  @override
+  String get addonSheetTitle => 'உங்கள் திட்டத்தில் மேலும் சேர்க்கவும்';
+
+  @override
+  String get addonSheetSubtitle =>
+      'இந்தத் திட்டத்துடன் நீங்கள் விரும்பும் ஏலங்களைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get addonIncluded => 'சேர்க்கப்பட்டுள்ளது';
+
+  @override
+  String addonAddModule(String module) {
+    return '$module சேர்க்கவும்';
+  }
+
+  @override
+  String get addonEndsWithPlan => 'திட்டம் முடியும்போது ஆட்-ஆன்களும் முடியும்.';
+
+  @override
+  String get addonTotal => 'மொத்தம்';
+
+  @override
+  String addonPay(String amount) {
+    return '$amount செலுத்தவும்';
+  }
+
+  @override
+  String get salvTabLive => 'நேரலை';
+
+  @override
+  String get salvTabUpcoming => 'வரவிருக்கும்';
+
+  @override
+  String get salvTabClosingToday => 'இன்று முடிவடையும்';
+
+  @override
+  String get salvTabClosed => 'முடிந்தவை';
+
+  @override
+  String get salvMyBids => 'என் ஏலங்கள்';
+
+  @override
+  String get salvMyWins => 'என் வெற்றிகள்';
+
+  @override
+  String get salvMyBidsTitle => 'என் சால்வேஜ் ஏலங்கள்';
+
+  @override
+  String get salvLoadFailed =>
+      'ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
+
+  @override
+  String get salvNoAuctions => 'இப்போது இங்கு சால்வேஜ் ஏலங்கள் இல்லை.';
+
+  @override
+  String get salvNoVehicles => 'வாகனங்கள் எதுவும் இல்லை.';
+
+  @override
+  String get salvNoBids =>
+      'நீங்கள் இன்னும் எந்த சால்வேஜ் வாகனத்திற்கும் ஏலம் கேட்கவில்லை.';
+
+  @override
+  String get salvNoWins => 'இன்னும் சால்வேஜ் வெற்றிகள் இல்லை.';
+
+  @override
+  String salvVehicleCount(int count) {
+    return '$count வாகனங்கள்';
+  }
+
+  @override
+  String salvStartsIn(String time) {
+    return '$timeஇல் தொடங்கும்';
+  }
+
+  @override
+  String salvEndsIn(String time) {
+    return '$timeஇல் முடியும்';
+  }
+
+  @override
+  String get salvEnded => 'முடிந்தது';
+
+  @override
+  String get salvSearchHint => 'மேக், மாடல், பதிவு, கிளைம் எண் தேடவும்';
+
+  @override
+  String salvBidLimit(String amount) {
+    return 'ஏல வரம்பு: $amount';
+  }
+
+  @override
+  String get salvYouAreHighest => 'நீங்கள் அதிகபட்சம்';
+
+  @override
+  String get salvOutbid => 'முந்தப்பட்டது';
+
+  @override
+  String get salvAutoBidOn => 'தானியங்கி ஏலம் இயக்கத்தில்';
+
+  @override
+  String salvStartPrice(String amount) {
+    return '$amount முதல்';
+  }
+
+  @override
+  String salvHighestBid(String amount) {
+    return 'அதிகபட்ச ஏலம் $amount';
+  }
+
+  @override
+  String salvYourBid(String amount) {
+    return 'உங்கள் ஏலம் $amount';
+  }
+
+  @override
+  String get salvSalvageDetails => 'சால்வேஜ் விவரங்கள்';
+
+  @override
+  String get salvVehicleDetails => 'வாகன விவரங்கள்';
+
+  @override
+  String get salvYard => 'யார்டு மற்றும் ஆய்வு';
+
+  @override
+  String get salvLossType => 'இழப்பு வகை';
+
+  @override
+  String get salvInsurer => 'காப்பீட்டாளர்';
+
+  @override
+  String get salvAccidentDate => 'இழப்பு தேதி';
+
+  @override
+  String get salvRcStatus => 'ஆர்சி நிலை';
+
+  @override
+  String get salvDrivable => 'ஓட்டக்கூடியது';
+
+  @override
+  String get salvCertificate => 'சால்வேஜ் சான்றிதழ்';
+
+  @override
+  String get salvClaimNumber => 'கிளைம் எண்';
+
+  @override
+  String get salvDamage => 'சேதம்';
+
+  @override
+  String get salvRegistration => 'பதிவு';
+
+  @override
+  String get salvFuel => 'எரிபொருள்';
+
+  @override
+  String get salvTransmission => 'டிரான்ஸ்மிஷன்';
+
+  @override
+  String get salvKms => 'கிலோமீட்டர்';
+
+  @override
+  String get salvRto => 'ஆர்டிஓ';
+
+  @override
+  String get salvMarketValue => 'சந்தை மதிப்பு';
+
+  @override
+  String get salvRemarks => 'குறிப்புகள்';
+
+  @override
+  String get salvYardName => 'யார்டு';
+
+  @override
+  String get salvYardLocation => 'இடம்';
+
+  @override
+  String get salvParking => 'பார்க்கிங் கட்டணம்';
+
+  @override
+  String get salvContact => 'தொடர்பு';
+
+  @override
+  String get salvLossAccident => 'விபத்து';
+
+  @override
+  String get salvLossFlood => 'வெள்ளம்';
+
+  @override
+  String get salvLossFire => 'தீ';
+
+  @override
+  String get salvLossTheft => 'திருட்டு மீட்பு';
+
+  @override
+  String get salvLossOther => 'மற்றவை';
+
+  @override
+  String get salvRcActive => 'செயலில்';
+
+  @override
+  String get salvRcCancelled => 'ரத்து செய்யப்பட்டது';
+
+  @override
+  String get salvRcToBeCancelled => 'ரத்து செய்யப்பட உள்ளது';
+
+  @override
+  String get salvStartPriceLabel => 'தொடக்க விலை';
+
+  @override
+  String get salvHighestBidLabel => 'அதிகபட்ச ஏலம்';
+
+  @override
+  String get salvYourBidLabel => 'உங்கள் ஏலம்';
+
+  @override
+  String salvBidsUsed(int used, int max) {
+    return 'பயன்படுத்திய ஏலங்கள் $used/$max';
+  }
+
+  @override
+  String get salvWatch => 'கவனி';
+
+  @override
+  String get salvWatching => 'கவனிக்கிறீர்கள்';
+
+  @override
+  String get salvAutoBid => 'தானியங்கி ஏலம்';
+
+  @override
+  String get salvBiddingClosed => 'ஏலம் மூடப்பட்டது';
+
+  @override
+  String get salvNoBidsLeft => 'இந்த வாகனத்தில் ஏலங்கள் மீதமில்லை';
+
+  @override
+  String salvPlaceBidFrom(String amount) {
+    return 'ஏலம் கேளுங்கள் · $amount முதல்';
+  }
+
+  @override
+  String get salvPlaceBid => 'ஏலம் கேளுங்கள்';
+
+  @override
+  String salvMinNextBid(String amount) {
+    return 'குறைந்தபட்ச ஏலம் $amount';
+  }
+
+  @override
+  String salvBidAtLeast(String amount) {
+    return 'குறைந்தது $amount ஏலம் கேளுங்கள்';
+  }
+
+  @override
+  String get salvBidNote =>
+      'தொகை உங்கள் ஏல வரம்பிலிருந்து நிறுத்தி வைக்கப்படும் (நேரலை ஏலங்களின் அதே வரம்பு). ஏலத்தை உயர்த்தினால் வித்தியாசம் மட்டுமே.';
+
+  @override
+  String get salvConfirmBid => 'ஏலத்தை உறுதிசெய்';
+
+  @override
+  String get salvAuctionExtended => 'ஏலம் 2 நிமிடங்கள் நீட்டிக்கப்பட்டது.';
+
+  @override
+  String get salvIncreaseBidLimit => 'ஏல வரம்பை அதிகரிக்கவும்';
+
+  @override
+  String get salvStatusInProgress => 'நடைபெறுகிறது';
+
+  @override
+  String get salvStatusWon => 'வென்றீர்கள்';
+
+  @override
+  String get salvStatusWonPayPending => 'வென்றீர்கள் · கட்டணம் நிலுவை';
+
+  @override
+  String get salvStatusRejected => 'அங்கீகரிக்கப்படவில்லை';
+
+  @override
+  String get salvStatusBackedOut => 'திரும்பப் பெறப்பட்டது';
+
+  @override
+  String get salvWinningLetter => 'வெற்றிக் கடிதம்';
 }

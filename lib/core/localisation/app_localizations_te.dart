@@ -7428,4 +7428,356 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get guestSessionFailed =>
       'ఇప్పుడు యాప్‌ను తెరవలేకపోయాము. దయచేసి మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get insuranceSalvageAuction => 'బీమా సాల్వేజ్ వేలం';
+
+  @override
+  String get salvageAuction => 'సాల్వేజ్ వేలం';
+
+  @override
+  String get salvageAuctionSubtitle => 'బీమా సంస్థల ప్రమాద, వరద, అగ్ని వాహనాలు';
+
+  @override
+  String get salvageBadge => 'సాల్వేజ్';
+
+  @override
+  String get tourAucTypeSalvageTitle => 'బీమా సాల్వేజ్';
+
+  @override
+  String get tourAucTypeSalvageBody =>
+      'బీమా క్లెయిమ్‌ల దెబ్బతిన్న వాహనాలపై బిడ్ చేయండి. మీ వేలం ప్లాన్‌పై సాల్వేజ్ యాడ్-ఆన్‌తో తెరుచుకుంటుంది.';
+
+  @override
+  String addonLockedTitle(String module) {
+    return '$module లాక్ అయ్యింది';
+  }
+
+  @override
+  String addonLockedPickPlan(String module) {
+    return '$module ఉన్న లేదా యాడ్-ఆన్‌గా ఇచ్చే వేలం ప్లాన్‌ను ఎంచుకోండి.';
+  }
+
+  @override
+  String addonLockedBuyOnPlan(String module, String plan, String date) {
+    return '$moduleను మీ $plan ప్లాన్‌కు జోడించండి. ప్లాన్ ముగిసే $date వరకు ఉంటుంది.';
+  }
+
+  @override
+  String addonLockedBuyOnPlanNoEnd(String module, String plan) {
+    return '$moduleను మీ $plan ప్లాన్‌కు జోడించండి. ప్లాన్ ఉన్నంత వరకు ఉంటుంది.';
+  }
+
+  @override
+  String addonAddFor(String price) {
+    return '$priceకి జోడించండి';
+  }
+
+  @override
+  String get addonSeePlans => 'ప్లాన్‌లు చూడండి';
+
+  @override
+  String get addonUnlock => 'అన్‌లాక్ చేయండి';
+
+  @override
+  String addonAdded(String module) {
+    return '$module మీ ప్లాన్‌కు జోడించబడింది';
+  }
+
+  @override
+  String addonPaymentPending(String module) {
+    return '$module కోసం మీ చెల్లింపు నిర్ధారించబడుతోంది. ఒక నిమిషం తర్వాత మళ్ళీ ప్రయత్నించండి.';
+  }
+
+  @override
+  String addonPickPlanSubtitle(String module) {
+    return '$module ఉన్న ప్లాన్ ఎంచుకోండి';
+  }
+
+  @override
+  String get addonSalvageUnavailable =>
+      'సాల్వేజ్ వేలాలు ఇంకా అందుబాటులో లేవు. యాప్ అప్‌డేట్ చేయండి లేదా తర్వాత ప్రయత్నించండి.';
+
+  @override
+  String get addonSheetTitle => 'మీ ప్లాన్‌కు మరిన్ని జోడించండి';
+
+  @override
+  String get addonSheetSubtitle =>
+      'ఈ ప్లాన్‌తో మీకు కావాల్సిన ఇతర వేలాలను ఎంచుకోండి.';
+
+  @override
+  String get addonIncluded => 'చేర్చబడింది';
+
+  @override
+  String addonAddModule(String module) {
+    return '$module జోడించండి';
+  }
+
+  @override
+  String get addonEndsWithPlan =>
+      'ప్లాన్ ముగిసినప్పుడు యాడ్-ఆన్‌లు ముగుస్తాయి.';
+
+  @override
+  String get addonTotal => 'మొత్తం';
+
+  @override
+  String addonPay(String amount) {
+    return '$amount చెల్లించండి';
+  }
+
+  @override
+  String get salvTabLive => 'లైవ్';
+
+  @override
+  String get salvTabUpcoming => 'రాబోయే';
+
+  @override
+  String get salvTabClosingToday => 'ఈరోజు ముగిసేవి';
+
+  @override
+  String get salvTabClosed => 'ముగిసినవి';
+
+  @override
+  String get salvMyBids => 'నా బిడ్‌లు';
+
+  @override
+  String get salvMyWins => 'నా విజయాలు';
+
+  @override
+  String get salvMyBidsTitle => 'నా సాల్వేజ్ బిడ్‌లు';
+
+  @override
+  String get salvLoadFailed =>
+      'లోడ్ కాలేదు. కనెక్షన్ చూసి మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String get salvNoAuctions => 'ప్రస్తుతం ఇక్కడ సాల్వేజ్ వేలాలు లేవు.';
+
+  @override
+  String get salvNoVehicles => 'వాహనాలు దొరకలేదు.';
+
+  @override
+  String get salvNoBids => 'మీరు ఇంకా ఏ సాల్వేజ్ వాహనంపై బిడ్ చేయలేదు.';
+
+  @override
+  String get salvNoWins => 'ఇంకా సాల్వేజ్ విజయాలు లేవు.';
+
+  @override
+  String salvVehicleCount(int count) {
+    return '$count వాహనాలు';
+  }
+
+  @override
+  String salvStartsIn(String time) {
+    return '$timeలో ప్రారంభం';
+  }
+
+  @override
+  String salvEndsIn(String time) {
+    return '$timeలో ముగుస్తుంది';
+  }
+
+  @override
+  String get salvEnded => 'ముగిసింది';
+
+  @override
+  String get salvSearchHint =>
+      'మేక్, మోడల్, రిజిస్ట్రేషన్, క్లెయిమ్ నం. వెతకండి';
+
+  @override
+  String salvBidLimit(String amount) {
+    return 'బిడ్ పరిమితి: $amount';
+  }
+
+  @override
+  String get salvYouAreHighest => 'మీరే అత్యధికం';
+
+  @override
+  String get salvOutbid => 'అధిగమించబడింది';
+
+  @override
+  String get salvAutoBidOn => 'ఆటో-బిడ్ ఆన్';
+
+  @override
+  String salvStartPrice(String amount) {
+    return '$amount నుండి ప్రారంభం';
+  }
+
+  @override
+  String salvHighestBid(String amount) {
+    return 'అత్యధిక బిడ్ $amount';
+  }
+
+  @override
+  String salvYourBid(String amount) {
+    return 'మీ బిడ్ $amount';
+  }
+
+  @override
+  String get salvSalvageDetails => 'సాల్వేజ్ వివరాలు';
+
+  @override
+  String get salvVehicleDetails => 'వాహన వివరాలు';
+
+  @override
+  String get salvYard => 'యార్డ్ మరియు తనిఖీ';
+
+  @override
+  String get salvLossType => 'నష్టం రకం';
+
+  @override
+  String get salvInsurer => 'బీమా సంస్థ';
+
+  @override
+  String get salvAccidentDate => 'నష్టం తేదీ';
+
+  @override
+  String get salvRcStatus => 'ఆర్‌సి స్థితి';
+
+  @override
+  String get salvDrivable => 'నడపగలిగేది';
+
+  @override
+  String get salvCertificate => 'సాల్వేజ్ సర్టిఫికేట్';
+
+  @override
+  String get salvClaimNumber => 'క్లెయిమ్ నం.';
+
+  @override
+  String get salvDamage => 'నష్టం';
+
+  @override
+  String get salvRegistration => 'రిజిస్ట్రేషన్';
+
+  @override
+  String get salvFuel => 'ఇంధనం';
+
+  @override
+  String get salvTransmission => 'ట్రాన్స్‌మిషన్';
+
+  @override
+  String get salvKms => 'కిలోమీటర్లు';
+
+  @override
+  String get salvRto => 'ఆర్‌టిఓ';
+
+  @override
+  String get salvMarketValue => 'మార్కెట్ విలువ';
+
+  @override
+  String get salvRemarks => 'వ్యాఖ్యలు';
+
+  @override
+  String get salvYardName => 'యార్డ్';
+
+  @override
+  String get salvYardLocation => 'స్థలం';
+
+  @override
+  String get salvParking => 'పార్కింగ్ ఛార్జీలు';
+
+  @override
+  String get salvContact => 'సంప్రదించండి';
+
+  @override
+  String get salvLossAccident => 'ప్రమాదం';
+
+  @override
+  String get salvLossFlood => 'వరద';
+
+  @override
+  String get salvLossFire => 'అగ్ని';
+
+  @override
+  String get salvLossTheft => 'దొంగతనం రికవరీ';
+
+  @override
+  String get salvLossOther => 'ఇతర';
+
+  @override
+  String get salvRcActive => 'యాక్టివ్';
+
+  @override
+  String get salvRcCancelled => 'రద్దు చేయబడింది';
+
+  @override
+  String get salvRcToBeCancelled => 'రద్దు చేయాల్సి ఉంది';
+
+  @override
+  String get salvStartPriceLabel => 'ప్రారంభ ధర';
+
+  @override
+  String get salvHighestBidLabel => 'అత్యధిక బిడ్';
+
+  @override
+  String get salvYourBidLabel => 'మీ బిడ్';
+
+  @override
+  String salvBidsUsed(int used, int max) {
+    return 'ఉపయోగించిన బిడ్‌లు $used/$max';
+  }
+
+  @override
+  String get salvWatch => 'వీక్షించు';
+
+  @override
+  String get salvWatching => 'వీక్షిస్తున్నారు';
+
+  @override
+  String get salvAutoBid => 'ఆటో-బిడ్';
+
+  @override
+  String get salvBiddingClosed => 'బిడ్డింగ్ ముగిసింది';
+
+  @override
+  String get salvNoBidsLeft => 'ఈ వాహనంపై బిడ్‌లు మిగలలేదు';
+
+  @override
+  String salvPlaceBidFrom(String amount) {
+    return 'బిడ్ వేయండి · $amount నుండి';
+  }
+
+  @override
+  String get salvPlaceBid => 'బిడ్ వేయండి';
+
+  @override
+  String salvMinNextBid(String amount) {
+    return 'కనీస బిడ్ $amount';
+  }
+
+  @override
+  String salvBidAtLeast(String amount) {
+    return 'కనీసం $amount బిడ్ చేయండి';
+  }
+
+  @override
+  String get salvBidNote =>
+      'మొత్తం మీ బిడ్ పరిమితి నుండి నిలిపివేయబడుతుంది (లైవ్ వేలాల పరిమితే). బిడ్ పెంచితే తేడా మాత్రమే నిలిపివేయబడుతుంది.';
+
+  @override
+  String get salvConfirmBid => 'బిడ్ నిర్ధారించండి';
+
+  @override
+  String get salvAuctionExtended => 'వేలం 2 నిమిషాలు పొడిగించబడింది.';
+
+  @override
+  String get salvIncreaseBidLimit => 'బిడ్ పరిమితి పెంచండి';
+
+  @override
+  String get salvStatusInProgress => 'కొనసాగుతోంది';
+
+  @override
+  String get salvStatusWon => 'గెలిచారు';
+
+  @override
+  String get salvStatusWonPayPending => 'గెలిచారు · చెల్లింపు పెండింగ్';
+
+  @override
+  String get salvStatusRejected => 'ఆమోదించబడలేదు';
+
+  @override
+  String get salvStatusBackedOut => 'వెనక్కి తీసుకోబడింది';
+
+  @override
+  String get salvWinningLetter => 'విజేత లేఖ';
 }
