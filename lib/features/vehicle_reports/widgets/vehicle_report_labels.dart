@@ -7,33 +7,35 @@ import '../../../core/extensions/context_extensions.dart';
 import '../models/vehicle_report_models.dart';
 
 String reportTitle(BuildContext context, VehicleReportType t) => switch (t) {
-      VehicleReportType.rc => context.l10n.vrRcTitle,
-      VehicleReportType.challan => context.l10n.vrChallanTitle,
-      VehicleReportType.valuation => context.l10n.vrValuationTitle,
-    };
+  VehicleReportType.rc => context.l10n.vrRcTitle,
+  VehicleReportType.challan => context.l10n.vrChallanTitle,
+  VehicleReportType.valuation => context.l10n.vrValuationTitle,
+};
 
 String reportSubtitle(BuildContext context, VehicleReportType t) => switch (t) {
-      VehicleReportType.rc => context.l10n.vrRcDesc,
-      VehicleReportType.challan => context.l10n.vrChallanDesc,
-      VehicleReportType.valuation => context.l10n.vrValuationDesc,
-    };
+  VehicleReportType.rc => context.l10n.vrRcDesc,
+  VehicleReportType.challan => context.l10n.vrChallanDesc,
+  VehicleReportType.valuation => context.l10n.vrValuationDesc,
+};
 
 IconData reportIcon(VehicleReportType t) => switch (t) {
-      VehicleReportType.rc => Icons.badge_outlined,
-      VehicleReportType.challan => Icons.receipt_long_outlined,
-      VehicleReportType.valuation => Icons.currency_rupee,
-    };
+  VehicleReportType.rc => Icons.badge_outlined,
+  VehicleReportType.challan => Icons.receipt_long_outlined,
+  VehicleReportType.valuation => Icons.currency_rupee,
+};
 
 Color reportColor(VehicleReportType t) => switch (t) {
-      VehicleReportType.rc => const Color(0xFF1E40AF),
-      VehicleReportType.challan => AppColors.primary,
-      VehicleReportType.valuation => AppColors.successDark,
-    };
+  VehicleReportType.rc => AppColors.primary,
+  VehicleReportType.challan => AppColors.secondaryDark,
+  VehicleReportType.valuation => AppColors.primaryDark,
+};
 
 /// 49 -> "49", 1234.5 -> "1,234.50", 275000 -> "2,75,000".
 String formatRupees(num v) {
   final whole = v == v.roundToDouble();
-  return NumberFormat.decimalPattern('en_IN').format(whole ? v.round() : double.parse(v.toStringAsFixed(2)));
+  return NumberFormat.decimalPattern(
+    'en_IN',
+  ).format(whole ? v.round() : double.parse(v.toStringAsFixed(2)));
 }
 
 String formatDay(DateTime d) => DateFormat('d MMM yyyy').format(d);
@@ -84,16 +86,23 @@ String fieldLabel(BuildContext context, String key) {
   return words.isEmpty ? key : words[0].toUpperCase() + words.substring(1);
 }
 
-/// A number plate chip: blue IND strip + the number.
+/// A number plate chip: an IND strip in the brand red + the number.
 class VehiclePlate extends StatelessWidget {
   const VehiclePlate({super.key, required this.number, this.large = false});
   final String number;
   final bool large;
 
   static String spaced(String n) {
-    final m = RegExp(r'^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{1,4})$').firstMatch(n);
+    final m = RegExp(
+      r'^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{1,4})$',
+    ).firstMatch(n);
     if (m == null) return n;
-    return [m[1], m[2], m[3], m[4]].where((s) => s != null && s.isNotEmpty).join(' ');
+    return [
+      m[1],
+      m[2],
+      m[3],
+      m[4],
+    ].where((s) => s != null && s.isNotEmpty).join(' ');
   }
 
   @override
@@ -112,13 +121,23 @@ class VehiclePlate extends StatelessWidget {
           Container(
             width: large ? 30.w : 24.w,
             decoration: BoxDecoration(
-              color: const Color(0xFF1E40AF),
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [AppColors.ctaGradientStart, AppColors.ctaGradientEnd],
+              ),
               borderRadius: BorderRadius.horizontal(left: Radius.circular(4.r)),
             ),
             alignment: Alignment.bottomCenter,
             padding: EdgeInsets.only(bottom: 3.h),
-            child: Text('IND',
-                style: TextStyle(color: AppColors.white, fontSize: large ? 8.sp : 7.sp, fontWeight: FontWeight.w700)),
+            child: Text(
+              'IND',
+              style: TextStyle(
+                color: AppColors.white,
+                fontSize: large ? 8.sp : 7.sp,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 10.w),
