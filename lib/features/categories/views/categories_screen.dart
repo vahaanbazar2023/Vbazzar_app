@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/design_system/design_system.dart';
@@ -11,32 +12,36 @@ class CategoriesScreen extends GetView<CategoriesController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            const SliverToBoxAdapter(child: _Header()),
+    // White screen: dark status-bar icons (the app default is white icons).
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: AppColors.white,
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(child: _Header()),
 
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-              sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  childAspectRatio: .95,
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 16,
+                    crossAxisSpacing: 16,
+                    childAspectRatio: .95,
+                  ),
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    final item = CategoriesController.categories[index];
+                    return _CategoryCard(
+                      item: item,
+                      onTap: () => controller.onCategoryTapped(item),
+                    );
+                  }, childCount: CategoriesController.categories.length),
                 ),
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  final item = CategoriesController.categories[index];
-                  return _CategoryCard(
-                    item: item,
-                    onTap: () => controller.onCategoryTapped(item),
-                  );
-                }, childCount: CategoriesController.categories.length),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
