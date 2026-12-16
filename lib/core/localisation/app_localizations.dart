@@ -5266,6 +5266,12 @@ abstract class AppLocalizations {
   /// **'Auctions currently live — bid now before time runs out'**
   String get liveAuctionSubtitle;
 
+  /// Auction Zone: the Approved Vehicles card. They are sold at a fixed price, not auctioned.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified vehicles, ready to buy — no bidding'**
+  String get approvedVehiclesSubtitle;
+
   /// No description provided for @liveBadge.
   ///
   /// In en, this message translates to:
@@ -14505,6 +14511,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expired'**
   String get vrExpired;
+
+  /// RC details: the vehicle is not blacklisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get vrClear;
 
   /// No description provided for @vrfOwnerName.
   ///

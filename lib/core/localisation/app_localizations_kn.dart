@@ -2757,6 +2757,10 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಪ್ರಸ್ತುತ ನಡೆಯುತ್ತಿರುವ ಹರಾಜುಗಳು — ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ಈಗಲೇ ಬಿಡ್ ಮಾಡಿ';
 
   @override
+  String get approvedVehiclesSubtitle =>
+      'ಪರಿಶೀಲಿಸಿದ ವಾಹನಗಳು, ಖರೀದಿಗೆ ಸಿದ್ಧ — ಬಿಡ್ಡಿಂಗ್ ಇಲ್ಲ';
+
+  @override
   String get liveBadge => 'ಲೈವ್';
 
   @override
@@ -8022,6 +8026,9 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get vrExpired => 'ಅವಧಿ ಮುಗಿದಿದೆ';
+
+  @override
+  String get vrClear => 'ಸಮಸ್ಯೆ ಇಲ್ಲ';
 
   @override
   String get vrfOwnerName => 'ಮಾಲೀಕರ ಹೆಸರು';

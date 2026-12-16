@@ -253,7 +253,7 @@ class _AuctionPlansScreenState extends State<AuctionPlansScreen> {
                 ? _message(l.auctionUnlockNoPlans)
                 // Sized to fit a phone screen; scrolls only if a very small one can't hold them all.
                 : SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 8.h),
+                    padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 8.h),
                     child: Column(
                       children: [
                         for (final d in _deposits) ...[
@@ -380,118 +380,158 @@ class _AuctionPlansScreenState extends State<AuctionPlansScreen> {
         : null;
     final picked = _picked[plan.planCode]!;
     final extra = planTotal(plan, picked) - plan.price;
-    return GestureDetector(
-      key: key,
-      onTap: () => setState(() => _selected = plan),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.fromLTRB(10.w, 8.h, 10.w, 8.h),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14.r),
-          color: AppColors.white,
-          border: Border.all(
-            color: selected ? AppColors.primary : AppColors.grey200,
-            width: selected ? 1.5 : 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 6,
-              offset: const Offset(0, 2),
+    return _withPickedBadge(
+      selected: selected,
+      child: GestureDetector(
+        key: key,
+        onTap: () => setState(() => _selected = plan),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: EdgeInsets.fromLTRB(10.w, 8.h, 10.w, 8.h),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14.r),
+            color: AppColors.white,
+            border: Border.all(
+              color: selected ? AppColors.primary : AppColors.grey200,
+              width: selected ? 2 : 1,
             ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                // Tier badge: gradient circle with the plan's icon; a tick when picked.
-                Container(
-                  width: 34.r,
-                  height: 34.r,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: selected
-                        ? AppColors.primary
-                        : AppColors.lightOrangeBackground,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  // Tier badge: gradient circle with the plan's icon; a tick when picked.
+                  Container(
+                    width: 34.r,
+                    height: 34.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.lightOrangeBackground,
+                    ),
+                    child: Icon(
+                      tier.icon,
+                      color: AppColors.primary,
+                      size: 19.r,
+                    ),
                   ),
-                  child: Icon(
-                    selected ? Icons.check_rounded : tier.icon,
-                    color: selected ? AppColors.white : AppColors.primary,
-                    size: 19.r,
+                  SizedBox(width: 9.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          plan.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: _text.copyWith(
+                            fontSize: 13.5.sp,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          detail,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: _text.copyWith(
+                            fontSize: 10.5.sp,
+                            color: AppColors.grey600,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                SizedBox(width: 9.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        plan.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        formatRupees(plan.price + extra),
+                        key: Key('auctionPlanTotal_${plan.planCode}'),
                         style: _text.copyWith(
-                          fontSize: 13.5.sp,
+                          fontSize: 15.sp,
                           fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary,
                         ),
                       ),
-                      Text(
-                        detail,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: _text.copyWith(
-                          fontSize: 10.5.sp,
-                          color: AppColors.grey600,
+                      if (extra > 0)
+                        Text(
+                          '${formatRupees(plan.price)} + ${formatRupees(extra)}',
+                          style: _text.copyWith(
+                            fontSize: 9.5.sp,
+                            color: AppColors.grey600,
+                          ),
+                        )
+                      else if (strike != null)
+                        Text(
+                          formatRupees(strike),
+                          style: _text.copyWith(
+                            fontSize: 10.sp,
+                            color: AppColors.grey500,
+                            decoration: TextDecoration.lineThrough,
+                          ),
                         ),
-                      ),
                     ],
                   ),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      formatRupees(plan.price + extra),
-                      key: Key('auctionPlanTotal_${plan.planCode}'),
-                      style: _text.copyWith(
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    if (extra > 0)
-                      Text(
-                        '${formatRupees(plan.price)} + ${formatRupees(extra)}',
-                        style: _text.copyWith(
-                          fontSize: 9.5.sp,
-                          color: AppColors.grey600,
-                        ),
-                      )
-                    else if (strike != null)
-                      Text(
-                        formatRupees(strike),
-                        style: _text.copyWith(
-                          fontSize: 10.sp,
-                          color: AppColors.grey500,
-                          decoration: TextDecoration.lineThrough,
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-            ),
-            SizedBox(height: 7.h),
-            Row(
-              children: [
-                for (var i = 0; i < chips.length; i++) ...[
-                  if (i > 0) SizedBox(width: 6.w),
-                  Expanded(child: chips[i]),
                 ],
-              ],
-            ),
-          ],
+              ),
+              SizedBox(height: 7.h),
+              Row(
+                children: [
+                  for (var i = 0; i < chips.length; i++) ...[
+                    if (i > 0) SizedBox(width: 6.w),
+                    Expanded(child: chips[i]),
+                  ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+
+  /// The picked card, deposit or plan alike: the same round tick badge on its top-left corner.
+  Widget _withPickedBadge({required bool selected, required Widget child}) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        if (selected)
+          Positioned(
+            top: -6.r,
+            left: -6.r,
+            child: IgnorePointer(
+              child: Container(
+                key: const Key('auctionPickedBadge'),
+                width: 24.r,
+                height: 24.r,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.primary,
+                  border: Border.all(color: Colors.white, width: 2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.25),
+                      blurRadius: 4,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  Icons.check_rounded,
+                  color: Colors.white,
+                  size: 15.r,
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 
@@ -521,231 +561,235 @@ class _AuctionPlansScreenState extends State<AuctionPlansScreen> {
     final limit = int.tryParse(plan.planMetricValue);
     const gold = Color(0xFFFFC94D);
     final white = _text.copyWith(color: Colors.white);
-    return GestureDetector(
-      key: Key('auctionDeposit_${plan.planCode}'),
-      onTap: () => setState(() => _selected = plan),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(18.r),
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.ctaGradientStart, AppColors.ctaGradientEnd],
+    return _withPickedBadge(
+      selected: selected,
+      child: GestureDetector(
+        key: Key('auctionDeposit_${plan.planCode}'),
+        onTap: () => setState(() => _selected = plan),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18.r),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppColors.ctaGradientStart, AppColors.ctaGradientEnd],
+            ),
+            border: Border.all(
+              color: selected ? gold : Colors.transparent,
+              width: 2.2,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withValues(
+                  alpha: selected ? 0.45 : 0.25,
+                ),
+                blurRadius: selected ? 18 : 10,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
-          border: Border.all(
-            color: selected ? gold : Colors.transparent,
-            width: 2.2,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withValues(
-                alpha: selected ? 0.45 : 0.25,
-              ),
-              blurRadius: selected ? 18 : 10,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Stack(
-          children: [
-            // Soft light circles for depth.
-            Positioned(
-              right: -30.r,
-              top: -40.r,
-              child: Container(
-                width: 130.r,
-                height: 130.r,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.07),
-                ),
-              ),
-            ),
-            Positioned(
-              left: -20.r,
-              bottom: -50.r,
-              child: Container(
-                width: 110.r,
-                height: 110.r,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.05),
-                ),
-              ),
-            ),
-            // "Most flexible" ribbon.
-            Positioned(
-              right: 0,
-              top: 0,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFFD976), Color(0xFFE8A400)],
-                  ),
-                  borderRadius: BorderRadius.only(
-                    topRight: Radius.circular(16.r),
-                    bottomLeft: Radius.circular(12.r),
-                  ),
-                ),
-                child: Text(
-                  l.auctionDepBestFor.toUpperCase(),
-                  style: _text.copyWith(
-                    fontSize: 9.5.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
-                    color: AppColors.primaryDark,
+          child: Stack(
+            children: [
+              // Soft light circles for depth.
+              Positioned(
+                right: -30.r,
+                top: -40.r,
+                child: Container(
+                  width: 130.r,
+                  height: 130.r,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(alpha: 0.07),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(12.w, 22.h, 12.w, 10.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 38.r,
-                        height: 38.r,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white.withValues(alpha: 0.16),
-                          border: Border.all(
-                            color: gold.withValues(alpha: 0.7),
+              Positioned(
+                left: -20.r,
+                bottom: -50.r,
+                child: Container(
+                  width: 110.r,
+                  height: 110.r,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(alpha: 0.05),
+                  ),
+                ),
+              ),
+              // "Most flexible" ribbon.
+              Positioned(
+                right: 0,
+                top: 0,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 4.h,
+                  ),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFFD976), Color(0xFFE8A400)],
+                    ),
+                    borderRadius: BorderRadius.only(
+                      topRight: Radius.circular(16.r),
+                      bottomLeft: Radius.circular(12.r),
+                    ),
+                  ),
+                  child: Text(
+                    l.auctionDepBestFor.toUpperCase(),
+                    style: _text.copyWith(
+                      fontSize: 9.5.sp,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.6,
+                      color: AppColors.primaryDark,
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(12.w, 22.h, 12.w, 10.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 38.r,
+                          height: 38.r,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withValues(alpha: 0.16),
+                            border: Border.all(
+                              color: gold.withValues(alpha: 0.7),
+                            ),
+                          ),
+                          child: Icon(
+                            Icons.account_balance_wallet_rounded,
+                            color: gold,
+                            size: 20.r,
                           ),
                         ),
-                        child: Icon(
-                          selected
-                              ? Icons.check_rounded
-                              : Icons.account_balance_wallet_rounded,
-                          color: gold,
-                          size: 20.r,
-                        ),
-                      ),
-                      SizedBox(width: 10.w),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              plan.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: white.copyWith(
-                                fontSize: 14.5.sp,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            Text(
-                              '${l.auctionDepRefundable} · ${l.auctionDepAccess}: ${l.auctionDepUntilRefund}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: white.copyWith(
-                                fontSize: 10.5.sp,
-                                color: Colors.white.withValues(alpha: 0.8),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 10.h),
-                  // Bid limit and price, side by side.
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 7.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.gavel_rounded, color: gold, size: 18.r),
-                        SizedBox(width: 6.w),
+                        SizedBox(width: 10.w),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                l.auctionDepBidLimit,
+                                plan.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: white.copyWith(
-                                  fontSize: 10.sp,
-                                  color: Colors.white.withValues(alpha: 0.8),
+                                  fontSize: 14.5.sp,
+                                  fontWeight: FontWeight.w800,
                                 ),
                               ),
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  limit == null
-                                      ? plan.metricLabel
-                                      : formatRupees(limit),
-                                  style: white.copyWith(
-                                    fontSize: 18.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: gold,
-                                  ),
+                              Text(
+                                '${l.auctionDepRefundable} · ${l.auctionDepAccess}: ${l.auctionDepUntilRefund}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: white.copyWith(
+                                  fontSize: 10.5.sp,
+                                  color: Colors.white.withValues(alpha: 0.8),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              l.auctionDepDepositLabel,
-                              style: white.copyWith(
-                                fontSize: 10.sp,
-                                color: Colors.white.withValues(alpha: 0.8),
-                              ),
-                            ),
-                            Text(
-                              formatRupees(plan.price),
-                              key: Key('auctionPlanTotal_${plan.planCode}'),
-                              style: white.copyWith(
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ],
-                        ),
                       ],
                     ),
-                  ),
-                  SizedBox(height: 8.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _darkChip(
-                          AuctionType.label(AuctionType.live),
-                          l.addonIncluded,
-                          on: true,
-                        ),
+                    SizedBox(height: 10.h),
+                    // Bid limit and price, side by side.
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 7.h,
                       ),
-                      for (final code in auctionAddonCodes) ...[
-                        SizedBox(width: 6.w),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.gavel_rounded, color: gold, size: 18.r),
+                          SizedBox(width: 6.w),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l.auctionDepBidLimit,
+                                  style: white.copyWith(
+                                    fontSize: 10.sp,
+                                    color: Colors.white.withValues(alpha: 0.8),
+                                  ),
+                                ),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    limit == null
+                                        ? plan.metricLabel
+                                        : formatRupees(limit),
+                                    style: white.copyWith(
+                                      fontSize: 18.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: gold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                l.auctionDepDepositLabel,
+                                style: white.copyWith(
+                                  fontSize: 10.sp,
+                                  color: Colors.white.withValues(alpha: 0.8),
+                                ),
+                              ),
+                              Text(
+                                formatRupees(plan.price),
+                                key: Key('auctionPlanTotal_${plan.planCode}'),
+                                style: white.copyWith(
+                                  fontSize: 18.sp,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
+                    Row(
+                      children: [
                         Expanded(
                           child: _darkChip(
-                            addonName(code),
-                            l.addonNotOnPlan,
-                            on: false,
-                            key: Key('addonNotOnPlan_${plan.planCode}_$code'),
+                            AuctionType.label(AuctionType.live),
+                            l.addonIncluded,
+                            on: true,
                           ),
                         ),
+                        for (final code in auctionAddonCodes) ...[
+                          SizedBox(width: 6.w),
+                          Expanded(
+                            child: _darkChip(
+                              addonName(code),
+                              l.addonNotOnPlan,
+                              on: false,
+                              key: Key('addonNotOnPlan_${plan.planCode}_$code'),
+                            ),
+                          ),
+                        ],
                       ],
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

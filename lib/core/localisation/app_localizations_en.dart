@@ -2745,6 +2745,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Auctions currently live — bid now before time runs out';
 
   @override
+  String get approvedVehiclesSubtitle =>
+      'Verified vehicles, ready to buy — no bidding';
+
+  @override
   String get liveBadge => 'LIVE';
 
   @override
@@ -7953,6 +7957,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vrExpired => 'Expired';
+
+  @override
+  String get vrClear => 'Clear';
 
   @override
   String get vrfOwnerName => 'Owner name';

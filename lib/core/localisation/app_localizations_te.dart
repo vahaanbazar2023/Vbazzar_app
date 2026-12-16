@@ -2766,6 +2766,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'వేలాలు ఇప్పుడు లైవ్‌గా ఉన్నాయి — సమయం తీరే ముందే బిడ్ చేయండి';
 
   @override
+  String get approvedVehiclesSubtitle =>
+      'ధృవీకరించిన వాహనాలు, కొనడానికి సిద్ధం — బిడ్డింగ్ లేదు';
+
+  @override
   String get liveBadge => 'LIVE';
 
   @override
@@ -8028,6 +8032,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get vrExpired => 'గడువు ముగిసింది';
+
+  @override
+  String get vrClear => 'సమస్య లేదు';
 
   @override
   String get vrfOwnerName => 'యజమాని పేరు';
