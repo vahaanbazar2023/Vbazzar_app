@@ -21,7 +21,10 @@ enum PaymentStatus { idle, initiating, processing, success, failed, cancelled }
 
 class PaymentController extends GetxController
     implements PayUCheckoutProProtocol {
-  final PaymentService _service = PaymentService();
+  PaymentController({@visibleForTesting PaymentService? service})
+    : _service = service ?? PaymentService();
+
+  final PaymentService _service;
 
   // ── Observable state ──────────────────────────────────────────────────────
   final status = PaymentStatus.idle.obs;
@@ -395,24 +398,42 @@ class PaymentController extends GetxController
   }
 
   @override
-  void onPaymentCancel(Map? response) {
+  Future<void> onPaymentCancel(Map? response) async {
     status.value = PaymentStatus.cancelled;
     errorMessage.value = appL10n.corePaymentCancelledByUser;
     onCancelled?.call();
+    await _reportNotPaid(appL10n.corePaymentCancelledByUser);
 
     if (_paymentCompleter != null && !_paymentCompleter!.isCompleted) {
       _paymentCompleter!.complete(false);
     }
   }
 
+  /// Tells the server a started payment was not paid (cancelled on the PayU page, or an SDK error), the same way a
+  /// failed payment is reported. Otherwise the server keeps what the payment started as pending (e.g. an add-on)
+  /// for 30 minutes and the user sees "being confirmed" instead of being able to pay again. The server ignores
+  /// this for a payment that already succeeded. Awaited, capped, so the next access check sees it.
+  Future<void> _reportNotPaid(String reason) async {
+    if ((paymentData.value?.txnId ?? '').isEmpty) return;
+    final callback = _buildCallback({'error_Message': reason}, 'failure');
+    try {
+      await _service
+          .reportPaymentFailure(callback)
+          .timeout(const Duration(seconds: 8));
+    } catch (e) {
+      debugPrint('⚠️ Could not report the unpaid payment: $e');
+    }
+  }
+
   @override
-  void onError(Map? response) {
+  Future<void> onError(Map? response) async {
     status.value = PaymentStatus.failed;
     final errorMsg =
         response?['error'] as String? ?? appL10n.coreUnknownPaymentError;
     errorMessage.value = errorMsg;
     debugPrint('❌ PayU onError: $response');
     onFailure?.call(errorMessage.value, null);
+    await _reportNotPaid(errorMsg);
 
     if (_paymentCompleter != null && !_paymentCompleter!.isCompleted) {
       _paymentCompleter!.complete(false);

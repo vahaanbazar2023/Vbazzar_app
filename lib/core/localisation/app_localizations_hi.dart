@@ -8089,4 +8089,60 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get addonNotOnPlan => 'इस प्लान में नहीं';
+
+  @override
+  String get addonPageTitle => 'अपने प्लान में जोड़ें';
+
+  @override
+  String get addonPageYourPlan => 'आपका प्लान';
+
+  @override
+  String addonPageValidTill(String date) {
+    return '$date तक मान्य';
+  }
+
+  @override
+  String addonPageDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन बाकी',
+      one: '1 दिन बाकी',
+      zero: 'आज खत्म',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageChoose => 'आपके प्लान के ऐड-ऑन';
+
+  @override
+  String addonPageEndsOn(String date) {
+    return 'ऐड-ऑन आपके प्लान जितने चलते हैं, $date तक।';
+  }
+
+  @override
+  String addonPageRunsTill(String date) {
+    return '$date तक, आपके प्लान के साथ';
+  }
+
+  @override
+  String get addonPageAlreadyOpen => 'आपके लिए पहले से खुला है';
+
+  @override
+  String get addonPagePending => 'भुगतान की पुष्टि हो रही है';
+
+  @override
+  String addonPagePicked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ऐड-ऑन',
+      one: '1 ऐड-ऑन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addonPageNonePicked => 'कोई ऐड-ऑन चुनें';
 }

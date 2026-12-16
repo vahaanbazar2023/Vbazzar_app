@@ -2539,5 +2539,16 @@
   "auctionUnlockTitle": "ऑक्शन ज़ोन अनलॉक करें",
   "auctionUnlockSubtitle": "एक प्लान चुनें। हर प्लान में लाइव बिडिंग खुलती है; जहाँ प्लान में मिले, अप्रूव्ड वाहन या इंश्योरेंस साल्वेज जोड़ें।",
   "auctionUnlockNoPlans": "अभी कोई ऑक्शन प्लान उपलब्ध नहीं है। कृपया बाद में प्रयास करें।",
-  "addonNotOnPlan": "इस प्लान में नहीं"
+  "addonNotOnPlan": "इस प्लान में नहीं",
+  "addonPageTitle": "अपने प्लान में जोड़ें",
+  "addonPageYourPlan": "आपका प्लान",
+  "addonPageValidTill": "{date} तक मान्य",
+  "addonPageDaysLeft": "{count, plural, =0{आज खत्म} =1{1 दिन बाकी} other{{count} दिन बाकी}}",
+  "addonPageChoose": "आपके प्लान के ऐड-ऑन",
+  "addonPageEndsOn": "ऐड-ऑन आपके प्लान जितने चलते हैं, {date} तक।",
+  "addonPageRunsTill": "{date} तक, आपके प्लान के साथ",
+  "addonPageAlreadyOpen": "आपके लिए पहले से खुला है",
+  "addonPagePending": "भुगतान की पुष्टि हो रही है",
+  "addonPagePicked": "{count, plural, =1{1 ऐड-ऑन} other{{count} ऐड-ऑन}}",
+  "addonPageNonePicked": "कोई ऐड-ऑन चुनें"
 }

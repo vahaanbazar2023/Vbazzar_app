@@ -3796,5 +3796,57 @@
   "auctionUnlockTitle": "Unlock Auction Zone",
   "auctionUnlockSubtitle": "Pick a plan. Every plan opens Live Bidding; tick Approved Vehicles or Insurance Salvage where a plan offers them.",
   "auctionUnlockNoPlans": "No auction plans are on sale right now. Please try again later.",
-  "addonNotOnPlan": "Not on this plan"
+  "addonNotOnPlan": "Not on this plan",
+  "addonPageTitle": "Add to your plan",
+  "@addonPageTitle": {
+    "description": "Full-screen add-ons page for a user who already has an auction plan: title."
+  },
+  "addonPageYourPlan": "YOUR PLAN",
+  "@addonPageYourPlan": {
+    "description": "Add-ons page: small label above the user's plan name."
+  },
+  "addonPageValidTill": "Valid till {date}",
+  "@addonPageValidTill": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addonPageDaysLeft": "{count, plural, =0{ends today} =1{1 day left} other{{count} days left}}",
+  "@addonPageDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addonPageChoose": "Add-ons for your plan",
+  "addonPageEndsOn": "Add-ons run as long as your plan, till {date}.",
+  "@addonPageEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addonPageRunsTill": "Till {date}, with your plan",
+  "@addonPageRunsTill": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addonPageAlreadyOpen": "Already open for you",
+  "addonPagePending": "Payment being confirmed",
+  "addonPagePicked": "{count, plural, =1{1 add-on} other{{count} add-ons}}",
+  "@addonPagePicked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addonPageNonePicked": "Tick an add-on"
 }

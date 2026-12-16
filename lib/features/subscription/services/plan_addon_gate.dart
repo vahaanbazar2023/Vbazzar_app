@@ -1,10 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart' hide Response;
 import 'package:intl/intl.dart';
 
-import '../../../core/constants/app_colors.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/network/endpoints/api_endpoints.dart';
@@ -15,6 +13,7 @@ import '../../payment/controllers/payment_controller.dart';
 import '../models/plan_addon.dart';
 import '../models/user_subscription.dart';
 import '../views/auction_plans_screen.dart';
+import '../views/plan_addons_screen.dart';
 import 'subscription_guard_service.dart';
 
 // Approved Vehicles and Salvage Auction open with a running auction access plan (SUBT001) that includes them or
@@ -82,20 +81,39 @@ Future<bool> ensureModuleAccess(String addonCode) async {
     return await showAuctionPlans(focus: addonCode) &&
         await hasModuleAccess(addonCode);
   }
-  final plan = mine.planToBuyOn(addonCode);
-  final choice = await Get.dialog<String>(
-    ModuleLockedDialog(addonCode: addonCode, plan: plan),
-    barrierDismissible: true,
-    barrierColor: Colors.black54,
-  );
-  if (choice == 'buy' && plan != null) return buyAddonOnPlan(plan, addonCode);
-  if (choice == 'both' && plan != null) {
-    // One payment for the module tapped and the other add-on the plan sells.
-    final ok = await buyAddonsOnPlan(plan, [addonCode, otherAddon(addonCode)]);
-    return ok && await hasModuleAccess(addonCode);
+  // A running plan: a full-screen page with the plan (valid till) and its add-ons, ticked. The plan that sells
+  // the module if there is one, else the first running plan (the page then points to other plans).
+  final plan = mine.planToBuyOn(addonCode) ?? mine.plans.first;
+  final choice = await showPlanAddons(plan, addonCode);
+  switch (choice) {
+    case PayPlanAddons(:final addonCodes):
+      final ok = await buyAddonsOnPlan(plan, addonCodes);
+      return ok && await hasModuleAccess(addonCode);
+    case SeeOtherPlans():
+      openPlansWithAddon(addonCode);
+      return false;
+    case null:
+      return false;
   }
-  if (choice == 'plans') openPlansWithAddon(addonCode);
-  return false;
+}
+
+var _addonsPageOpen = false;
+
+/// Opens the add-ons page for [plan] with [focus] first; what the user chose, or null when they went back.
+Future<PlanAddonsChoice?> showPlanAddons(
+  RunningAuctionPlan plan,
+  String focus,
+) async {
+  // One at a time: a second tap while the page opens does nothing.
+  if (_addonsPageOpen) return null;
+  _addonsPageOpen = true;
+  try {
+    return await Get.to<PlanAddonsChoice>(
+      () => PlanAddonsScreen(plan: plan, focus: focus),
+    );
+  } finally {
+    _addonsPageOpen = false;
+  }
 }
 
 /// Opens the auction access plans that include [addonCode] or offer it, with it ticked at checkout.
@@ -113,12 +131,6 @@ void openPlansWithAddon(String addonCode) {
   );
 }
 
-/// Pays for [addonCode] on the running [plan]. True once it is paid and the access cache is refreshed.
-Future<bool> buyAddonOnPlan(RunningAuctionPlan plan, String addonCode) async {
-  final ok = await buyAddonsOnPlan(plan, [addonCode]);
-  return ok && await hasModuleAccess(addonCode);
-}
-
 /// Pays for [addonCodes] on the running [plan] in one payment (the plan itself is not bought again).
 /// True once it is paid and the access cache is refreshed.
 Future<bool> buyAddonsOnPlan(
@@ -126,6 +138,27 @@ Future<bool> buyAddonsOnPlan(
   List<String> addonCodes,
 ) async {
   if (addonCodes.isEmpty) return false;
+  if (!await addonCheckout(plan, addonCodes)) return false;
+  await SubscriptionGuardService.to.invalidateAndReload();
+  CustomSnackbar.show(
+    message: addonCodes.length == 1
+        ? appL10n.addonAdded(addonName(addonCodes.first))
+        : appL10n.addonsAddedCount,
+    type: SnackbarType.success,
+  );
+  return true;
+}
+
+/// Pays for add-ons on a running plan through PayU; true once PayU reports success and the server has recorded it.
+/// Tests swap it for a fake gateway: PayU can't run there.
+@visibleForTesting
+Future<bool> Function(RunningAuctionPlan plan, List<String> addonCodes)
+addonCheckout = _payAddonsU;
+
+Future<bool> _payAddonsU(
+  RunningAuctionPlan plan,
+  List<String> addonCodes,
+) async {
   final pc = Get.put(PaymentController());
   pc.reset();
   var paid = false;
@@ -136,19 +169,15 @@ Future<bool> buyAddonsOnPlan(
       type: SnackbarType.error,
     );
   };
+  pc.onCancelled = () => CustomSnackbar.show(
+    message: appL10n.youCancelledPayment,
+    type: SnackbarType.warning,
+  );
   final ok = await pc.buyPlanAddons(
     userSubCode: plan.userSubCode,
     addons: addonCodes,
   );
-  if (!ok || !paid) return false;
-  await SubscriptionGuardService.to.invalidateAndReload();
-  CustomSnackbar.show(
-    message: addonCodes.length == 1
-        ? appL10n.addonAdded(addonName(addonCodes.first))
-        : appL10n.addonsAddedCount,
-    type: SnackbarType.success,
-  );
-  return true;
+  return ok && paid;
 }
 
 /// The other add-on (approved vehicles <-> salvage auction).
@@ -173,163 +202,3 @@ Future<void> _showInfo(String message) => Get.dialog<void>(
     actions: [TextButton(onPressed: () => Get.back(), child: Text(appL10n.ok))],
   ),
 );
-
-/// "Salvage auction is locked": add it to the running plan for its price, or pick a plan that has it.
-class ModuleLockedDialog extends StatelessWidget {
-  final String addonCode;
-
-  /// The running plan the add-on can be bought on; null = no such plan (pick a plan instead).
-  final RunningAuctionPlan? plan;
-
-  const ModuleLockedDialog({super.key, required this.addonCode, this.plan});
-
-  @override
-  Widget build(BuildContext context) {
-    final name = addonName(addonCode);
-    final p = plan;
-    final price = p?.addon(addonCode)?.price ?? 0;
-    // The running plan also sells the other add-on: offer both in one payment.
-    final other = p?.addon(otherAddon(addonCode));
-    final both = other != null && other.canBuy
-        ? price + (other.price ?? 0)
-        : null;
-    final until = p?.endDate == null
-        ? null
-        : DateFormat('d MMM yyyy').format(p!.endDate!);
-    final title = context.l10n.addonLockedTitle(name);
-    final body = p == null
-        ? context.l10n.addonLockedPickPlan(name)
-        : until == null
-        ? context.l10n.addonLockedBuyOnPlanNoEnd(name, p.planName)
-        : context.l10n.addonLockedBuyOnPlan(name, p.planName, until);
-    return Dialog(
-      backgroundColor: AppColors.white,
-      insetPadding: EdgeInsets.symmetric(horizontal: 28.w),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 18.h),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 56.r,
-              height: 56.r,
-              decoration: const BoxDecoration(
-                color: AppColors.lightOrangeBackground,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.lock_rounded,
-                size: 28.r,
-                color: AppColors.primary,
-              ),
-            ),
-            SizedBox(height: 14.h),
-            Text(
-              title,
-              key: const Key('moduleLockedTitle'),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Montserrat',
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w700,
-                color: AppColors.black,
-              ),
-            ),
-            SizedBox(height: 6.h),
-            Text(
-              body,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Montserrat',
-                fontSize: 12.sp,
-                color: AppColors.grey600,
-              ),
-            ),
-            SizedBox(height: 18.h),
-            if (p != null) ...[
-              KeyedSubtree(
-                key: const Key('moduleLockedBuy'),
-                child: GradientButton.filled(
-                  text: context.l10n.addonAddFor(formatRupees(price)),
-                  height: 44.h,
-                  onPressed: () => Get.back(result: 'buy'),
-                ),
-              ),
-              if (both != null) ...[
-                SizedBox(height: 8.h),
-                SizedBox(
-                  width: double.infinity,
-                  height: 44.h,
-                  child: OutlinedButton(
-                    key: const Key('moduleLockedBuyBoth'),
-                    onPressed: () => Get.back(result: 'both'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.primary,
-                      side: const BorderSide(color: AppColors.primary),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24.r),
-                      ),
-                    ),
-                    child: Text(
-                      context.l10n.addonAddBothFor(formatRupees(both)),
-                      style: TextStyle(
-                        fontFamily: 'Montserrat',
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                Text(
-                  context.l10n.addonBothHint(addonName(otherAddon(addonCode))),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Montserrat',
-                    fontSize: 11.sp,
-                    color: AppColors.grey600,
-                  ),
-                ),
-              ],
-              SizedBox(height: 4.h),
-              TextButton(
-                onPressed: () => Get.back(result: 'plans'),
-                child: Text(
-                  context.l10n.addonSeePlans,
-                  style: TextStyle(
-                    fontFamily: 'Montserrat',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primary,
-                  ),
-                ),
-              ),
-            ] else
-              KeyedSubtree(
-                key: const Key('moduleLockedPlans'),
-                child: GradientButton.filled(
-                  text: context.l10n.addonSeePlans,
-                  height: 44.h,
-                  onPressed: () => Get.back(result: 'plans'),
-                ),
-              ),
-            TextButton(
-              onPressed: () => Get.back(),
-              child: Text(
-                context.l10n.cancel,
-                style: TextStyle(
-                  fontFamily: 'Montserrat',
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.grey600,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

@@ -27,8 +27,9 @@ class PaymentService {
   /// base URL and production API key.
   late final Dio _paymentDio;
 
-  PaymentService() {
-    _paymentDio = _createPaymentDio();
+  /// [dio] is for tests only (a fake server); the app always uses the payment server.
+  PaymentService({@visibleForTesting Dio? dio}) {
+    _paymentDio = dio ?? _createPaymentDio();
   }
 
   /// Creates a dedicated Dio instance for payment API calls.
