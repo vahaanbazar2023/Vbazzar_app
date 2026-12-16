@@ -179,9 +179,37 @@ void main() {
       );
       expect(_payText(tester), contains('Refundable deposit'));
       expect(_payText(tester), contains('₹10,000'));
+      // One tick badge, on the picked card (the deposit)
+      expect(find.byKey(const Key('auctionPickedBadge')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find
+              .ancestor(
+                of: find.byKey(const Key('auctionDeposit_PLAN_DEP1')),
+                matching: find.byType(Stack),
+              )
+              .first,
+          matching: find.byKey(const Key('auctionPickedBadge')),
+        ),
+        findsOneWidget,
+      );
       // Pick a plan instead: Bronze sells no add-ons, plain price
       await tester.tap(find.byKey(const Key('auctionPlan_PLAN003')));
       await tester.pump();
+      // The badge moves to Bronze: still one
+      expect(find.byKey(const Key('auctionPickedBadge')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find
+              .ancestor(
+                of: find.byKey(const Key('auctionPlan_PLAN003')),
+                matching: find.byType(Stack),
+              )
+              .first,
+          matching: find.byKey(const Key('auctionPickedBadge')),
+        ),
+        findsOneWidget,
+      );
       expect(_payText(tester), contains('Bronze'));
       expect(_payText(tester), contains('₹999'));
     },
