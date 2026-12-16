@@ -26,6 +26,8 @@ import '../../../core/design_system/molecules/collapsible_section.dart';
 import 'auction_filter_bottom_sheet.dart';
 import 'gate_pass_sheet.dart';
 import '../services/bid_flow.dart';
+import '../../vehicle_reports/vehicle_report_flow.dart';
+import '../../vehicle_reports/widgets/get_vehicle_report_box.dart';
 
 class AuctionVehicleListingScreen extends GetView<VehicleListingController> {
   const AuctionVehicleListingScreen({super.key});
@@ -1173,6 +1175,15 @@ class _VehicleCardState extends State<_VehicleCard> {
                   ),
                 ),
               ], // end else (upcoming guard)
+
+              // Get RC / challan / valuation for this vehicle (paid report).
+              GetVehicleReportBox(
+                vehicleNumber: v.registrationNo,
+                source: VehicleReportSource.auction,
+                sourceRef: v.vehicleId,
+                compact: true,
+                margin: EdgeInsets.fromLTRB(10.w, 0, 10.w, 10.h),
+              ),
             ],
           ),
           // Heart / share / watch — one evenly spaced column at the top right of the card.

@@ -8,7 +8,11 @@ import '../../../core/storage/secure_storage_service.dart';
 import '../../../core/storage/storage_keys.dart';
 import '../../../routes/app_routes.dart';
 import '../../app_tour/screen_tour.dart';
-import '../../approved_vehicles/services/approved_access_gate.dart';
+import '../../subscription/models/plan_addon.dart';
+import '../../subscription/models/user_subscription.dart';
+import '../../subscription/services/subscription_guard_service.dart';
+import '../../subscription/views/auction_plans_screen.dart';
+import '../../subscription/services/plan_addon_gate.dart';
 import '../controllers/auction_controller.dart';
 
 // App-wide CTA gradient — identical to GradientButton
@@ -18,8 +22,41 @@ const _kGradient = LinearGradient(
   colors: [AppColors.ctaGradientStart, AppColors.ctaGradientEnd],
 );
 
-class AuctionTypeScreen extends StatelessWidget {
+/// Whether the user has auction access (a running SUBT001 plan, or a held auction deposit).
+Future<bool> hasAuctionPlan() async {
+  final guard = SubscriptionGuardService.to;
+  await guard.ensureLoaded();
+  return guard.hasActiveSubscription(SubscriptionTypeCode.auction);
+}
+
+class AuctionTypeScreen extends StatefulWidget {
   const AuctionTypeScreen({super.key});
+
+  @override
+  State<AuctionTypeScreen> createState() => _AuctionTypeScreenState();
+}
+
+class _AuctionTypeScreenState extends State<AuctionTypeScreen> {
+  // Read once per build of the lock state; refreshed after a plan or add-on is bought here.
+  late Future<bool> _plan;
+  late Future<bool> _approved;
+  late Future<bool> _salvage;
+
+  @override
+  void initState() {
+    super.initState();
+    _readAccess();
+  }
+
+  void _readAccess() {
+    _plan = hasAuctionPlan();
+    _approved = hasModuleAccess(PlanAddonCode.approvedVehicles);
+    _salvage = hasModuleAccess(PlanAddonCode.salvageAuction);
+  }
+
+  void _refresh() {
+    if (mounted) setState(_readAccess);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,37 +76,74 @@ class AuctionTypeScreen extends StatelessWidget {
             context.l10n.tourAucTypeApprovedTitle,
             context.l10n.tourAucTypeApprovedBody,
           ),
+          TourSpot(
+            'aucTypeSalvage',
+            context.l10n.tourAucTypeSalvageTitle,
+            context.l10n.tourAucTypeSalvageBody,
+          ),
         ],
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        // The three auction types share the screen height, so all of them show without scrolling on any phone.
+        // The bottom padding keeps the last card clear of the bottom nav's raised Home button.
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 40.h),
           child: Column(
             children: [
-              SizedBox(height: 8.h),
-              TourAnchor(
-                id: 'aucTypeLive',
-                child: _TypeCard(
-                  tabIndex: 0,
-                  imagePath: 'assets/images/png/live_bidding.png',
-                  title: AuctionType.label(AuctionType.live),
-                  subtitle: context.l10n.liveAuctionSubtitle,
-                  badgeLabel: context.l10n.liveBadge,
-                  icon: Icons.gavel_rounded,
+              Expanded(
+                child: TourAnchor(
+                  id: 'aucTypeLive',
+                  // Live bidding: locked until the user has an auction access plan.
+                  child: FutureBuilder<bool>(
+                    future: _plan,
+                    builder: (context, snap) => _TypeCard(
+                      kind: _AuctionKind.live,
+                      imagePath: 'assets/images/png/live_bidding.png',
+                      title: AuctionType.label(AuctionType.live),
+                      subtitle: context.l10n.liveAuctionSubtitle,
+                      badgeLabel: context.l10n.liveBadge,
+                      icon: Icons.gavel_rounded,
+                      locked: snap.data == false,
+                      onAccessChanged: _refresh,
+                    ),
+                  ),
                 ),
               ),
-              SizedBox(height: 16.h),
-              // Approved vehicles: Gold plan only — shown locked for anyone else.
-              TourAnchor(
-                id: 'aucTypeApproved',
-                child: FutureBuilder<bool>(
-                  future: hasApprovedVehicleAccess(),
-                  builder: (context, snap) => _TypeCard(
-                    tabIndex: 1,
-                    imagePath: 'assets/images/png/goverment_inventory.png',
-                    title: context.l10n.approvedVehicles,
-                    subtitle: context.l10n.liveAuctionSubtitle,
-                    badgeLabel: context.l10n.aucVerified,
-                    icon: Icons.verified_rounded,
-                    locked: snap.data == false,
+              SizedBox(height: 12.h),
+              // Approved vehicles: with a plan that includes them or the add-on; locked for anyone else.
+              Expanded(
+                child: TourAnchor(
+                  id: 'aucTypeApproved',
+                  child: FutureBuilder<bool>(
+                    future: _approved,
+                    builder: (context, snap) => _TypeCard(
+                      onAccessChanged: _refresh,
+                      kind: _AuctionKind.approved,
+                      imagePath: 'assets/images/png/goverment_inventory.png',
+                      title: context.l10n.approvedVehicles,
+                      subtitle: context.l10n.liveAuctionSubtitle,
+                      badgeLabel: context.l10n.aucVerified,
+                      icon: Icons.verified_rounded,
+                      locked: snap.data == false,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 12.h),
+              // Insurance salvage auction: with a plan that includes salvage or the salvage add-on.
+              Expanded(
+                child: TourAnchor(
+                  id: 'aucTypeSalvage',
+                  child: FutureBuilder<bool>(
+                    future: _salvage,
+                    builder: (context, snap) => _TypeCard(
+                      onAccessChanged: _refresh,
+                      kind: _AuctionKind.salvage,
+                      imagePath: 'assets/images/png/salvage_auction.jpg',
+                      title: context.l10n.insuranceSalvageAuction,
+                      subtitle: context.l10n.salvageAuctionSubtitle,
+                      badgeLabel: context.l10n.salvageBadge,
+                      icon: Icons.car_crash_rounded,
+                      locked: snap.data == false,
+                    ),
                   ),
                 ),
               ),
@@ -81,43 +155,61 @@ class AuctionTypeScreen extends StatelessWidget {
   }
 }
 
+enum _AuctionKind { live, approved, salvage }
+
 class _TypeCard extends StatelessWidget {
-  final int tabIndex;
+  final _AuctionKind kind;
   final String imagePath;
   final String title;
   final String subtitle;
   final String badgeLabel;
   final IconData icon;
 
-  /// Shows a lock over the image (approved vehicles without a Gold plan).
+  /// Shows a lock over the image (a module the user's plan doesn't include).
   final bool locked;
 
+  /// Called after the user bought a plan or add-on from this card, so the locks are read again.
+  final VoidCallback? onAccessChanged;
+
   const _TypeCard({
-    required this.tabIndex,
+    required this.kind,
     required this.imagePath,
     required this.title,
     required this.subtitle,
     required this.badgeLabel,
     required this.icon,
     this.locked = false,
+    this.onAccessChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
-        if (tabIndex == 1) {
-          if (!await ensureApprovedVehicleAccess()) return;
-          final userType =
-              await SecureStorageService.to.read(StorageKeys.userType) ?? '';
-          final normalized = userType.toUpperCase().trim();
-          if (normalized == 'VENDOR') {
-            Get.toNamed(AppRoutes.approvedVehicleBuySell);
-          } else {
-            Get.toNamed(AppRoutes.approvedVehicleCategory);
-          }
-        } else {
-          Get.toNamed(AppRoutes.auctionCategory);
+        switch (kind) {
+          case _AuctionKind.live:
+            if (!await hasAuctionPlan()) {
+              // No auction plan: every plan and the deposit; live bidding opens once one is paid.
+              if (!await showAuctionPlans()) return;
+              onAccessChanged?.call();
+            }
+            Get.toNamed(AppRoutes.auctionCategory);
+          case _AuctionKind.approved:
+            final ok = await ensureModuleAccess(PlanAddonCode.approvedVehicles);
+            onAccessChanged?.call();
+            if (!ok) return;
+            final userType =
+                await SecureStorageService.to.read(StorageKeys.userType) ?? '';
+            if (userType.toUpperCase().trim() == 'VENDOR') {
+              Get.toNamed(AppRoutes.approvedVehicleBuySell);
+            } else {
+              Get.toNamed(AppRoutes.approvedVehicleCategory);
+            }
+          case _AuctionKind.salvage:
+            final ok = await ensureModuleAccess(PlanAddonCode.salvageAuction);
+            onAccessChanged?.call();
+            if (!ok) return;
+            Get.toNamed(AppRoutes.salvageAuctions);
         }
       },
       child: Container(
@@ -137,96 +229,98 @@ class _TypeCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ── Image banner ────────────────────────────────────
-            ClipRRect(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-              child: Stack(
-                children: [
-                  Image.asset(
-                    imagePath,
-                    width: double.infinity,
-                    height: 160.h,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
+            // ── Image banner: takes whatever height the card has left ──
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+                child: Stack(
+                  children: [
+                    Image.asset(
+                      imagePath,
                       width: double.infinity,
-                      height: 160.h,
-                      color: AppColors.grey100,
-                      child: Icon(icon, size: 48.r, color: AppColors.grey400),
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        width: double.infinity,
+                        height: double.infinity,
+                        color: AppColors.grey100,
+                        child: Icon(icon, size: 48.r, color: AppColors.grey400),
+                      ),
                     ),
-                  ),
-                  if (locked)
-                    Positioned.fill(
-                      child: Container(
-                        key: const Key('approvedLockOverlay'),
-                        color: Colors.black.withValues(alpha: 0.45),
-                        alignment: Alignment.center,
+                    if (locked)
+                      Positioned.fill(
                         child: Container(
-                          width: 52.r,
-                          height: 52.r,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.lock_rounded,
-                            size: 26.r,
-                            color: AppColors.primary,
+                          key: Key('${kind.name}LockOverlay'),
+                          color: Colors.black.withValues(alpha: 0.45),
+                          alignment: Alignment.center,
+                          child: Container(
+                            width: 44.r,
+                            height: 44.r,
+                            decoration: const BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.lock_rounded,
+                              size: 22.r,
+                              color: AppColors.primary,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  // Badge — theme gradient
-                  Positioned(
-                    top: 12.h,
-                    left: 12.w,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 5.h,
-                      ),
-                      decoration: BoxDecoration(
-                        gradient: _kGradient,
-                        borderRadius: BorderRadius.circular(20.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.ctaGradientStart.withValues(
-                              alpha: 0.4,
+                    // Badge — theme gradient
+                    Positioned(
+                      top: 12.h,
+                      left: 12.w,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 5.h,
+                        ),
+                        decoration: BoxDecoration(
+                          gradient: _kGradient,
+                          borderRadius: BorderRadius.circular(20.r),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.ctaGradientStart.withValues(
+                                alpha: 0.4,
+                              ),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
                             ),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(icon, color: Colors.white, size: 12.r),
-                          SizedBox(width: 4.w),
-                          Flexible(
-                            child: Text(
-                              badgeLabel.toUpperCase(),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Montserrat',
-                                fontWeight: FontWeight.w600,
-                                fontSize: 10.sp,
-                                color: Colors.white,
-                                letterSpacing: 0.6,
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(icon, color: Colors.white, size: 12.r),
+                            SizedBox(width: 4.w),
+                            Flexible(
+                              child: Text(
+                                badgeLabel.toUpperCase(),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Montserrat',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 10.sp,
+                                  color: Colors.white,
+                                  letterSpacing: 0.6,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
-            // ── Text content ────────────────────────────────────
+            // ── Text content (compact, one line each) ───────────
             Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 16.h),
+              padding: EdgeInsets.fromLTRB(14.w, 8.h, 12.w, 10.h),
               child: Row(
                 children: [
                   Expanded(
@@ -235,15 +329,17 @@ class _TypeCard extends StatelessWidget {
                       children: [
                         Text(
                           title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: 'Montserrat',
                             fontWeight: FontWeight.w600,
-                            fontSize: 16.sp,
+                            fontSize: 15.sp,
                             color: AppColors.textPrimary,
                             height: 1.2,
                           ),
                         ),
-                        SizedBox(height: 4.h),
+                        SizedBox(height: 2.h),
                         Text(
                           subtitle,
                           style: TextStyle(
@@ -251,9 +347,9 @@ class _TypeCard extends StatelessWidget {
                             fontWeight: FontWeight.w400,
                             fontSize: 12.sp,
                             color: AppColors.textSecondary,
-                            height: 1.4,
+                            height: 1.3,
                           ),
-                          maxLines: 2,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ],
@@ -262,8 +358,8 @@ class _TypeCard extends StatelessWidget {
                   SizedBox(width: 12.w),
                   // Chevron circle — theme gradient
                   Container(
-                    width: 40.r,
-                    height: 40.r,
+                    width: 34.r,
+                    height: 34.r,
                     decoration: BoxDecoration(
                       gradient: _kGradient,
                       shape: BoxShape.circle,

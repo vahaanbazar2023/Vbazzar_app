@@ -200,11 +200,17 @@ class MySubscriptionsData {
   /// and does not send it.
   final bool? hasApprovedVehicleAccess;
 
+  /// Server's `additional_details.has_salvage_access`: a running auction access
+  /// plan that includes salvage or carries the salvage add-on. Null on an
+  /// older server.
+  final bool? hasSalvageAccess;
+
   const MySubscriptionsData({
     required this.subscriptions,
     required this.auctionBidLimitOverall,
     required this.totalCount,
     this.hasApprovedVehicleAccess,
+    this.hasSalvageAccess,
   });
 
   factory MySubscriptionsData.fromJson(Map<String, dynamic> json) {
@@ -241,6 +247,7 @@ class MySubscriptionsData {
       totalCount: (data['total_count'] as num?)?.toInt() ?? 0,
       hasApprovedVehicleAccess:
           additionalDetails['has_approved_vehicle_access'] as bool?,
+      hasSalvageAccess: additionalDetails['has_salvage_access'] as bool?,
     );
   }
 }

@@ -217,6 +217,8 @@ class NotificationController extends GetxController {
         return '/spare-fms';
       case 'AppRoutes.myBids':
         return '/auction/my-bids';
+      case 'AppRoutes.salvageMyBids':
+        return '/salvage/my-bids';
       case 'AppRoutes.mySubscriptions':
         return '/my-subscriptions';
       case 'AppRoutes.walletDashboard':

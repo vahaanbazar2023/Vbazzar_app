@@ -1,12 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import '../../../core/storage/secure_storage_service.dart';
 import '../../../core/storage/storage_keys.dart';
 import '../../../routes/app_routes.dart';
-import '../../subscription/models/user_subscription.dart';
 import '../../subscription/services/subscription_guard_service.dart';
 import '../models/category_item.dart';
-import '../../../core/extensions/context_extensions.dart';
 
 class CategoriesController extends GetxController {
   static const List<CategoryItem> categories = [
@@ -113,27 +110,10 @@ class CategoriesController extends GetxController {
   // ── Auction gate ──────────────────────────────────────────────────────────
 
   Future<void> _openAuction() async {
-    final guard = SubscriptionGuardService.to;
-    // Always do a fresh check when the user explicitly taps Auction Zone
-    // so a just-purchased subscription is always reflected.
-    await guard.ensureLoaded(forceRefresh: true);
-
-    final hasAccess = guard.hasActiveSubscription(SubscriptionTypeCode.auction);
-    debugPrint('🎯 _openAuction: hasActiveSubscription(SUBT001)=$hasAccess');
-
-    if (hasAccess) {
-      Get.toNamed(AppRoutes.auctionType);
-      return;
-    }
-
-    // No valid subscription — go directly to the subscription screen
-    Get.toNamed(
-      AppRoutes.subscription,
-      arguments: {
-        'subscription_source': SubscriptionTypeCode.auction,
-        'title': appL10n.coreChooseSubscriptionPlan,
-        'subtitle': appL10n.coreChooseSubscriptionPlanAuctionSubtitle,
-      },
-    );
+    // Fresh check when the user taps Auction Zone, so a just-bought plan unlocks the modules at once.
+    await SubscriptionGuardService.to.ensureLoaded(forceRefresh: true);
+    // The Auction Zone always opens: without a plan its modules show locked and tapping one offers
+    // every auction plan with its add-ons.
+    Get.toNamed(AppRoutes.auctionType);
   }
 }

@@ -13497,6 +13497,1272 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open the app right now. Please check your connection and try again.'**
   String get guestSessionFailed;
+
+  /// No description provided for @insuranceSalvageAuction.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Salvage Auction'**
+  String get insuranceSalvageAuction;
+
+  /// No description provided for @salvageAuction.
+  ///
+  /// In en, this message translates to:
+  /// **'Salvage auction'**
+  String get salvageAuction;
+
+  /// No description provided for @salvageAuctionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accident, flood and fire vehicles from insurers'**
+  String get salvageAuctionSubtitle;
+
+  /// No description provided for @salvageBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Salvage'**
+  String get salvageBadge;
+
+  /// No description provided for @tourAucTypeSalvageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance salvage'**
+  String get tourAucTypeSalvageTitle;
+
+  /// No description provided for @tourAucTypeSalvageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid on damaged vehicles from insurance claims. Opens with the salvage add-on on your auction plan.'**
+  String get tourAucTypeSalvageBody;
+
+  /// No description provided for @addonLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{module} is locked'**
+  String addonLockedTitle(String module);
+
+  /// No description provided for @addonLockedPickPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an auction plan that includes {module} or offers it as an add-on.'**
+  String addonLockedPickPlan(String module);
+
+  /// No description provided for @addonLockedBuyOnPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {module} to your {plan} plan. It runs until {date}, when the plan ends.'**
+  String addonLockedBuyOnPlan(String module, String plan, String date);
+
+  /// No description provided for @addonLockedBuyOnPlanNoEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {module} to your {plan} plan. It runs for as long as the plan does.'**
+  String addonLockedBuyOnPlanNoEnd(String module, String plan);
+
+  /// No description provided for @addonAddFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add for {price}'**
+  String addonAddFor(String price);
+
+  /// No description provided for @addonSeePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get addonSeePlans;
+
+  /// No description provided for @addonUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get addonUnlock;
+
+  /// No description provided for @addonAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{module} added to your plan'**
+  String addonAdded(String module);
+
+  /// No description provided for @addonPaymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment for {module} is being confirmed. Please try again in a minute.'**
+  String addonPaymentPending(String module);
+
+  /// No description provided for @addonPickPlanSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a plan with {module}'**
+  String addonPickPlanSubtitle(String module);
+
+  /// No description provided for @addonSalvageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Salvage auctions are not available yet. Please update the app or try again later.'**
+  String get addonSalvageUnavailable;
+
+  /// No description provided for @addonSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more to your plan'**
+  String get addonSheetTitle;
+
+  /// No description provided for @addonSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the auctions you also want with this plan.'**
+  String get addonSheetSubtitle;
+
+  /// No description provided for @addonIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get addonIncluded;
+
+  /// No description provided for @addonAddModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {module}'**
+  String addonAddModule(String module);
+
+  /// No description provided for @addonEndsWithPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons end when the plan ends.'**
+  String get addonEndsWithPlan;
+
+  /// No description provided for @addonTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get addonTotal;
+
+  /// No description provided for @addonPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String addonPay(String amount);
+
+  /// No description provided for @salvTabLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get salvTabLive;
+
+  /// No description provided for @salvTabUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get salvTabUpcoming;
+
+  /// No description provided for @salvTabClosingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing today'**
+  String get salvTabClosingToday;
+
+  /// No description provided for @salvTabClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get salvTabClosed;
+
+  /// No description provided for @salvMyBids.
+  ///
+  /// In en, this message translates to:
+  /// **'My bids'**
+  String get salvMyBids;
+
+  /// No description provided for @salvMyWins.
+  ///
+  /// In en, this message translates to:
+  /// **'My wins'**
+  String get salvMyWins;
+
+  /// No description provided for @salvMyBidsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My salvage bids'**
+  String get salvMyBidsTitle;
+
+  /// No description provided for @salvLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load. Please check your connection and try again.'**
+  String get salvLoadFailed;
+
+  /// No description provided for @salvNoAuctions.
+  ///
+  /// In en, this message translates to:
+  /// **'No salvage auctions here right now.'**
+  String get salvNoAuctions;
+
+  /// No description provided for @salvNoVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicles found.'**
+  String get salvNoVehicles;
+
+  /// No description provided for @salvNoBids.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t bid on a salvage vehicle yet.'**
+  String get salvNoBids;
+
+  /// No description provided for @salvNoWins.
+  ///
+  /// In en, this message translates to:
+  /// **'No salvage wins yet.'**
+  String get salvNoWins;
+
+  /// No description provided for @salvVehicleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} vehicles'**
+  String salvVehicleCount(int count);
+
+  /// No description provided for @salvStartsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in {time}'**
+  String salvStartsIn(String time);
+
+  /// No description provided for @salvEndsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends in {time}'**
+  String salvEndsIn(String time);
+
+  /// No description provided for @salvEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get salvEnded;
+
+  /// No description provided for @salvSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search make, model, registration, claim no.'**
+  String get salvSearchHint;
+
+  /// No description provided for @salvBidLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid limit: {amount}'**
+  String salvBidLimit(String amount);
+
+  /// No description provided for @salvYouAreHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re highest'**
+  String get salvYouAreHighest;
+
+  /// No description provided for @salvOutbid.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbid'**
+  String get salvOutbid;
+
+  /// No description provided for @salvAutoBidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-bid on'**
+  String get salvAutoBidOn;
+
+  /// No description provided for @salvStartPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at {amount}'**
+  String salvStartPrice(String amount);
+
+  /// No description provided for @salvHighestBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest bid {amount}'**
+  String salvHighestBid(String amount);
+
+  /// No description provided for @salvYourBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bid {amount}'**
+  String salvYourBid(String amount);
+
+  /// No description provided for @salvSalvageDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Salvage details'**
+  String get salvSalvageDetails;
+
+  /// No description provided for @salvVehicleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle details'**
+  String get salvVehicleDetails;
+
+  /// No description provided for @salvYard.
+  ///
+  /// In en, this message translates to:
+  /// **'Yard and inspection'**
+  String get salvYard;
+
+  /// No description provided for @salvLossType.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss type'**
+  String get salvLossType;
+
+  /// No description provided for @salvInsurer.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurer'**
+  String get salvInsurer;
+
+  /// No description provided for @salvAccidentDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of loss'**
+  String get salvAccidentDate;
+
+  /// No description provided for @salvRcStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'RC status'**
+  String get salvRcStatus;
+
+  /// No description provided for @salvDrivable.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivable'**
+  String get salvDrivable;
+
+  /// No description provided for @salvCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Salvage certificate'**
+  String get salvCertificate;
+
+  /// No description provided for @salvClaimNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim no.'**
+  String get salvClaimNumber;
+
+  /// No description provided for @salvDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get salvDamage;
+
+  /// No description provided for @salvRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration'**
+  String get salvRegistration;
+
+  /// No description provided for @salvFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get salvFuel;
+
+  /// No description provided for @salvTransmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmission'**
+  String get salvTransmission;
+
+  /// No description provided for @salvKms.
+  ///
+  /// In en, this message translates to:
+  /// **'Kilometres'**
+  String get salvKms;
+
+  /// No description provided for @salvRto.
+  ///
+  /// In en, this message translates to:
+  /// **'RTO'**
+  String get salvRto;
+
+  /// No description provided for @salvMarketValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Market value'**
+  String get salvMarketValue;
+
+  /// No description provided for @salvRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get salvRemarks;
+
+  /// No description provided for @salvYardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Yard'**
+  String get salvYardName;
+
+  /// No description provided for @salvYardLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get salvYardLocation;
+
+  /// No description provided for @salvParking.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking charges'**
+  String get salvParking;
+
+  /// No description provided for @salvContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get salvContact;
+
+  /// No description provided for @salvLossAccident.
+  ///
+  /// In en, this message translates to:
+  /// **'Accident'**
+  String get salvLossAccident;
+
+  /// No description provided for @salvLossFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'Flood'**
+  String get salvLossFlood;
+
+  /// No description provided for @salvLossFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get salvLossFire;
+
+  /// No description provided for @salvLossTheft.
+  ///
+  /// In en, this message translates to:
+  /// **'Theft recovery'**
+  String get salvLossTheft;
+
+  /// No description provided for @salvLossOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get salvLossOther;
+
+  /// No description provided for @salvRcActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get salvRcActive;
+
+  /// No description provided for @salvRcCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get salvRcCancelled;
+
+  /// No description provided for @salvRcToBeCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'To be cancelled'**
+  String get salvRcToBeCancelled;
+
+  /// No description provided for @salvStartPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start price'**
+  String get salvStartPriceLabel;
+
+  /// No description provided for @salvHighestBidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest bid'**
+  String get salvHighestBidLabel;
+
+  /// No description provided for @salvYourBidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bid'**
+  String get salvYourBidLabel;
+
+  /// No description provided for @salvBidsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bids used {used}/{max}'**
+  String salvBidsUsed(int used, int max);
+
+  /// No description provided for @salvWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get salvWatch;
+
+  /// No description provided for @salvWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching'**
+  String get salvWatching;
+
+  /// No description provided for @salvAutoBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-bid'**
+  String get salvAutoBid;
+
+  /// No description provided for @salvBiddingClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bidding is closed'**
+  String get salvBiddingClosed;
+
+  /// No description provided for @salvNoBidsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'No bids left on this vehicle'**
+  String get salvNoBidsLeft;
+
+  /// No description provided for @salvPlaceBidFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Place bid · from {amount}'**
+  String salvPlaceBidFrom(String amount);
+
+  /// No description provided for @salvPlaceBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Place bid'**
+  String get salvPlaceBid;
+
+  /// No description provided for @salvMinNextBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum bid {amount}'**
+  String salvMinNextBid(String amount);
+
+  /// No description provided for @salvBidAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid at least {amount}'**
+  String salvBidAtLeast(String amount);
+
+  /// No description provided for @salvBidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is held from your bid limit (the same one live auctions use). Raising a bid holds only the difference.'**
+  String get salvBidNote;
+
+  /// No description provided for @salvConfirmBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm bid'**
+  String get salvConfirmBid;
+
+  /// No description provided for @salvAuctionExtended.
+  ///
+  /// In en, this message translates to:
+  /// **'The auction was extended by 2 minutes.'**
+  String get salvAuctionExtended;
+
+  /// No description provided for @salvIncreaseBidLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase bid limit'**
+  String get salvIncreaseBidLimit;
+
+  /// No description provided for @salvStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get salvStatusInProgress;
+
+  /// No description provided for @salvStatusWon.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get salvStatusWon;
+
+  /// No description provided for @salvStatusWonPayPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Won · payment pending'**
+  String get salvStatusWonPayPending;
+
+  /// No description provided for @salvStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get salvStatusRejected;
+
+  /// No description provided for @salvStatusBackedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed out'**
+  String get salvStatusBackedOut;
+
+  /// No description provided for @salvWinningLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winning letter'**
+  String get salvWinningLetter;
+
+  /// No description provided for @addonOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {plan}'**
+  String addonOnlyTitle(String plan);
+
+  /// No description provided for @addonOnlySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay only for the add-ons. They open now and run until {date}, when your plan ends.'**
+  String addonOnlySubtitle(String date);
+
+  /// No description provided for @addonOnlyRenewInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew {plan} instead'**
+  String addonOnlyRenewInstead(String plan);
+
+  /// No description provided for @addonStateActiveUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date}'**
+  String addonStateActiveUntil(String date);
+
+  /// No description provided for @addonStateCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Open through another plan'**
+  String get addonStateCovered;
+
+  /// No description provided for @addonStatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment being confirmed'**
+  String get addonStatePending;
+
+  /// No description provided for @addonStateNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not offered on this plan'**
+  String get addonStateNotOffered;
+
+  /// No description provided for @addonsOnPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons'**
+  String get addonsOnPlan;
+
+  /// No description provided for @addonsBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy add-ons'**
+  String get addonsBuy;
+
+  /// No description provided for @addonQueuedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan runs until {date}; this one starts after it. Add-ons you pick open today.'**
+  String addonQueuedNote(String date);
+
+  /// No description provided for @addonsAddedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons added to your plan'**
+  String get addonsAddedCount;
+
+  /// No description provided for @addonAddBothFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add both for {price}'**
+  String addonAddBothFor(String price);
+
+  /// No description provided for @addonBothHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan also offers {other}.'**
+  String addonBothHint(String other);
+
+  /// No description provided for @vrGetRcDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Get RC details'**
+  String get vrGetRcDetails;
+
+  /// No description provided for @vrBoxSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RC · Challan · Valuation'**
+  String get vrBoxSubtitle;
+
+  /// No description provided for @vrSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose reports'**
+  String get vrSheetTitle;
+
+  /// No description provided for @vrRcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RC Details'**
+  String get vrRcTitle;
+
+  /// No description provided for @vrChallanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Challan Details'**
+  String get vrChallanTitle;
+
+  /// No description provided for @vrValuationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Valuation'**
+  String get vrValuationTitle;
+
+  /// No description provided for @vrRcDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner, model, insurance, fitness, RTO'**
+  String get vrRcDesc;
+
+  /// No description provided for @vrChallanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending and paid traffic challans'**
+  String get vrChallanDesc;
+
+  /// No description provided for @vrValuationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated market value today'**
+  String get vrValuationDesc;
+
+  /// No description provided for @vrAccessFor.
+  ///
+  /// In en, this message translates to:
+  /// **'You can view bought reports for {days} days.'**
+  String vrAccessFor(int days);
+
+  /// No description provided for @vrTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get vrTotal;
+
+  /// No description provided for @vrSelectReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a report'**
+  String get vrSelectReport;
+
+  /// No description provided for @vrPayAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay ₹{amount}'**
+  String vrPayAmount(String amount);
+
+  /// No description provided for @vrViewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get vrViewReport;
+
+  /// No description provided for @vrNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get vrNotAvailable;
+
+  /// No description provided for @vrInvalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid vehicle number, e.g. MH12AB1234'**
+  String get vrInvalidNumber;
+
+  /// No description provided for @vrPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed. No money was taken for the report; if it was, it will be refunded.'**
+  String get vrPaymentFailed;
+
+  /// No description provided for @vrPaymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received. Your report is being unlocked, please try again in a minute.'**
+  String get vrPaymentPending;
+
+  /// No description provided for @vrSomethingWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get vrSomethingWrong;
+
+  /// No description provided for @vrReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle report'**
+  String get vrReportTitle;
+
+  /// No description provided for @vrUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not fetch this report right now. Please try again shortly.'**
+  String get vrUnavailable;
+
+  /// No description provided for @vrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No {report} found for this vehicle.'**
+  String vrNotFound(String report);
+
+  /// No description provided for @vrUpdatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated on {date}'**
+  String vrUpdatedOn(String date);
+
+  /// No description provided for @vrUpdatedOnStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated on {date} (latest data could not be fetched)'**
+  String vrUpdatedOnStale(String date);
+
+  /// No description provided for @vrOwnerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get vrOwnerSection;
+
+  /// No description provided for @vrVehicleSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vrVehicleSection;
+
+  /// No description provided for @vrRegistrationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration & insurance'**
+  String get vrRegistrationSection;
+
+  /// No description provided for @vrOtherSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Other details'**
+  String get vrOtherSection;
+
+  /// No description provided for @vrNoPendingChallans.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending challans'**
+  String get vrNoPendingChallans;
+
+  /// No description provided for @vrPendingChallans.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pending challan} other{{count} pending challans}}'**
+  String vrPendingChallans(int count);
+
+  /// No description provided for @vrPendingAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{amount} to pay'**
+  String vrPendingAmount(String amount);
+
+  /// No description provided for @vrTotalChallans.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No challans on record} =1{1 challan on record, all cleared} other{{count} challans on record, all cleared}}'**
+  String vrTotalChallans(int count);
+
+  /// No description provided for @vrNoChallans.
+  ///
+  /// In en, this message translates to:
+  /// **'No challans found for this vehicle.'**
+  String get vrNoChallans;
+
+  /// No description provided for @vrPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get vrPending;
+
+  /// No description provided for @vrCourtChallan.
+  ///
+  /// In en, this message translates to:
+  /// **'Court challan'**
+  String get vrCourtChallan;
+
+  /// No description provided for @vrEstimatedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated market value'**
+  String get vrEstimatedValue;
+
+  /// No description provided for @vrValueRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range ₹{low} – ₹{high}'**
+  String vrValueRange(String low, String high);
+
+  /// No description provided for @vrConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence {percent}%'**
+  String vrConfidence(String percent);
+
+  /// No description provided for @vrValuationDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate from the vehicle\'s age, model and usage, not a guaranteed price.'**
+  String get vrValuationDisclaimer;
+
+  /// No description provided for @vrKeyFactors.
+  ///
+  /// In en, this message translates to:
+  /// **'Key factors'**
+  String get vrKeyFactors;
+
+  /// No description provided for @vrAssumptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Assumptions'**
+  String get vrAssumptions;
+
+  /// No description provided for @vrEnterNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the vehicle registration number'**
+  String get vrEnterNumberHint;
+
+  /// No description provided for @vrContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get vrContinue;
+
+  /// No description provided for @vrCheckChallan.
+  ///
+  /// In en, this message translates to:
+  /// **'Check challan'**
+  String get vrCheckChallan;
+
+  /// No description provided for @vrCheckVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a vehicle'**
+  String get vrCheckVehicle;
+
+  /// No description provided for @vrMyReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle RC'**
+  String get vrMyReportsTitle;
+
+  /// No description provided for @vrMyReportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your RC, challan & valuation reports'**
+  String get vrMyReportsSubtitle;
+
+  /// No description provided for @vrNoReportsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports yet'**
+  String get vrNoReportsYet;
+
+  /// No description provided for @vrNoReportsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check RC, challans or the value of any vehicle. Your reports will show here.'**
+  String get vrNoReportsHint;
+
+  /// No description provided for @vrBuyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Get more'**
+  String get vrBuyMore;
+
+  /// No description provided for @vrAllReports.
+  ///
+  /// In en, this message translates to:
+  /// **'All reports'**
+  String get vrAllReports;
+
+  /// No description provided for @vrFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get vrFree;
+
+  /// No description provided for @vrValidTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Till {date}'**
+  String vrValidTill(String date);
+
+  /// No description provided for @vrExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get vrExpired;
+
+  /// No description provided for @vrfOwnerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner name'**
+  String get vrfOwnerName;
+
+  /// No description provided for @vrfFatherName.
+  ///
+  /// In en, this message translates to:
+  /// **'Father\'s name'**
+  String get vrfFatherName;
+
+  /// No description provided for @vrfPresentAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Present address'**
+  String get vrfPresentAddress;
+
+  /// No description provided for @vrfPermanentAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent address'**
+  String get vrfPermanentAddress;
+
+  /// No description provided for @vrfRegistrationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration no.'**
+  String get vrfRegistrationNumber;
+
+  /// No description provided for @vrfMaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Maker'**
+  String get vrfMaker;
+
+  /// No description provided for @vrfModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get vrfModel;
+
+  /// No description provided for @vrfVehicleClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle class'**
+  String get vrfVehicleClass;
+
+  /// No description provided for @vrfVehicleCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get vrfVehicleCategory;
+
+  /// No description provided for @vrfBodyType.
+  ///
+  /// In en, this message translates to:
+  /// **'Body type'**
+  String get vrfBodyType;
+
+  /// No description provided for @vrfColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get vrfColor;
+
+  /// No description provided for @vrfFuelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get vrfFuelType;
+
+  /// No description provided for @vrfCubicCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine cc'**
+  String get vrfCubicCapacity;
+
+  /// No description provided for @vrfSeatingCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get vrfSeatingCapacity;
+
+  /// No description provided for @vrfGrossWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross weight (kg)'**
+  String get vrfGrossWeight;
+
+  /// No description provided for @vrfChassisNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Chassis no.'**
+  String get vrfChassisNumber;
+
+  /// No description provided for @vrfEngineNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine no.'**
+  String get vrfEngineNumber;
+
+  /// No description provided for @vrfManufactured.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufactured'**
+  String get vrfManufactured;
+
+  /// No description provided for @vrfRegistrationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered on'**
+  String get vrfRegistrationDate;
+
+  /// No description provided for @vrfRegisteredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'RTO'**
+  String get vrfRegisteredAt;
+
+  /// No description provided for @vrfRcStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'RC status'**
+  String get vrfRcStatus;
+
+  /// No description provided for @vrfBlacklistStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Blacklist status'**
+  String get vrfBlacklistStatus;
+
+  /// No description provided for @vrfFinancier.
+  ///
+  /// In en, this message translates to:
+  /// **'Financier'**
+  String get vrfFinancier;
+
+  /// No description provided for @vrfInsuranceCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurer'**
+  String get vrfInsuranceCompany;
+
+  /// No description provided for @vrfInsurancePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy no.'**
+  String get vrfInsurancePolicy;
+
+  /// No description provided for @vrfInsuranceUpto.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance valid till'**
+  String get vrfInsuranceUpto;
+
+  /// No description provided for @vrfFitnessUpto.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness valid till'**
+  String get vrfFitnessUpto;
+
+  /// No description provided for @vrfChallanNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Challan no.'**
+  String get vrfChallanNumber;
+
+  /// No description provided for @vrfChallanDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get vrfChallanDate;
+
+  /// No description provided for @vrfChallanPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get vrfChallanPlace;
+
+  /// No description provided for @vrfOffence.
+  ///
+  /// In en, this message translates to:
+  /// **'Offence'**
+  String get vrfOffence;
+
+  /// No description provided for @vrfState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get vrfState;
+
+  /// No description provided for @vrfAccusedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get vrfAccusedName;
+
+  /// No description provided for @vrfCourtName.
+  ///
+  /// In en, this message translates to:
+  /// **'Court'**
+  String get vrfCourtName;
+
+  /// No description provided for @vrfOwnerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Owners so far'**
+  String get vrfOwnerCount;
+
+  /// No description provided for @vrfRegistrationYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration year'**
+  String get vrfRegistrationYear;
+
+  /// No description provided for @vrfAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Age (years)'**
+  String get vrfAgeYears;
+
+  /// No description provided for @vrfOriginalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Original ex-showroom'**
+  String get vrfOriginalPrice;
+
+  /// No description provided for @vrfDepreciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Depreciation'**
+  String get vrfDepreciation;
+
+  /// No description provided for @auctionUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Auction Zone'**
+  String get auctionUnlockTitle;
+
+  /// No description provided for @auctionUnlockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a plan. Every plan opens Live Bidding; tick Approved Vehicles or Insurance Salvage where a plan offers them.'**
+  String get auctionUnlockSubtitle;
+
+  /// No description provided for @auctionUnlockNoPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'No auction plans are on sale right now. Please try again later.'**
+  String get auctionUnlockNoPlans;
+
+  /// No description provided for @addonNotOnPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this plan'**
+  String get addonNotOnPlan;
 }
 
 class _AppLocalizationsDelegate

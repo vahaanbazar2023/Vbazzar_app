@@ -7363,4 +7363,729 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get guestSessionFailed =>
       'अभी ऐप नहीं खुल सका। कृपया अपना कनेक्शन जांचें और फिर से कोशिश करें।';
+
+  @override
+  String get insuranceSalvageAuction => 'बीमा साल्वेज नीलामी';
+
+  @override
+  String get salvageAuction => 'साल्वेज नीलामी';
+
+  @override
+  String get salvageAuctionSubtitle =>
+      'बीमा कंपनियों के दुर्घटना, बाढ़ और आग से प्रभावित वाहन';
+
+  @override
+  String get salvageBadge => 'साल्वेज';
+
+  @override
+  String get tourAucTypeSalvageTitle => 'बीमा साल्वेज';
+
+  @override
+  String get tourAucTypeSalvageBody =>
+      'बीमा क्लेम के क्षतिग्रस्त वाहनों पर बोली लगाएं। आपके ऑक्शन प्लान पर साल्वेज ऐड-ऑन से खुलता है।';
+
+  @override
+  String addonLockedTitle(String module) {
+    return '$module लॉक है';
+  }
+
+  @override
+  String addonLockedPickPlan(String module) {
+    return 'ऐसा ऑक्शन प्लान चुनें जिसमें $module शामिल हो या ऐड-ऑन के रूप में मिले।';
+  }
+
+  @override
+  String addonLockedBuyOnPlan(String module, String plan, String date) {
+    return '$module को अपने $plan प्लान में जोड़ें। यह $date तक चलेगा, जब प्लान खत्म होगा।';
+  }
+
+  @override
+  String addonLockedBuyOnPlanNoEnd(String module, String plan) {
+    return '$module को अपने $plan प्लान में जोड़ें। यह प्लान चलने तक चलेगा।';
+  }
+
+  @override
+  String addonAddFor(String price) {
+    return '$price में जोड़ें';
+  }
+
+  @override
+  String get addonSeePlans => 'प्लान देखें';
+
+  @override
+  String get addonUnlock => 'अनलॉक करें';
+
+  @override
+  String addonAdded(String module) {
+    return '$module आपके प्लान में जोड़ा गया';
+  }
+
+  @override
+  String addonPaymentPending(String module) {
+    return '$module के लिए आपका भुगतान पुष्टि हो रहा है। कृपया एक मिनट बाद फिर कोशिश करें।';
+  }
+
+  @override
+  String addonPickPlanSubtitle(String module) {
+    return '$module वाला प्लान चुनें';
+  }
+
+  @override
+  String get addonSalvageUnavailable =>
+      'साल्वेज नीलामी अभी उपलब्ध नहीं है। कृपया ऐप अपडेट करें या बाद में कोशिश करें।';
+
+  @override
+  String get addonSheetTitle => 'अपने प्लान में और जोड़ें';
+
+  @override
+  String get addonSheetSubtitle =>
+      'इस प्लान के साथ जो नीलामियां और चाहिए उन्हें चुनें।';
+
+  @override
+  String get addonIncluded => 'शामिल';
+
+  @override
+  String addonAddModule(String module) {
+    return '$module जोड़ें';
+  }
+
+  @override
+  String get addonEndsWithPlan => 'ऐड-ऑन प्लान खत्म होने पर खत्म हो जाते हैं।';
+
+  @override
+  String get addonTotal => 'कुल';
+
+  @override
+  String addonPay(String amount) {
+    return '$amount का भुगतान करें';
+  }
+
+  @override
+  String get salvTabLive => 'लाइव';
+
+  @override
+  String get salvTabUpcoming => 'आगामी';
+
+  @override
+  String get salvTabClosingToday => 'आज बंद';
+
+  @override
+  String get salvTabClosed => 'बंद';
+
+  @override
+  String get salvMyBids => 'मेरी बोलियां';
+
+  @override
+  String get salvMyWins => 'मेरी जीत';
+
+  @override
+  String get salvMyBidsTitle => 'मेरी साल्वेज बोलियां';
+
+  @override
+  String get salvLoadFailed =>
+      'लोड नहीं हो सका। कृपया कनेक्शन जांचें और फिर कोशिश करें।';
+
+  @override
+  String get salvNoAuctions => 'अभी यहां कोई साल्वेज नीलामी नहीं है।';
+
+  @override
+  String get salvNoVehicles => 'कोई वाहन नहीं मिला।';
+
+  @override
+  String get salvNoBids =>
+      'आपने अभी तक किसी साल्वेज वाहन पर बोली नहीं लगाई है।';
+
+  @override
+  String get salvNoWins => 'अभी कोई साल्वेज जीत नहीं।';
+
+  @override
+  String salvVehicleCount(int count) {
+    return '$count वाहन';
+  }
+
+  @override
+  String salvStartsIn(String time) {
+    return '$time में शुरू';
+  }
+
+  @override
+  String salvEndsIn(String time) {
+    return '$time में समाप्त';
+  }
+
+  @override
+  String get salvEnded => 'समाप्त';
+
+  @override
+  String get salvSearchHint => 'मेक, मॉडल, रजिस्ट्रेशन, क्लेम नं. खोजें';
+
+  @override
+  String salvBidLimit(String amount) {
+    return 'बोली सीमा: $amount';
+  }
+
+  @override
+  String get salvYouAreHighest => 'आप सबसे ऊपर हैं';
+
+  @override
+  String get salvOutbid => 'बोली पीछे';
+
+  @override
+  String get salvAutoBidOn => 'ऑटो-बोली चालू';
+
+  @override
+  String salvStartPrice(String amount) {
+    return '$amount से शुरू';
+  }
+
+  @override
+  String salvHighestBid(String amount) {
+    return 'सबसे ऊंची बोली $amount';
+  }
+
+  @override
+  String salvYourBid(String amount) {
+    return 'आपकी बोली $amount';
+  }
+
+  @override
+  String get salvSalvageDetails => 'साल्वेज विवरण';
+
+  @override
+  String get salvVehicleDetails => 'वाहन विवरण';
+
+  @override
+  String get salvYard => 'यार्ड और निरीक्षण';
+
+  @override
+  String get salvLossType => 'नुकसान का प्रकार';
+
+  @override
+  String get salvInsurer => 'बीमाकर्ता';
+
+  @override
+  String get salvAccidentDate => 'नुकसान की तारीख';
+
+  @override
+  String get salvRcStatus => 'आरसी स्थिति';
+
+  @override
+  String get salvDrivable => 'चलने योग्य';
+
+  @override
+  String get salvCertificate => 'साल्वेज प्रमाणपत्र';
+
+  @override
+  String get salvClaimNumber => 'क्लेम नं.';
+
+  @override
+  String get salvDamage => 'नुकसान';
+
+  @override
+  String get salvRegistration => 'रजिस्ट्रेशन';
+
+  @override
+  String get salvFuel => 'ईंधन';
+
+  @override
+  String get salvTransmission => 'ट्रांसमिशन';
+
+  @override
+  String get salvKms => 'किलोमीटर';
+
+  @override
+  String get salvRto => 'आरटीओ';
+
+  @override
+  String get salvMarketValue => 'बाजार मूल्य';
+
+  @override
+  String get salvRemarks => 'टिप्पणी';
+
+  @override
+  String get salvYardName => 'यार्ड';
+
+  @override
+  String get salvYardLocation => 'स्थान';
+
+  @override
+  String get salvParking => 'पार्किंग शुल्क';
+
+  @override
+  String get salvContact => 'संपर्क';
+
+  @override
+  String get salvLossAccident => 'दुर्घटना';
+
+  @override
+  String get salvLossFlood => 'बाढ़';
+
+  @override
+  String get salvLossFire => 'आग';
+
+  @override
+  String get salvLossTheft => 'चोरी से बरामद';
+
+  @override
+  String get salvLossOther => 'अन्य';
+
+  @override
+  String get salvRcActive => 'सक्रिय';
+
+  @override
+  String get salvRcCancelled => 'रद्द';
+
+  @override
+  String get salvRcToBeCancelled => 'रद्द होना है';
+
+  @override
+  String get salvStartPriceLabel => 'शुरुआती कीमत';
+
+  @override
+  String get salvHighestBidLabel => 'सबसे ऊंची बोली';
+
+  @override
+  String get salvYourBidLabel => 'आपकी बोली';
+
+  @override
+  String salvBidsUsed(int used, int max) {
+    return 'उपयोग की गई बोलियां $used/$max';
+  }
+
+  @override
+  String get salvWatch => 'देखें';
+
+  @override
+  String get salvWatching => 'देख रहे हैं';
+
+  @override
+  String get salvAutoBid => 'ऑटो-बोली';
+
+  @override
+  String get salvBiddingClosed => 'बोली बंद है';
+
+  @override
+  String get salvNoBidsLeft => 'इस वाहन पर कोई बोली नहीं बची';
+
+  @override
+  String salvPlaceBidFrom(String amount) {
+    return 'बोली लगाएं · $amount से';
+  }
+
+  @override
+  String get salvPlaceBid => 'बोली लगाएं';
+
+  @override
+  String salvMinNextBid(String amount) {
+    return 'न्यूनतम बोली $amount';
+  }
+
+  @override
+  String salvBidAtLeast(String amount) {
+    return 'कम से कम $amount की बोली लगाएं';
+  }
+
+  @override
+  String get salvBidNote =>
+      'राशि आपकी बोली सीमा से रोकी जाती है (वही जो लाइव नीलामी में है)। बोली बढ़ाने पर केवल अंतर रोका जाता है।';
+
+  @override
+  String get salvConfirmBid => 'बोली की पुष्टि करें';
+
+  @override
+  String get salvAuctionExtended => 'नीलामी 2 मिनट बढ़ा दी गई।';
+
+  @override
+  String get salvIncreaseBidLimit => 'बोली सीमा बढ़ाएं';
+
+  @override
+  String get salvStatusInProgress => 'प्रगति में';
+
+  @override
+  String get salvStatusWon => 'जीते';
+
+  @override
+  String get salvStatusWonPayPending => 'जीते · भुगतान बाकी';
+
+  @override
+  String get salvStatusRejected => 'स्वीकृत नहीं';
+
+  @override
+  String get salvStatusBackedOut => 'वापस लिया गया';
+
+  @override
+  String get salvWinningLetter => 'विजेता पत्र';
+
+  @override
+  String addonOnlyTitle(String plan) {
+    return 'आपके पास पहले से $plan है';
+  }
+
+  @override
+  String addonOnlySubtitle(String date) {
+    return 'सिर्फ ऐड-ऑन का भुगतान करें। ये अभी खुलेंगे और $date तक चलेंगे, जब आपका प्लान खत्म होगा।';
+  }
+
+  @override
+  String addonOnlyRenewInstead(String plan) {
+    return 'इसके बजाय $plan रिन्यू करें';
+  }
+
+  @override
+  String addonStateActiveUntil(String date) {
+    return '$date तक सक्रिय';
+  }
+
+  @override
+  String get addonStateCovered => 'दूसरे प्लान से खुला है';
+
+  @override
+  String get addonStatePending => 'भुगतान की पुष्टि हो रही है';
+
+  @override
+  String get addonStateNotOffered => 'इस प्लान पर उपलब्ध नहीं';
+
+  @override
+  String get addonsOnPlan => 'ऐड-ऑन';
+
+  @override
+  String get addonsBuy => 'ऐड-ऑन खरीदें';
+
+  @override
+  String addonQueuedNote(String date) {
+    return 'आपका मौजूदा प्लान $date तक चलेगा; यह उसके बाद शुरू होगा। चुने गए ऐड-ऑन आज ही खुलेंगे।';
+  }
+
+  @override
+  String get addonsAddedCount => 'ऐड-ऑन आपके प्लान में जोड़े गए';
+
+  @override
+  String addonAddBothFor(String price) {
+    return 'दोनों $price में जोड़ें';
+  }
+
+  @override
+  String addonBothHint(String other) {
+    return 'आपका प्लान $other भी देता है।';
+  }
+
+  @override
+  String get vrGetRcDetails => 'RC विवरण पाएं';
+
+  @override
+  String get vrBoxSubtitle => 'RC · चालान · मूल्यांकन';
+
+  @override
+  String get vrSheetTitle => 'रिपोर्ट चुनें';
+
+  @override
+  String get vrRcTitle => 'RC विवरण';
+
+  @override
+  String get vrChallanTitle => 'चालान विवरण';
+
+  @override
+  String get vrValuationTitle => 'वाहन मूल्यांकन';
+
+  @override
+  String get vrRcDesc => 'मालिक, मॉडल, बीमा, फिटनेस, RTO';
+
+  @override
+  String get vrChallanDesc => 'बकाया और भुगतान किए गए ट्रैफ़िक चालान';
+
+  @override
+  String get vrValuationDesc => 'आज का अनुमानित बाज़ार मूल्य';
+
+  @override
+  String vrAccessFor(int days) {
+    return 'खरीदी गई रिपोर्ट $days दिनों तक देख सकते हैं।';
+  }
+
+  @override
+  String get vrTotal => 'कुल';
+
+  @override
+  String get vrSelectReport => 'रिपोर्ट चुनें';
+
+  @override
+  String vrPayAmount(String amount) {
+    return '₹$amount भुगतान करें';
+  }
+
+  @override
+  String get vrViewReport => 'देखें';
+
+  @override
+  String get vrNotAvailable => 'उपलब्ध नहीं';
+
+  @override
+  String get vrInvalidNumber => 'सही वाहन नंबर डालें, जैसे MH12AB1234';
+
+  @override
+  String get vrPaymentFailed =>
+      'भुगतान विफल रहा। यदि पैसा कटा है तो वापस कर दिया जाएगा।';
+
+  @override
+  String get vrPaymentPending =>
+      'भुगतान मिल गया। आपकी रिपोर्ट खुल रही है, एक मिनट बाद फिर कोशिश करें।';
+
+  @override
+  String get vrSomethingWrong => 'कुछ गलत हो गया। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get vrReportTitle => 'वाहन रिपोर्ट';
+
+  @override
+  String get vrUnavailable =>
+      'अभी यह रिपोर्ट नहीं मिल सकी। थोड़ी देर बाद कोशिश करें।';
+
+  @override
+  String vrNotFound(String report) {
+    return 'इस वाहन के लिए कोई $report नहीं मिला।';
+  }
+
+  @override
+  String vrUpdatedOn(String date) {
+    return '$date को अपडेट किया गया';
+  }
+
+  @override
+  String vrUpdatedOnStale(String date) {
+    return 'अंतिम अपडेट $date (नया डेटा नहीं मिल सका)';
+  }
+
+  @override
+  String get vrOwnerSection => 'मालिक';
+
+  @override
+  String get vrVehicleSection => 'वाहन';
+
+  @override
+  String get vrRegistrationSection => 'पंजीकरण और बीमा';
+
+  @override
+  String get vrOtherSection => 'अन्य विवरण';
+
+  @override
+  String get vrNoPendingChallans => 'कोई बकाया चालान नहीं';
+
+  @override
+  String vrPendingChallans(int count) {
+    return '$count बकाया चालान';
+  }
+
+  @override
+  String vrPendingAmount(String amount) {
+    return '₹$amount बकाया';
+  }
+
+  @override
+  String vrTotalChallans(int count) {
+    return 'रिकॉर्ड में $count चालान';
+  }
+
+  @override
+  String get vrNoChallans => 'इस वाहन पर कोई चालान नहीं मिला।';
+
+  @override
+  String get vrPending => 'बकाया';
+
+  @override
+  String get vrCourtChallan => 'कोर्ट चालान';
+
+  @override
+  String get vrEstimatedValue => 'अनुमानित बाज़ार मूल्य';
+
+  @override
+  String vrValueRange(String low, String high) {
+    return 'सीमा ₹$low – ₹$high';
+  }
+
+  @override
+  String vrConfidence(String percent) {
+    return 'विश्वसनीयता $percent%';
+  }
+
+  @override
+  String get vrValuationDisclaimer =>
+      'यह वाहन की उम्र, मॉडल और उपयोग से निकाला गया अनुमान है, पक्की कीमत नहीं।';
+
+  @override
+  String get vrKeyFactors => 'मुख्य कारक';
+
+  @override
+  String get vrAssumptions => 'अनुमान';
+
+  @override
+  String get vrEnterNumberHint => 'वाहन का पंजीकरण नंबर डालें';
+
+  @override
+  String get vrContinue => 'आगे बढ़ें';
+
+  @override
+  String get vrCheckChallan => 'चालान जांचें';
+
+  @override
+  String get vrCheckVehicle => 'वाहन जांचें';
+
+  @override
+  String get vrMyReportsTitle => 'वाहन RC';
+
+  @override
+  String get vrMyReportsSubtitle => 'आपकी RC, चालान और मूल्यांकन रिपोर्ट';
+
+  @override
+  String get vrNoReportsYet => 'अभी कोई रिपोर्ट नहीं';
+
+  @override
+  String get vrNoReportsHint =>
+      'किसी भी वाहन का RC, चालान या मूल्य जांचें। आपकी रिपोर्ट यहां दिखेंगी।';
+
+  @override
+  String get vrBuyMore => 'और पाएं';
+
+  @override
+  String get vrAllReports => 'सभी रिपोर्ट';
+
+  @override
+  String get vrFree => 'मुफ़्त';
+
+  @override
+  String vrValidTill(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String get vrExpired => 'समाप्त';
+
+  @override
+  String get vrfOwnerName => 'मालिक का नाम';
+
+  @override
+  String get vrfFatherName => 'पिता का नाम';
+
+  @override
+  String get vrfPresentAddress => 'वर्तमान पता';
+
+  @override
+  String get vrfPermanentAddress => 'स्थायी पता';
+
+  @override
+  String get vrfRegistrationNumber => 'पंजीकरण नंबर';
+
+  @override
+  String get vrfMaker => 'निर्माता';
+
+  @override
+  String get vrfModel => 'मॉडल';
+
+  @override
+  String get vrfVehicleClass => 'वाहन श्रेणी';
+
+  @override
+  String get vrfVehicleCategory => 'वर्ग';
+
+  @override
+  String get vrfBodyType => 'बॉडी प्रकार';
+
+  @override
+  String get vrfColor => 'रंग';
+
+  @override
+  String get vrfFuelType => 'ईंधन';
+
+  @override
+  String get vrfCubicCapacity => 'इंजन cc';
+
+  @override
+  String get vrfSeatingCapacity => 'सीटें';
+
+  @override
+  String get vrfGrossWeight => 'कुल वज़न (kg)';
+
+  @override
+  String get vrfChassisNumber => 'चेसिस नंबर';
+
+  @override
+  String get vrfEngineNumber => 'इंजन नंबर';
+
+  @override
+  String get vrfManufactured => 'निर्माण';
+
+  @override
+  String get vrfRegistrationDate => 'पंजीकरण तिथि';
+
+  @override
+  String get vrfRegisteredAt => 'RTO';
+
+  @override
+  String get vrfRcStatus => 'RC स्थिति';
+
+  @override
+  String get vrfBlacklistStatus => 'ब्लैकलिस्ट स्थिति';
+
+  @override
+  String get vrfFinancier => 'फाइनेंसर';
+
+  @override
+  String get vrfInsuranceCompany => 'बीमा कंपनी';
+
+  @override
+  String get vrfInsurancePolicy => 'पॉलिसी नंबर';
+
+  @override
+  String get vrfInsuranceUpto => 'बीमा वैधता';
+
+  @override
+  String get vrfFitnessUpto => 'फिटनेस वैधता';
+
+  @override
+  String get vrfChallanNumber => 'चालान नंबर';
+
+  @override
+  String get vrfChallanDate => 'तारीख';
+
+  @override
+  String get vrfChallanPlace => 'स्थान';
+
+  @override
+  String get vrfOffence => 'अपराध';
+
+  @override
+  String get vrfState => 'राज्य';
+
+  @override
+  String get vrfAccusedName => 'नाम';
+
+  @override
+  String get vrfCourtName => 'कोर्ट';
+
+  @override
+  String get vrfOwnerCount => 'अब तक के मालिक';
+
+  @override
+  String get vrfRegistrationYear => 'पंजीकरण वर्ष';
+
+  @override
+  String get vrfAgeYears => 'उम्र (वर्ष)';
+
+  @override
+  String get vrfOriginalPrice => 'मूल एक्स-शोरूम कीमत';
+
+  @override
+  String get vrfDepreciation => 'मूल्यह्रास';
+
+  @override
+  String get auctionUnlockTitle => 'ऑक्शन ज़ोन अनलॉक करें';
+
+  @override
+  String get auctionUnlockSubtitle =>
+      'एक प्लान चुनें। हर प्लान में लाइव बिडिंग खुलती है; जहाँ प्लान में मिले, अप्रूव्ड वाहन या इंश्योरेंस साल्वेज जोड़ें।';
+
+  @override
+  String get auctionUnlockNoPlans =>
+      'अभी कोई ऑक्शन प्लान उपलब्ध नहीं है। कृपया बाद में प्रयास करें।';
+
+  @override
+  String get addonNotOnPlan => 'इस प्लान में नहीं';
 }

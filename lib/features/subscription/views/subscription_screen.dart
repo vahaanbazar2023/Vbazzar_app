@@ -1,3 +1,6 @@
+import '../services/plan_addon_gate.dart';
+import 'plan_addon_sheet.dart';
+import 'running_plan_addon_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -102,7 +105,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             return const _AuctionEntrySkeleton();
           }
           return _PlanListSkeleton(
-            deposit: widget.subscriptionSource ==
+            deposit:
+                widget.subscriptionSource ==
                 SubscriptionTypeCode.auctionDeposit,
           );
         }
@@ -178,10 +182,49 @@ mixin _PlanPayment<T extends StatefulWidget> on State<T> {
         duration: const Duration(seconds: 2),
       );
     };
+    // Auction access plan with add-ons on offer: let the user tick Approved Vehicles / Salvage Auction first.
+    var addons = const <String>[];
+    var amount = plan.price;
+    if (source == SubscriptionTypeCode.auction && plan.paidAddons.isNotEmpty) {
+      final args = Get.arguments is Map ? Get.arguments as Map : const {};
+      final preselect = args['preselect_addons'] is Iterable
+          ? (args['preselect_addons'] as Iterable).map((e) => '$e').toList()
+          : const <String>[];
+      final mine = await fetchMyPlanAddons();
+      // Already running this plan with add-ons left to buy: sell just the add-ons (or renew, if they want that).
+      final running = mine?.runningCopyWithAddons(plan.planCode);
+      if (running != null) {
+        final choice = await showRunningPlanAddonSheet(
+          running,
+          preselect: preselect,
+          offerRenew: true,
+        );
+        if (choice == null) return; // closed
+        if (!choice.renew) {
+          if (await buyAddonsOnPlan(running, choice.addons)) {
+            _navigateAfterPayment(source);
+          }
+          return;
+        }
+      }
+      final picked = await showPlanAddonSheet(
+        plan,
+        preselect: preselect,
+        queuedAfter: mine?.runningUntil,
+      );
+      if (picked == null) return; // closed without paying
+      addons = picked;
+      amount =
+          plan.price +
+          plan.paidAddons
+              .where((a) => picked.contains(a.addonCode))
+              .fold<double>(0, (s, a) => s + a.price);
+    }
     await pc.initiatePayment(
       userId: userId,
       planCode: plan.planCode,
-      forPayment: plan.price,
+      forPayment: amount,
+      addons: addons.isEmpty ? null : addons,
     );
   }
 
@@ -288,8 +331,10 @@ mixin _PlanPayment<T extends StatefulWidget> on State<T> {
   }
 }
 
-class _SubscriptionPlanBodyState extends State<SubscriptionPlanBody> with _PlanPayment<SubscriptionPlanBody> {
-  void _onProceed() => payForPlan(widget.controller.selectedPlan, widget.subscriptionSource);
+class _SubscriptionPlanBodyState extends State<SubscriptionPlanBody>
+    with _PlanPayment<SubscriptionPlanBody> {
+  void _onProceed() =>
+      payForPlan(widget.controller.selectedPlan, widget.subscriptionSource);
 
   @override
   Widget build(BuildContext context) {
@@ -304,7 +349,8 @@ class _SubscriptionPlanBodyState extends State<SubscriptionPlanBody> with _PlanP
               itemBuilder: (_, i) => Padding(
                 padding: EdgeInsets.only(bottom: 8.h),
                 child: Obx(
-                  () => widget.subscriptionSource ==
+                  () =>
+                      widget.subscriptionSource ==
                           SubscriptionTypeCode.auctionDeposit
                       ? _DepositPlanCard(
                           plan: widget.controller.plans[i],
@@ -351,14 +397,16 @@ class _SubscriptionPlanBodyState extends State<SubscriptionPlanBody> with _PlanP
                 if (isDeposit) ...[
                   SizedBox(height: 8.h),
                   Text.rich(
-                    TextSpan(children: [
-                      TextSpan(text: '${context.l10n.auctionDepFootnote} '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.baseline,
-                        baseline: TextBaseline.alphabetic,
-                        child: TermsAndConditionsLink(fontSize: 11.sp),
-                      ),
-                    ]),
+                    TextSpan(
+                      children: [
+                        TextSpan(text: '${context.l10n.auctionDepFootnote} '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.baseline,
+                          baseline: TextBaseline.alphabetic,
+                          child: TermsAndConditionsLink(fontSize: 11.sp),
+                        ),
+                      ],
+                    ),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: 'Montserrat',
@@ -488,7 +536,11 @@ class _PlanCard extends StatelessWidget {
   // Validity sits under the plan name, so the chips show support / safety / benefit instead of repeating it.
   @override
   Widget build(BuildContext context) {
-    const chipDivider = VerticalDivider(width: 1, thickness: 1, color: Color(0xFFF0F0F0));
+    const chipDivider = VerticalDivider(
+      width: 1,
+      thickness: 1,
+      color: Color(0xFFF0F0F0),
+    );
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -510,7 +562,12 @@ class _PlanCard extends StatelessWidget {
           children: [
             Padding(
               // Room for the MOST POPULAR ribbon so it never covers the plan name.
-              padding: EdgeInsets.fromLTRB(10.w, isMostPopular ? 20.h : 8.h, 10.w, 6.h),
+              padding: EdgeInsets.fromLTRB(
+                10.w,
+                isMostPopular ? 20.h : 8.h,
+                10.w,
+                6.h,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -518,7 +575,12 @@ class _PlanCard extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Image.asset(_tierAsset, width: 38.r, height: 38.r, fit: BoxFit.contain),
+                      Image.asset(
+                        _tierAsset,
+                        width: 38.r,
+                        height: 38.r,
+                        fit: BoxFit.contain,
+                      ),
                       SizedBox(width: 10.w),
                       Expanded(
                         child: Column(
@@ -584,12 +646,24 @@ class _PlanCard extends StatelessWidget {
                         width: 20.r,
                         height: 20.r,
                         decoration: isSelected
-                            ? const BoxDecoration(shape: BoxShape.circle, color: AppColors.primary)
+                            ? const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppColors.primary,
+                              )
                             : BoxDecoration(
                                 shape: BoxShape.circle,
-                                border: Border.all(color: AppColors.grey300, width: 1.5),
+                                border: Border.all(
+                                  color: AppColors.grey300,
+                                  width: 1.5,
+                                ),
                               ),
-                        child: isSelected ? Icon(Icons.check_rounded, color: Colors.white, size: 13.r) : null,
+                        child: isSelected
+                            ? Icon(
+                                Icons.check_rounded,
+                                color: Colors.white,
+                                size: 13.r,
+                              )
+                            : null,
                       ),
                     ],
                   ),
@@ -605,7 +679,9 @@ class _PlanCard extends StatelessWidget {
                               ? _FeatureChip(
                                   icon: AppAssets.bidPng,
                                   iconUrl: plan.iconUrlBenefit,
-                                  label: plan.benefitLabel ?? context.l10n.profSubBidLimit,
+                                  label:
+                                      plan.benefitLabel ??
+                                      context.l10n.profSubBidLimit,
                                   value: plan.metricLabel,
                                 )
                               : _FeatureChip(
@@ -651,7 +727,10 @@ class _PlanCard extends StatelessWidget {
                 top: 0,
                 left: 0,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 3.h,
+                  ),
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       colors: [Color(0xFFE6A817), Color(0xFFB8730A)],
@@ -820,12 +899,16 @@ class _ErrorState extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// Vahaan Bazar's own accents for this flow: the maroon of the home tiles and the gold of the plan ribbons.
-const _maroon = AppColors.red;                     // #9E1F1C — home tile borders and labels
-const _cream = Color(0xFFFFF9EE);                  // gold plan card fill
-const _goldBorder = Color(0xFFD4A017);             // gold plan card border
-const _goldText = Color(0xFFFFD27A);               // amounts on the maroon band
-const _goldGradient = LinearGradient(colors: [Color(0xFFE6A817), Color(0xFFB8730A)]);
-const _maroonGradient = LinearGradient(colors: [AppColors.ctaGradientStart, AppColors.ctaGradientEnd]);
+const _maroon = AppColors.red; // #9E1F1C — home tile borders and labels
+const _cream = Color(0xFFFFF9EE); // gold plan card fill
+const _goldBorder = Color(0xFFD4A017); // gold plan card border
+const _goldText = Color(0xFFFFD27A); // amounts on the maroon band
+const _goldGradient = LinearGradient(
+  colors: [Color(0xFFE6A817), Color(0xFFB8730A)],
+);
+const _maroonGradient = LinearGradient(
+  colors: [AppColors.ctaGradientStart, AppColors.ctaGradientEnd],
+);
 
 /// "1,00,000" — Indian digit grouping.
 String _inr(num value) {
@@ -851,7 +934,8 @@ class AuctionEntryBody extends StatefulWidget {
 
 /// Step 1 of Auction Zone: choose the access pass or the refundable deposit. Step 2 is the usual plan list
 /// (same screen, same Pay flow) for the chosen type.
-class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<AuctionEntryBody> {
+class _AuctionEntryBodyState extends State<AuctionEntryBody>
+    with _PlanPayment<AuctionEntryBody> {
   static const _depositTag = SubscriptionTypeCode.auctionDeposit;
   late final SubscriptionController _deposit;
   final _accessKey = GlobalKey();
@@ -891,7 +975,12 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
       Future.delayed(const Duration(milliseconds: 230), () {
         final ctx = key.currentContext;
         if (ctx != null && ctx.mounted) {
-          Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 300), curve: Curves.easeOutCubic, alignment: 0.02);
+          Scrollable.ensureVisible(
+            ctx,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeOutCubic,
+            alignment: 0.02,
+          );
         }
       });
     });
@@ -922,9 +1011,16 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
           : access.map((p) => p.price).reduce((a, b) => a < b ? a : b);
       final longest = access.isEmpty
           ? null
-          : access.reduce((a, b) =>
-              (int.tryParse(a.planMetricValue) ?? 0) >= (int.tryParse(b.planMetricValue) ?? 0) ? a : b);
-      final depositFrom = deposits.map((p) => p.price).reduce((a, b) => a < b ? a : b);
+          : access.reduce(
+              (a, b) =>
+                  (int.tryParse(a.planMetricValue) ?? 0) >=
+                      (int.tryParse(b.planMetricValue) ?? 0)
+                  ? a
+                  : b,
+            );
+      final depositFrom = deposits
+          .map((p) => p.price)
+          .reduce((a, b) => a < b ? a : b);
       final topLimit = deposits
           .map((p) => num.tryParse(p.planMetricValue) ?? 0)
           .reduce((a, b) => a > b ? a : b);
@@ -934,7 +1030,12 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
         children: [
           Expanded(
             child: ListView(
-              padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, open == null ? 120.h : 16.h),
+              padding: EdgeInsets.fromLTRB(
+                16.w,
+                16.h,
+                16.w,
+                open == null ? 120.h : 16.h,
+              ),
               children: [
                 const _EntryHero(),
                 SizedBox(height: 14.h),
@@ -945,8 +1046,16 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
                     title: context.l10n.auctionDepTabAccess,
                     price: context.l10n.auctionDepFrom(_inr(accessFrom!)),
                     facts: [
-                      (AppAssets.calendarPng, context.l10n.profSubValidityLabel, longest!.metricLabel),
-                      (AppAssets.bidPng, context.l10n.auctionDepBidLimit, context.l10n.auctionDepSeparately),
+                      (
+                        AppAssets.calendarPng,
+                        context.l10n.profSubValidityLabel,
+                        longest!.metricLabel,
+                      ),
+                      (
+                        AppAssets.bidPng,
+                        context.l10n.auctionDepBidLimit,
+                        context.l10n.auctionDepSeparately,
+                      ),
                     ],
                     expanded: open == SubscriptionTypeCode.auction,
                     onTap: () => _toggle(SubscriptionTypeCode.auction),
@@ -966,8 +1075,16 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
                   limitLabel: context.l10n.auctionDepBidLimit,
                   limitValue: '₹${_inr(topLimit)}',
                   facts: [
-                    (AppAssets.auction, context.l10n.auctionDepAccess, context.l10n.auctionDepUntilRefund),
-                    (AppAssets.subIconShield2, context.l10n.auctionDepRefund, context.l10n.auctionDepRefundTerms),
+                    (
+                      AppAssets.auction,
+                      context.l10n.auctionDepAccess,
+                      context.l10n.auctionDepUntilRefund,
+                    ),
+                    (
+                      AppAssets.subIconShield2,
+                      context.l10n.auctionDepRefund,
+                      context.l10n.auctionDepRefundTerms,
+                    ),
                   ],
                   expanded: open == _depositTag,
                   onTap: () => _toggle(_depositTag),
@@ -975,15 +1092,22 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
                 ),
                 SizedBox(height: 10.h),
                 Text.rich(
-                  TextSpan(children: [
-                    TextSpan(text: '${context.l10n.auctionDepTerms} '),
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.baseline,
-                      baseline: TextBaseline.alphabetic,
-                      child: TermsAndConditionsLink(fontSize: 11.sp),
-                    ),
-                  ]),
-                  style: TextStyle(fontFamily: 'Montserrat', fontSize: 11.sp, height: 1.4, color: AppColors.grey600),
+                  TextSpan(
+                    children: [
+                      TextSpan(text: '${context.l10n.auctionDepTerms} '),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.baseline,
+                        baseline: TextBaseline.alphabetic,
+                        child: TermsAndConditionsLink(fontSize: 11.sp),
+                      ),
+                    ],
+                  ),
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontSize: 11.sp,
+                    height: 1.4,
+                    color: AppColors.grey600,
+                  ),
                 ),
               ],
             ),
@@ -1000,7 +1124,11 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
                     decoration: BoxDecoration(
                       color: Colors.white,
                       boxShadow: [
-                        BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 12, offset: const Offset(0, -3)),
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.08),
+                          blurRadius: 12,
+                          offset: const Offset(0, -3),
+                        ),
                       ],
                     ),
                     child: Column(
@@ -1019,16 +1147,26 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody> with _PlanPayment<A
                         if (open == _depositTag) ...[
                           SizedBox(height: 6.h),
                           Text.rich(
-                            TextSpan(children: [
-                              TextSpan(text: '${context.l10n.auctionDepFootnote} '),
-                              WidgetSpan(
-                                alignment: PlaceholderAlignment.baseline,
-                                baseline: TextBaseline.alphabetic,
-                                child: TermsAndConditionsLink(fontSize: 10.5.sp),
-                              ),
-                            ]),
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '${context.l10n.auctionDepFootnote} ',
+                                ),
+                                WidgetSpan(
+                                  alignment: PlaceholderAlignment.baseline,
+                                  baseline: TextBaseline.alphabetic,
+                                  child: TermsAndConditionsLink(
+                                    fontSize: 10.5.sp,
+                                  ),
+                                ),
+                              ],
+                            ),
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontFamily: 'Montserrat', fontSize: 10.5.sp, color: AppColors.grey600),
+                            style: TextStyle(
+                              fontFamily: 'Montserrat',
+                              fontSize: 10.5.sp,
+                              color: AppColors.grey600,
+                            ),
                           ),
                         ],
                       ],
@@ -1070,12 +1208,16 @@ class _PlanChoices extends StatelessWidget {
           for (var i = 0; i < plans.length; i++) ...[
             if (i > 0) SizedBox(height: 8.h),
             _PlanRow(
-              artwork: deposit ? AppAssets.subIconWallet111 : _tier(plans[i].name),
+              artwork: deposit
+                  ? AppAssets.subIconWallet111
+                  : _tier(plans[i].name),
               name: plans[i].name,
               detail: deposit
                   ? '${context.l10n.auctionDepBidLimit} ₹${_inr(num.tryParse(plans[i].planMetricValue) ?? 0)}'
                   : plans[i].metricLabel,
-              badge: !deposit && i == 0 && plans.length > 1 ? context.l10n.profSubMostPopular : null,
+              badge: !deposit && i == 0 && plans.length > 1
+                  ? context.l10n.profSubMostPopular
+                  : null,
               price: '₹${_inr(plans[i].price)}',
               selected: picked == i,
               onTap: () {
@@ -1126,7 +1268,10 @@ class _PlanRow extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? _cream : Colors.white,
             borderRadius: BorderRadius.circular(14.r),
-            border: Border.all(color: selected ? _goldBorder : AppColors.grey200, width: selected ? 1.6 : 1),
+            border: Border.all(
+              color: selected ? _goldBorder : AppColors.grey200,
+              width: selected ? 1.6 : 1,
+            ),
           ),
           child: Row(
             children: [
@@ -1137,12 +1282,25 @@ class _PlanRow extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: selected ? AppColors.primary : Colors.transparent,
-                  border: selected ? null : Border.all(color: AppColors.grey300, width: 1.5),
+                  border: selected
+                      ? null
+                      : Border.all(color: AppColors.grey300, width: 1.5),
                 ),
-                child: selected ? const Icon(Icons.check_rounded, color: Colors.white, size: 14) : null,
+                child: selected
+                    ? const Icon(
+                        Icons.check_rounded,
+                        color: Colors.white,
+                        size: 14,
+                      )
+                    : null,
               ),
               SizedBox(width: 10.w),
-              Image.asset(artwork, width: 34.r, height: 34.r, fit: BoxFit.contain),
+              Image.asset(
+                artwork,
+                width: 34.r,
+                height: 34.r,
+                fit: BoxFit.contain,
+              ),
               SizedBox(width: 10.w),
               Expanded(
                 child: Column(
@@ -1166,8 +1324,14 @@ class _PlanRow extends StatelessWidget {
                         if (badge != null) ...[
                           SizedBox(width: 6.w),
                           Container(
-                            padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                            decoration: BoxDecoration(gradient: _goldGradient, borderRadius: BorderRadius.circular(6.r)),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 6.w,
+                              vertical: 2.h,
+                            ),
+                            decoration: BoxDecoration(
+                              gradient: _goldGradient,
+                              borderRadius: BorderRadius.circular(6.r),
+                            ),
                             child: Text(
                               badge!.toUpperCase(),
                               style: TextStyle(
@@ -1187,7 +1351,11 @@ class _PlanRow extends StatelessWidget {
                       detail,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontFamily: 'Montserrat', fontSize: 11.5.sp, color: AppColors.grey600),
+                      style: TextStyle(
+                        fontFamily: 'Montserrat',
+                        fontSize: 11.5.sp,
+                        color: AppColors.grey600,
+                      ),
                     ),
                   ],
                 ),
@@ -1195,7 +1363,12 @@ class _PlanRow extends StatelessWidget {
               SizedBox(width: 8.w),
               Text(
                 price,
-                style: TextStyle(fontFamily: 'Montserrat', fontSize: 16.sp, fontWeight: FontWeight.w700, color: _maroon),
+                style: TextStyle(
+                  fontFamily: 'Montserrat',
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w700,
+                  color: _maroon,
+                ),
               ),
             ],
           ),
@@ -1218,13 +1391,21 @@ class _EntryHero extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(AppAssets.liveBidding, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+            Image.asset(
+              AppAssets.liveBidding,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
-                  colors: [Color(0xF267100B), Color(0xD9A40301), Color(0x40BB2625)],
+                  colors: [
+                    Color(0xF267100B),
+                    Color(0xD9A40301),
+                    Color(0x40BB2625),
+                  ],
                   stops: [0, 0.55, 1],
                 ),
               ),
@@ -1233,7 +1414,11 @@ class _EntryHero extends StatelessWidget {
               right: -6.w,
               bottom: -4.h,
               height: 104.h,
-              child: Image.asset(AppAssets.auction, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+              child: Image.asset(
+                AppAssets.auction,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(14.w, 10.h, 112.w, 10.h),
@@ -1244,7 +1429,10 @@ class _EntryHero extends StatelessWidget {
                   Container(
                     width: 28.w,
                     height: 3.h,
-                    decoration: BoxDecoration(gradient: _goldGradient, borderRadius: BorderRadius.circular(2.r)),
+                    decoration: BoxDecoration(
+                      gradient: _goldGradient,
+                      borderRadius: BorderRadius.circular(2.r),
+                    ),
                   ),
                   SizedBox(height: 7.h),
                   Text(
@@ -1316,7 +1504,11 @@ class _EntryOptionCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
-          BoxShadow(color: _maroon.withValues(alpha: expanded ? 0.16 : 0.10), blurRadius: 16, offset: const Offset(0, 6)),
+          BoxShadow(
+            color: _maroon.withValues(alpha: expanded ? 0.16 : 0.10),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
         ],
       ),
       // The outline is painted over the contents, so the open plans area can't cover it at the rounded corners.
@@ -1340,7 +1532,12 @@ class _EntryOptionCard extends StatelessWidget {
                     onTap: onTap,
                     splashColor: _maroon.withValues(alpha: 0.06),
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(12.w, ribbon != null ? 20.h : 12.h, 12.w, 12.h),
+                      padding: EdgeInsets.fromLTRB(
+                        12.w,
+                        ribbon != null ? 20.h : 12.h,
+                        12.w,
+                        12.h,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -1353,9 +1550,14 @@ class _EntryOptionCard extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   color: _cream,
                                   borderRadius: BorderRadius.circular(16.r),
-                                  border: Border.all(color: _goldBorder.withValues(alpha: 0.35)),
+                                  border: Border.all(
+                                    color: _goldBorder.withValues(alpha: 0.35),
+                                  ),
                                 ),
-                                child: Image.asset(artwork, fit: BoxFit.contain),
+                                child: Image.asset(
+                                  artwork,
+                                  fit: BoxFit.contain,
+                                ),
                               ),
                               SizedBox(width: 12.w),
                               Expanded(
@@ -1397,13 +1599,23 @@ class _EntryOptionCard extends StatelessWidget {
                                   gradient: _maroonGradient,
                                   shape: BoxShape.circle,
                                   boxShadow: [
-                                    BoxShadow(color: AppColors.primaryDark.withValues(alpha: 0.25), blurRadius: 8, offset: const Offset(0, 3)),
+                                    BoxShadow(
+                                      color: AppColors.primaryDark.withValues(
+                                        alpha: 0.25,
+                                      ),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 3),
+                                    ),
                                   ],
                                 ),
                                 child: AnimatedRotation(
                                   turns: expanded ? 0.25 : 0,
                                   duration: const Duration(milliseconds: 200),
-                                  child: const Icon(Icons.arrow_forward_rounded, size: 20, color: Colors.white),
+                                  child: const Icon(
+                                    Icons.arrow_forward_rounded,
+                                    size: 20,
+                                    color: Colors.white,
+                                  ),
                                 ),
                               ),
                             ],
@@ -1411,11 +1623,22 @@ class _EntryOptionCard extends StatelessWidget {
                           if (limitValue != null) ...[
                             SizedBox(height: 10.h),
                             Container(
-                              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-                              decoration: BoxDecoration(gradient: _maroonGradient, borderRadius: BorderRadius.circular(12.r)),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 8.h,
+                              ),
+                              decoration: BoxDecoration(
+                                gradient: _maroonGradient,
+                                borderRadius: BorderRadius.circular(12.r),
+                              ),
                               child: Row(
                                 children: [
-                                  Image.asset(AppAssets.bidPng, width: 18.r, height: 18.r, color: Colors.white),
+                                  Image.asset(
+                                    AppAssets.bidPng,
+                                    width: 18.r,
+                                    height: 18.r,
+                                    color: Colors.white,
+                                  ),
                                   SizedBox(width: 8.w),
                                   Expanded(
                                     child: Text(
@@ -1425,7 +1648,9 @@ class _EntryOptionCard extends StatelessWidget {
                                       style: TextStyle(
                                         fontFamily: 'Montserrat',
                                         fontSize: 12.sp,
-                                        color: Colors.white.withValues(alpha: 0.85),
+                                        color: Colors.white.withValues(
+                                          alpha: 0.85,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -1455,7 +1680,11 @@ class _EntryOptionCard extends StatelessWidget {
                                       icon: facts[i].$1,
                                       label: facts[i].$2,
                                       value: facts[i].$3,
-                                      onTap: facts[i].$3 == context.l10n.auctionDepRefundTerms ? LegalLinks.openTerms : null,
+                                      onTap:
+                                          facts[i].$3 ==
+                                              context.l10n.auctionDepRefundTerms
+                                          ? LegalLinks.openTerms
+                                          : null,
                                     ),
                                   ),
                                 ],
@@ -1479,7 +1708,11 @@ class _EntryOptionCard extends StatelessWidget {
                         padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
                         decoration: BoxDecoration(
                           color: AppColors.grey50,
-                          border: Border(top: BorderSide(color: _maroon.withValues(alpha: 0.15))),
+                          border: Border(
+                            top: BorderSide(
+                              color: _maroon.withValues(alpha: 0.15),
+                            ),
+                          ),
                         ),
                         child: plans,
                       )
@@ -1495,7 +1728,10 @@ class _EntryOptionCard extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
                 decoration: BoxDecoration(
                   gradient: _goldGradient,
-                  borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12.r), topRight: Radius.circular(18.r)),
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(12.r),
+                    topRight: Radius.circular(18.r),
+                  ),
                 ),
                 child: Text(
                   ribbon!.toUpperCase(),
@@ -1520,9 +1756,15 @@ class _Fact extends StatelessWidget {
   final String icon;
   final String label;
   final String value;
+
   /// When set, the value is shown as a link (e.g. "As per T&C" opens the website terms).
   final VoidCallback? onTap;
-  const _Fact({required this.icon, required this.label, required this.value, this.onTap});
+  const _Fact({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1546,7 +1788,11 @@ class _Fact extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontFamily: 'Montserrat', fontSize: 10.sp, color: AppColors.grey600),
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontSize: 10.sp,
+                    color: AppColors.grey600,
+                  ),
                 ),
                 Text(
                   value,
@@ -1556,7 +1802,9 @@ class _Fact extends StatelessWidget {
                     fontFamily: 'Montserrat',
                     fontSize: 11.5.sp,
                     fontWeight: FontWeight.w700,
-                    color: onTap != null ? AppColors.primary : AppColors.grey900,
+                    color: onTap != null
+                        ? AppColors.primary
+                        : AppColors.grey900,
                     decoration: onTap != null ? TextDecoration.underline : null,
                     decorationColor: AppColors.primary,
                   ),
@@ -1568,7 +1816,11 @@ class _Fact extends StatelessWidget {
       ),
     );
     if (onTap == null) return fact;
-    return GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: fact);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: fact,
+    );
   }
 }
 
@@ -1599,22 +1851,39 @@ class _DepositPlanCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: isSelected ? _cream : Colors.white,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: isSelected ? _goldBorder : AppColors.grey200, width: isSelected ? 2 : 1),
+            border: Border.all(
+              color: isSelected ? _goldBorder : AppColors.grey200,
+              width: isSelected ? 2 : 1,
+            ),
             boxShadow: [
-              BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 10, offset: const Offset(0, 3)),
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.06),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
+              ),
             ],
           ),
           clipBehavior: Clip.antiAlias,
           child: Stack(
             children: [
               Padding(
-                padding: EdgeInsets.fromLTRB(12.w, isFirst ? 24.h : 12.h, 12.w, 12.h),
+                padding: EdgeInsets.fromLTRB(
+                  12.w,
+                  isFirst ? 24.h : 12.h,
+                  12.w,
+                  12.h,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Image.asset(AppAssets.subIconWallet111, width: 52.r, height: 52.r, fit: BoxFit.contain),
+                        Image.asset(
+                          AppAssets.subIconWallet111,
+                          width: 52.r,
+                          height: 52.r,
+                          fit: BoxFit.contain,
+                        ),
                         SizedBox(width: 12.w),
                         Expanded(
                           child: Column(
@@ -1634,7 +1903,11 @@ class _DepositPlanCard extends StatelessWidget {
                               SizedBox(height: 2.h),
                               Text(
                                 context.l10n.auctionDepDepositLabel,
-                                style: TextStyle(fontFamily: 'Montserrat', fontSize: 11.sp, color: AppColors.grey500),
+                                style: TextStyle(
+                                  fontFamily: 'Montserrat',
+                                  fontSize: 11.sp,
+                                  color: AppColors.grey500,
+                                ),
                               ),
                             ],
                           ),
@@ -1648,10 +1921,23 @@ class _DepositPlanCard extends StatelessWidget {
                               height: 24.r,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: isSelected ? AppColors.primary : Colors.transparent,
-                                border: isSelected ? null : Border.all(color: AppColors.grey300, width: 1.5),
+                                color: isSelected
+                                    ? AppColors.primary
+                                    : Colors.transparent,
+                                border: isSelected
+                                    ? null
+                                    : Border.all(
+                                        color: AppColors.grey300,
+                                        width: 1.5,
+                                      ),
                               ),
-                              child: isSelected ? Icon(Icons.check_rounded, color: Colors.white, size: 14.r) : null,
+                              child: isSelected
+                                  ? Icon(
+                                      Icons.check_rounded,
+                                      color: Colors.white,
+                                      size: 14.r,
+                                    )
+                                  : null,
                             ),
                             SizedBox(height: 6.h),
                             Text(
@@ -1670,11 +1956,22 @@ class _DepositPlanCard extends StatelessWidget {
                     SizedBox(height: 10.h),
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-                      decoration: BoxDecoration(gradient: _maroonGradient, borderRadius: BorderRadius.circular(12.r)),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 10.h,
+                      ),
+                      decoration: BoxDecoration(
+                        gradient: _maroonGradient,
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
                       child: Row(
                         children: [
-                          Image.asset(AppAssets.bidPng, width: 18.r, height: 18.r, color: Colors.white),
+                          Image.asset(
+                            AppAssets.bidPng,
+                            width: 18.r,
+                            height: 18.r,
+                            color: Colors.white,
+                          ),
                           SizedBox(width: 8.w),
                           Expanded(
                             child: Text(
@@ -1733,10 +2030,16 @@ class _DepositPlanCard extends StatelessWidget {
                   top: 0,
                   left: 0,
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 5.h,
+                    ),
                     decoration: BoxDecoration(
                       gradient: _goldGradient,
-                      borderRadius: BorderRadius.only(topLeft: Radius.circular(14.r), bottomRight: Radius.circular(10.r)),
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(14.r),
+                        bottomRight: Radius.circular(10.r),
+                      ),
                     ),
                     child: Text(
                       context.l10n.auctionDepRefundable.toUpperCase(),

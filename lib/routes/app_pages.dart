@@ -1,4 +1,8 @@
 import 'package:get/get.dart';
+import '../features/salvage_auction/views/salvage_auctions_screen.dart';
+import '../features/salvage_auction/views/salvage_my_bids_screen.dart';
+import '../features/salvage_auction/views/salvage_vehicle_detail_screen.dart';
+import '../features/salvage_auction/views/salvage_vehicles_screen.dart';
 import '../features/splash/views/splash_screen.dart';
 import '../features/splash/splash_binding.dart';
 import '../features/introduction/views/intro_screen.dart';
@@ -85,6 +89,7 @@ import '../features/partner/partner_binding.dart';
 import '../features/partner/views/partner_with_us_view.dart';
 import '../core/extensions/context_extensions.dart';
 import '../core/services/guest_session.dart';
+import '../features/vehicle_reports/views/my_vehicle_reports_view.dart';
 
 class AppPages {
   AppPages._();
@@ -247,6 +252,30 @@ class AppPages {
     GetPage(
       name: AppRoutes.vehicleDetail,
       page: () => const AuctionVehicleDetailScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.salvageAuctions,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const SalvageAuctionsScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.salvageVehicles,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const SalvageVehiclesScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.salvageVehicleDetail,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const SalvageVehicleDetailScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.salvageMyBids,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const SalvageMyBidsScreen(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
@@ -542,6 +571,12 @@ class AppPages {
       middlewares: [SignInRequiredMiddleware()],
       page: () => const PartnerWithUsView(),
       binding: PartnerBinding(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.myVehicleReports,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const MyVehicleReportsView(),
       transition: Transition.rightToLeft,
     ),
   ];

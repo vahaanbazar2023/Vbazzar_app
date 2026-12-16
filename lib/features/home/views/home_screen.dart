@@ -32,6 +32,8 @@ import '../data/models/dashboard_model.dart';
 import '../../categories/controllers/categories_controller.dart';
 import '../../categories/models/category_item.dart';
 import '../../../core/ads/ad_tap_actions.dart';
+import '../../vehicle_reports/models/vehicle_report_models.dart';
+import '../../vehicle_reports/widgets/vehicle_report_posters.dart';
 
 /// Gate for any auction navigation from the home screen.
 /// Checks SUBT001 — if not active, redirects to the subscription screen.
@@ -39,6 +41,11 @@ Future<void> _openAuction({
   Map<String, dynamic>? arguments,
   String route = AppRoutes.auctionListings,
 }) async {
+  // The Auction Zone itself always opens: without a plan its modules show locked and offer the plans there.
+  if (route == AppRoutes.auctionType) {
+    Get.toNamed(route, arguments: arguments);
+    return;
+  }
   final guard = SubscriptionGuardService.to;
   await guard.ensureLoaded(forceRefresh: false);
 
@@ -65,7 +72,7 @@ class HomeScreen extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: AppColors.white,
         body: SafeArea(
@@ -111,6 +118,9 @@ class HomeScreen extends GetView<HomeController> {
                     SizedBox(height: 24.h),
                     // ── Service Categories (static, 3-col) ───────
                     _HomeCategoriesGrid(),
+                    SizedBox(height: 24.h),
+                    // ── RC details poster ────────────────────────
+                    const VehicleReportPoster(type: VehicleReportType.rc),
                     SizedBox(height: 24.h),
                     // ── Ad after categories ───────────────────────
                     if (data.adAfter('live_auctions') != null) ...[
@@ -159,6 +169,9 @@ class HomeScreen extends GetView<HomeController> {
                     _SectionHeader(title: context.l10n.spareSupportNearYou),
                     SizedBox(height: 12.h),
                     _SpareSupportSection(),
+                    SizedBox(height: 28.h),
+                    // ── E-challan poster ─────────────────────────
+                    const VehicleReportPoster(type: VehicleReportType.challan),
                     SizedBox(height: 28.h),
                     // ── Mechanics Near You ───────────────────────
                     _SectionHeader(
@@ -332,7 +345,10 @@ class _HomeHeader extends StatelessWidget {
                   // Customer care / support icon
                   GestureDetector(
                     onTap: () async {
-                      final uri = Uri(scheme: 'tel', path: '+91${AppStrings.phoneNumber}');
+                      final uri = Uri(
+                        scheme: 'tel',
+                        path: '+91${AppStrings.phoneNumber}',
+                      );
                       if (await canLaunchUrl(uri)) launchUrl(uri);
                     },
                     child: Image.asset(
@@ -552,36 +568,36 @@ class _PromoPostCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: () => _openAuction(route: AppRoutes.auctionType),
       child: Container(
-      margin: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.12),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16.r),
-        child: Image.asset(
-          imagePath,
-          width: double.infinity,
-          height: 160.h,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Container(
-            color: AppColors.grey100,
-            child: Center(
-              child: Icon(
-                Icons.image_outlined,
-                size: 48.r,
-                color: AppColors.grey400,
+        margin: EdgeInsets.symmetric(horizontal: 16.w),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.12),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16.r),
+          child: Image.asset(
+            imagePath,
+            width: double.infinity,
+            height: 160.h,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(
+              color: AppColors.grey100,
+              child: Center(
+                child: Icon(
+                  Icons.image_outlined,
+                  size: 48.r,
+                  color: AppColors.grey400,
+                ),
               ),
             ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -863,7 +879,7 @@ class _MostBoughtCategoriesGrid extends StatelessWidget {
           crossAxisCount: 2,
           mainAxisSpacing: 12.h,
           crossAxisSpacing: 12.w,
-          childAspectRatio: 0.9,
+          childAspectRatio: 0.98,
         ),
         itemCount: items.length,
         itemBuilder: (_, i) => _CategoryCard(category: items[i]),
@@ -920,6 +936,8 @@ class _CategoryCard extends StatelessWidget {
                           height: double.infinity,
                           width: double.infinity,
                           fit: BoxFit.contain,
+                          // Vehicle sits on the bottom edge, right above its name.
+                          alignment: Alignment.bottomCenter,
                           errorBuilder: (_, __, ___) => _placeholder(),
                         )
                       : _placeholder(),
@@ -927,11 +945,10 @@ class _CategoryCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(12.w, 6.h, 8.w, 12.h),
+              padding: EdgeInsets.fromLTRB(12.w, 4.h, 8.w, 10.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 1.h),
                   Text(
                     category.categoryName,
                     maxLines: 1,
@@ -943,7 +960,7 @@ class _CategoryCard extends StatelessWidget {
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  SizedBox(height: 6.h),
+                  SizedBox(height: 4.h),
                   Row(
                     children: [
                       Expanded(
@@ -2006,13 +2023,13 @@ class _MarqueeRowState extends State<_MarqueeRow>
       child: SizedBox(
         height: 160.h,
         child: ListView.separated(
-        controller: _ctrl,
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: widget.items.length,
-        separatorBuilder: (_, __) => SizedBox(width: _gap.w),
-        itemBuilder: (_, i) => _MechanicCard(data: widget.items[i]),
+          controller: _ctrl,
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: widget.items.length,
+          separatorBuilder: (_, __) => SizedBox(width: _gap.w),
+          itemBuilder: (_, i) => _MechanicCard(data: widget.items[i]),
         ),
       ),
     );
@@ -2102,7 +2119,11 @@ class _DashboardShimmer extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(8.w, 0, 8.w, 8.h),
-            child: SkeletonBox(width: double.infinity, height: 24.h, radius: 12),
+            child: SkeletonBox(
+              width: double.infinity,
+              height: 24.h,
+              radius: 12,
+            ),
           ),
         ],
       ),
@@ -2220,7 +2241,9 @@ class _DashboardShimmer extends StatelessWidget {
                     children: [
                       SkeletonBox.circle(size: 40.r),
                       SizedBox(width: 10.w),
-                      const Expanded(child: SkeletonBox(height: 40, radius: 12)),
+                      const Expanded(
+                        child: SkeletonBox(height: 40, radius: 12),
+                      ),
                       SizedBox(width: 10.w),
                       SkeletonBox(width: 26.r, height: 26.r, radius: 6),
                       SizedBox(width: 10.w),

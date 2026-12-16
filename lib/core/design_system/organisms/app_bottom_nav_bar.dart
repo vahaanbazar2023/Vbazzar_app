@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../extensions/context_extensions.dart';
 
@@ -5,7 +8,7 @@ enum BottomNavTab { home, subscriptions, categories, rewards, settings }
 
 // ── Layout constants ──────────────────────────────────────────────────────────
 const int _kCount = 5;
-const double _kBarH = 64.0; // dark bar height
+const double _kBarH = 52.0; // dark bar height
 const double _kOverlap = 2.0; // vertical space reserved above bar for wave
 const double _kCircleSize = 40.0; // active red circle diameter
 const double _kWaveW = 100.0; // total horizontal span of the wave arch
@@ -20,22 +23,7 @@ const double _kPadH = 0.0; // no left/right padding — full screen width
 const double _kIconPad =
     16.0; // extra horizontal padding for icons inside the bar
 const double _kPadB = 2.0; // bottom padding
-
-/// How much of the iPhone home-indicator area (34pt) the bar is allowed to
-/// cover. The indicator line sits in the lowest ~13pt; the bar's labels end
-/// 20pt above its own bottom edge, so overlapping 16pt keeps them well clear.
-const double _kIosHomeIndicatorOverlap = 16.0;
-
-/// Space kept free below the bar for the system UI.
-///
-/// Android: the full inset (3-button nav or gesture handle must not cover the bar).
-/// iOS: the home indicator may sit over the dark bar, like a native tab bar, so only
-/// part of the inset is added: 64 + 18 = 82pt instead of 64 + 34 = 98pt on Face ID iPhones.
-double bottomNavSystemInset(BuildContext context) {
-  final inset = MediaQuery.paddingOf(context).bottom; // what SafeArea used
-  if (Theme.of(context).platform != TargetPlatform.iOS) return inset;
-  return (inset - _kIosHomeIndicatorOverlap).clamp(0.0, inset);
-}
+const double _kIosHomeGap = 14.0; // space kept under the bar for the iPhone home line
 
 class AppBottomNavBar extends StatefulWidget {
   final BottomNavTab currentTab;
@@ -112,13 +100,21 @@ class _AppBottomNavBarState extends State<AppBottomNavBar>
     // circle top = overlap - lift - radius  →  46 - 18 - 24 = 4 px from widget top
     const circleTop = _kOverlap - _kCircleLift - _kCircleSize / 2;
 
-    // The bar keeps its fixed height above the system inset, so Android's
-    // navigation buttons / gesture handle sit below it instead of covering it.
-    // The bar colour fills that inset.
+    // The bar keeps its fixed height inside a SafeArea, so the system
+    // navigation buttons / gesture handle (3-button nav, edge-to-edge) sit
+    // below it instead of covering it. The bar colour fills that inset.
+    // On iPhone the home-indicator strip is 34 pt; keeping all of it empty
+    // makes the bar look tall, so the bar sits partly over it and only
+    // _kIosHomeGap stays clear for the home line. Android keeps the full inset
+    // so 3-button navigation never covers the tabs.
+    final inset = MediaQuery.viewPaddingOf(context).bottom;
+    final bottomGap = defaultTargetPlatform == TargetPlatform.iOS
+        ? math.min(inset, _kIosHomeGap)
+        : inset;
     return ColoredBox(
       color: const Color(0xFF1E1E1E),
       child: Padding(
-        padding: EdgeInsets.only(bottom: bottomNavSystemInset(context)),
+        padding: EdgeInsets.only(bottom: bottomGap),
         child: SizedBox(height: _kBarH, child: _buildBar(circleTop)),
       ),
     );
@@ -374,7 +370,7 @@ class _ActiveLabel extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomCenter,
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 20),
+        padding: const EdgeInsets.only(bottom: 12),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
@@ -413,8 +409,8 @@ class _InactiveIcon extends StatelessWidget {
     return Center(
       child: Image.asset(
         _icons[tab.index],
-        width: 28,
-        height: 28,
+        width: 26,
+        height: 26,
         color: Colors.white,
       ),
     );

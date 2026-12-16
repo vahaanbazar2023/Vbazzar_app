@@ -9,6 +9,7 @@ class AppRoutes {
   static const verifyOtp = '/verify-otp';
   static const completeProfile = '/complete-profile';
   static const home = '/home';
+
   /// Not a registered page: ads with this value switch the main shell to its Rewards tab (AdTapActions).
   static const rewards = '/rewards';
   static const profile = '/profile';
@@ -27,6 +28,10 @@ class AppRoutes {
   static const myWishlist = '/auction/my-wishlist';
   static const myWatchlist = '/auction/my-watchlist';
   static const myGatePasses = '/auction/my-gate-passes';
+  static const salvageAuctions = '/salvage';
+  static const salvageVehicles = '/salvage/vehicles';
+  static const salvageVehicleDetail = '/salvage/vehicle-detail';
+  static const salvageMyBids = '/salvage/my-bids';
   static const walletPayment = '/subscription/wallet-payment';
 
   // Buy & Sell
@@ -81,4 +86,5 @@ class AppRoutes {
 
   // Partner with us (Vendor / Mechanic / Spare Part Shop)
   static const partnerWithUs = '/partner-with-us';
+  static const myVehicleReports = '/my-vehicle-reports';
 }

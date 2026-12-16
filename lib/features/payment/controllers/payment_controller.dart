@@ -63,8 +63,10 @@ class PaymentController extends GetxController
     String? inspectionId,
     String? approvedVehicleId,
     String? purpose,
+    List<String>? addons,
   }) async {
-    if (!GuestSession.requireSignIn()) return false; // browsing as guest: ask to sign in
+    if (!GuestSession.requireSignIn())
+      return false; // browsing as guest: ask to sign in
     try {
       status.value = PaymentStatus.initiating;
       errorMessage.value = '';
@@ -79,74 +81,11 @@ class PaymentController extends GetxController
         inspectionId: inspectionId,
         approvedVehicleId: approvedVehicleId,
         purpose: purpose,
+        addons: addons,
       );
 
       final res = await _service.initiatePayment(req);
-
-      debugPrint('═══════════════════════════════════════════════════');
-      debugPrint('📥 Initiate Payment API Response:');
-      debugPrint('═══════════════════════════════════════════════════');
-      debugPrint('  Status: ${res.status}');
-      debugPrint('  Code: ${res.code}');
-      debugPrint('  Message: ${res.message}');
-      if (res.data != null) {
-        debugPrint('  TxnId: ${res.data!.txnId}');
-        debugPrint('  Merchant Key: ${res.data!.merchantKey}');
-        final formData = res.data!.payuFormData;
-        debugPrint('  ── PayU Form Data ──');
-        debugPrint('    key: ${formData.key}');
-        debugPrint('    txnId: ${formData.txnId}');
-        debugPrint('    amount: ${formData.amount}');
-        debugPrint('    productInfo: ${formData.productInfo}');
-        debugPrint('    firstname: ${formData.firstname}');
-        debugPrint('    email: ${formData.email}');
-        debugPrint('    phone: ${formData.phone}');
-        debugPrint('    surl: ${formData.surl}');
-        debugPrint('    furl: ${formData.furl}');
-        debugPrint('    hash: ${formData.hash}');
-        debugPrint('    udf1: ${formData.udf1}');
-        debugPrint('    udf2: ${formData.udf2}');
-        debugPrint('    udf3: ${formData.udf3}');
-        debugPrint('    udf4: ${formData.udf4}');
-        debugPrint('    udf5: ${formData.udf5}');
-      }
-      debugPrint('═══════════════════════════════════════════════════');
-
-      if (!res.isSuccess || res.data == null) {
-        status.value = PaymentStatus.failed;
-        errorMessage.value = res.message;
-        debugPrint('❌ Initiate Payment FAILED: ${res.message}');
-        onFailure?.call(res.message, null);
-        return false;
-      }
-
-      paymentData.value = res.data;
-
-      // Configure PayUConfig with API-returned credentials
-      PayUConfig.setMerchantKey(res.data!.merchantKey);
-
-      status.value = PaymentStatus.processing;
-
-      // Build PayU payment params using SDK constant keys (matching working code)
-      final payuParams = _buildPayUParams(res.data!);
-      final payuConfig = _buildPayUConfig();
-
-      debugPrint('═══════════════════════════════════════════════════');
-      debugPrint('📤 PayU Request Parameters:');
-      debugPrint('═══════════════════════════════════════════════════');
-      payuParams.forEach((key, value) {
-        debugPrint('  $key: $value');
-      });
-      debugPrint('═══════════════════════════════════════════════════');
-
-      _paymentCompleter = Completer<bool>();
-
-      await _checkoutPro.openCheckoutScreen(
-        payUPaymentParams: payuParams,
-        payUCheckoutProConfig: payuConfig,
-      );
-
-      return await _paymentCompleter!.future;
+      return await _checkout(res);
     } catch (e) {
       debugPrint('❌ PAYMENT ERROR: $e');
       status.value = PaymentStatus.failed;
@@ -154,6 +93,128 @@ class PaymentController extends GetxController
       onFailure?.call(e.toString(), null);
       return false;
     }
+  }
+
+  /// Buys add-ons (approved vehicles / salvage auction) on a running auction access plan, then opens PayU.
+  /// Returns true on success, false on failure/cancel.
+  Future<bool> buyPlanAddons({
+    required String userSubCode,
+    required List<String> addons,
+  }) async {
+    if (!GuestSession.requireSignIn()) return false;
+    try {
+      status.value = PaymentStatus.initiating;
+      errorMessage.value = '';
+      _planCode = 'ADDON';
+      final res = await _service.buyPlanAddons(
+        userSubCode: userSubCode,
+        addons: addons,
+      );
+      return await _checkout(res);
+    } catch (e) {
+      debugPrint('❌ ADD-ON PAYMENT ERROR: $e');
+      status.value = PaymentStatus.failed;
+      errorMessage.value = e.toString();
+      onFailure?.call(e.toString(), null);
+      return false;
+    }
+  }
+
+  /// Opens PayU for a payment the server has started; completes when PayU reports back.
+  Future<bool> _checkout(InitiatePaymentRes res) async {
+    debugPrint('═══════════════════════════════════════════════════');
+    debugPrint('📥 Initiate Payment API Response:');
+    debugPrint('═══════════════════════════════════════════════════');
+    debugPrint('  Status: ${res.status}');
+    debugPrint('  Code: ${res.code}');
+    debugPrint('  Message: ${res.message}');
+    if (res.data != null) {
+      debugPrint('  TxnId: ${res.data!.txnId}');
+      debugPrint('  Merchant Key: ${res.data!.merchantKey}');
+      final formData = res.data!.payuFormData;
+      debugPrint('  ── PayU Form Data ──');
+      debugPrint('    key: ${formData.key}');
+      debugPrint('    txnId: ${formData.txnId}');
+      debugPrint('    amount: ${formData.amount}');
+      debugPrint('    productInfo: ${formData.productInfo}');
+      debugPrint('    firstname: ${formData.firstname}');
+      debugPrint('    email: ${formData.email}');
+      debugPrint('    phone: ${formData.phone}');
+      debugPrint('    surl: ${formData.surl}');
+      debugPrint('    furl: ${formData.furl}');
+      debugPrint('    hash: ${formData.hash}');
+      debugPrint('    udf1: ${formData.udf1}');
+      debugPrint('    udf2: ${formData.udf2}');
+      debugPrint('    udf3: ${formData.udf3}');
+      debugPrint('    udf4: ${formData.udf4}');
+      debugPrint('    udf5: ${formData.udf5}');
+    }
+    debugPrint('═══════════════════════════════════════════════════');
+
+    if (!res.isSuccess || res.data == null) {
+      status.value = PaymentStatus.failed;
+      errorMessage.value = res.message;
+      debugPrint('❌ Initiate Payment FAILED: ${res.message}');
+      onFailure?.call(res.message, null);
+      return false;
+    }
+
+    return _openCheckout(res.data!);
+  }
+
+  /// Opens PayU checkout for a payment another backend endpoint already created
+  /// (e.g. `/api/v1/vehicle-lookup/purchase`, which returns the same
+  /// payment_id / txn_id / payu_form_data / merchant_key shape).
+  /// Success / failure are reported to `/api/v1/payments/*` as usual.
+  Future<bool> checkoutWithPaymentData(
+    PaymentData data, {
+    required String planCode,
+  }) async {
+    if (!GuestSession.requireSignIn()) return false;
+    try {
+      errorMessage.value = '';
+      _planCode = planCode;
+      return await _openCheckout(data);
+    } catch (e) {
+      debugPrint('❌ PAYMENT ERROR: $e');
+      status.value = PaymentStatus.failed;
+      errorMessage.value = e.toString();
+      onFailure?.call(e.toString(), null);
+      return false;
+    }
+  }
+
+  Future<bool> _openCheckout(PaymentData data) async {
+    paymentData.value = data;
+
+    // Configure PayUConfig with API-returned credentials (the add-on route sends the key only in the form)
+    final merchantKey = data.merchantKey.isNotEmpty
+        ? data.merchantKey
+        : data.payuFormData.key;
+    PayUConfig.setMerchantKey(merchantKey);
+
+    status.value = PaymentStatus.processing;
+
+    // Build PayU payment params using SDK constant keys (matching working code)
+    final payuParams = _buildPayUParams(data);
+    final payuConfig = _buildPayUConfig();
+
+    debugPrint('═══════════════════════════════════════════════════');
+    debugPrint('📤 PayU Request Parameters:');
+    debugPrint('═══════════════════════════════════════════════════');
+    payuParams.forEach((key, value) {
+      debugPrint('  $key: $value');
+    });
+    debugPrint('═══════════════════════════════════════════════════');
+
+    _paymentCompleter = Completer<bool>();
+
+    await _checkoutPro.openCheckoutScreen(
+      payUPaymentParams: payuParams,
+      payUCheckoutProConfig: payuConfig,
+    );
+
+    return await _paymentCompleter!.future;
   }
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -291,10 +352,15 @@ class PaymentController extends GetxController
     // Capped so a slow server never strands the user on the payment screen.
     await _service
         .reportPaymentSuccess(callback)
-        .timeout(const Duration(seconds: 15), onTimeout: () {
-          debugPrint('⚠️ /payments/success still pending after 15s; continuing');
-          return InitiatePaymentRes(status: 'pending', code: 0, message: '');
-        });
+        .timeout(
+          const Duration(seconds: 15),
+          onTimeout: () {
+            debugPrint(
+              '⚠️ /payments/success still pending after 15s; continuing',
+            );
+            return InitiatePaymentRes(status: 'pending', code: 0, message: '');
+          },
+        );
     final paid = paymentData.value;
     if (paid != null) {
       MetaEventsService.to.logPurchase(
