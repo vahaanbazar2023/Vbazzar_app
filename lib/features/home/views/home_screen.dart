@@ -871,7 +871,7 @@ class _MostBoughtCategoriesGrid extends StatelessWidget {
           crossAxisCount: 2,
           mainAxisSpacing: 12.h,
           crossAxisSpacing: 12.w,
-          childAspectRatio: 0.9,
+          childAspectRatio: 0.98,
         ),
         itemCount: items.length,
         itemBuilder: (_, i) => _CategoryCard(category: items[i]),
@@ -928,6 +928,8 @@ class _CategoryCard extends StatelessWidget {
                           height: double.infinity,
                           width: double.infinity,
                           fit: BoxFit.contain,
+                          // Vehicle sits on the bottom edge, right above its name.
+                          alignment: Alignment.bottomCenter,
                           errorBuilder: (_, __, ___) => _placeholder(),
                         )
                       : _placeholder(),
@@ -935,11 +937,10 @@ class _CategoryCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(12.w, 6.h, 8.w, 12.h),
+              padding: EdgeInsets.fromLTRB(12.w, 4.h, 8.w, 10.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 1.h),
                   Text(
                     category.categoryName,
                     maxLines: 1,
@@ -951,7 +952,7 @@ class _CategoryCard extends StatelessWidget {
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  SizedBox(height: 6.h),
+                  SizedBox(height: 4.h),
                   Row(
                     children: [
                       Expanded(
