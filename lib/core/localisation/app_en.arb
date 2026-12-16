@@ -1684,11 +1684,17 @@
   "coreNotifyAboutAuctions": "We'll notify you about auctions, bids and more.",
   "coreIntroWelcomeTitle": "Welcome to\nVAHAAN BAZAR",
   "coreIntroSlide1Title": "Your Vehicle Marketplace",
-  "@coreIntroSlide1Title": {"description": "Intro screen, slide 1 heading"},
+  "@coreIntroSlide1Title": {
+    "description": "Intro screen, slide 1 heading"
+  },
   "coreIntroSlide2Title": "List. Connect. Sell.",
-  "@coreIntroSlide2Title": {"description": "Intro screen, slide 2 heading"},
+  "@coreIntroSlide2Title": {
+    "description": "Intro screen, slide 2 heading"
+  },
   "coreIntroSlide3Title": "Bid Smart. Buy Better.",
-  "@coreIntroSlide3Title": {"description": "Intro screen, slide 3 heading"},
+  "@coreIntroSlide3Title": {
+    "description": "Intro screen, slide 3 heading"
+  },
   "coreIntroSlide1Desc": "Buy and sell vehicles in one place Across trucks, equipment, and more",
   "coreIntroSlide2Desc": "Create listings in minutes and connect with thousands of buyers instantly.",
   "coreIntroSlide3Desc": "Join live auctions and secure vehicles at competitive prices.",
@@ -2815,19 +2821,25 @@
   "revvotApprovedBody": "You can afford up to ₹{amount}.",
   "@revvotApprovedBody": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "revvotInterestRate": "Interest rate: {rate}% p.a.",
   "@revvotInterestRate": {
     "placeholders": {
-      "rate": { "type": "String" }
+      "rate": {
+        "type": "String"
+      }
     }
   },
   "revvotTenure": "Tenure: {months} months",
   "@revvotTenure": {
     "placeholders": {
-      "months": { "type": "String" }
+      "months": {
+        "type": "String"
+      }
     }
   },
   "revvotNotEligibleTitle": "Not eligible",
@@ -2839,7 +2851,9 @@
   "referralInvitedBy": "Invited by {name}",
   "@referralInvitedBy": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "referralInvalidCode": "This referral code is not valid",
@@ -2888,8 +2902,20 @@
   "auctionDepUpTo": "Bid limit up to ₹{amount}",
   "auctionDepBidSeparate": "Bid limit bought separately",
   "auctionDepSeePlans": "See plans",
-  "@auctionDepFrom": {"placeholders": {"amount": {"type": "String"}}},
-  "@auctionDepUpTo": {"placeholders": {"amount": {"type": "String"}}},
+  "@auctionDepFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@auctionDepUpTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "auctionDepRefund": "Refund",
   "auctionDepRefundTerms": "As per T&C",
   "auctionDepTerms": "*Refund is subject to Vahaan Bazar's terms & conditions.",
@@ -2907,18 +2933,48 @@
   "aucAutoBid": "Auto-bid",
   "aucAutoBidHint": "When someone outbids you, we place your next bid automatically.",
   "aucAutoBidOnStatus": "On · bid {count} of {max}",
-  "@aucAutoBidOnStatus": {"placeholders": {"count": {"type": "String"}, "max": {"type": "String"}}},
+  "@aucAutoBidOnStatus": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "aucAutoBidSwitchedOn": "Auto-bid switched on",
   "aucAutoBidSwitchedOff": "Auto-bid switched off",
   "aucAutoBidPlacedNow": "Auto-bid placed ₹{amount} for you",
-  "@aucAutoBidPlacedNow": {"placeholders": {"amount": {"type": "String"}}},
+  "@aucAutoBidPlacedNow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "aucAutoBidStoppedMaxBids": "Auto-bid stopped: all {max} bids used",
-  "@aucAutoBidStoppedMaxBids": {"placeholders": {"max": {"type": "String"}}},
+  "@aucAutoBidStoppedMaxBids": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "aucAutoBidStoppedLimit": "Auto-bid stopped: your bid limit is too low",
   "aucAutoBidFailed": "Couldn't update auto-bid",
   "aucAutoBidConfirmTitle": "Switch on auto-bid?",
   "aucAutoBidConfirmBody": "Each time someone outbids you, we place your next bid (current highest + ₹{step}) from your bid limit, until you have used {max} bids or your limit runs out. If you are not the highest bidder now, we bid right away. You get a notification for every auto-bid.",
-  "@aucAutoBidConfirmBody": {"placeholders": {"step": {"type": "String"}, "max": {"type": "String"}}},
+  "@aucAutoBidConfirmBody": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "aucAutoBidConfirmCta": "Switch on",
   "coreForceUpdateTitle": "Update required",
   "coreForceUpdateMessage": "A new version of Vahaan Bazar is available. Please update to keep using the app.",
@@ -2926,11 +2982,35 @@
   "aucAutoBidLimitLabel": "Auto-bid limit for this vehicle",
   "aucAutoBidNoLimit": "No limit",
   "aucAutoBidLimitHelper": "Leave empty to use your whole buying limit (₹{amount}).",
-  "@aucAutoBidLimitHelper": {"placeholders": {"amount": {"type": "String"}}},
+  "@aucAutoBidLimitHelper": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "aucAutoBidLimitMin": "Must be at least ₹{amount}",
-  "@aucAutoBidLimitMin": {"placeholders": {"amount": {"type": "String"}}},
+  "@aucAutoBidLimitMin": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "aucAutoBidOnStatusCapped": "On · bid {count} of {max} · up to ₹{amount}",
-  "@aucAutoBidOnStatusCapped": {"placeholders": {"count": {"type": "String"}, "max": {"type": "String"}, "amount": {"type": "String"}}},
+  "@aucAutoBidOnStatusCapped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "aucAutoBidEditLimit": "Edit limit",
   "aucAutoBidEditLimitTitle": "Auto-bid limit",
   "aucAutoBidLimitUpdated": "Auto-bid limit updated",
@@ -2993,7 +3073,17 @@
   "tourSkip": "Skip",
   "tourDone": "Got it",
   "tourStepOf": "{current} of {total}",
-  "@tourStepOf": {"description": "Home tour progress, e.g. 2 of 8", "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@tourStepOf": {
+    "description": "Home tour progress, e.g. 2 of 8",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tourReplayTitle": "App tour",
   "tourReplaySubtitle": "See the quick walkthrough again",
   "tourAucTypeLiveTitle": "Live auctions",
@@ -3207,33 +3297,102 @@
   "tourAucTypeSalvageTitle": "Insurance salvage",
   "tourAucTypeSalvageBody": "Bid on damaged vehicles from insurance claims. Opens with the salvage add-on on your auction plan.",
   "addonLockedTitle": "{module} is locked",
-  "@addonLockedTitle": {"placeholders": {"module": {"type": "String"}}},
+  "@addonLockedTitle": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
   "addonLockedPickPlan": "Choose an auction plan that includes {module} or offers it as an add-on.",
-  "@addonLockedPickPlan": {"placeholders": {"module": {"type": "String"}}},
+  "@addonLockedPickPlan": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
   "addonLockedBuyOnPlan": "Add {module} to your {plan} plan. It runs until {date}, when the plan ends.",
-  "@addonLockedBuyOnPlan": {"placeholders": {"module": {"type": "String"}, "plan": {"type": "String"}, "date": {"type": "String"}}},
+  "@addonLockedBuyOnPlan": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "addonLockedBuyOnPlanNoEnd": "Add {module} to your {plan} plan. It runs for as long as the plan does.",
-  "@addonLockedBuyOnPlanNoEnd": {"placeholders": {"module": {"type": "String"}, "plan": {"type": "String"}}},
+  "@addonLockedBuyOnPlanNoEnd": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
   "addonAddFor": "Add for {price}",
-  "@addonAddFor": {"placeholders": {"price": {"type": "String"}}},
+  "@addonAddFor": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "addonSeePlans": "See plans",
   "addonUnlock": "Unlock",
   "addonAdded": "{module} added to your plan",
-  "@addonAdded": {"placeholders": {"module": {"type": "String"}}},
+  "@addonAdded": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
   "addonPaymentPending": "Your payment for {module} is being confirmed. Please try again in a minute.",
-  "@addonPaymentPending": {"placeholders": {"module": {"type": "String"}}},
+  "@addonPaymentPending": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
   "addonPickPlanSubtitle": "Pick a plan with {module}",
-  "@addonPickPlanSubtitle": {"placeholders": {"module": {"type": "String"}}},
+  "@addonPickPlanSubtitle": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
   "addonSalvageUnavailable": "Salvage auctions are not available yet. Please update the app or try again later.",
   "addonSheetTitle": "Add more to your plan",
   "addonSheetSubtitle": "Tick the auctions you also want with this plan.",
   "addonIncluded": "Included",
   "addonAddModule": "Add {module}",
-  "@addonAddModule": {"placeholders": {"module": {"type": "String"}}},
+  "@addonAddModule": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
   "addonEndsWithPlan": "Add-ons end when the plan ends.",
   "addonTotal": "Total",
   "addonPay": "Pay {amount}",
-  "@addonPay": {"placeholders": {"amount": {"type": "String"}}},
+  "@addonPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salvTabLive": "Live",
   "salvTabUpcoming": "Upcoming",
   "salvTabClosingToday": "Closing today",
@@ -3247,24 +3406,66 @@
   "salvNoBids": "You haven't bid on a salvage vehicle yet.",
   "salvNoWins": "No salvage wins yet.",
   "salvVehicleCount": "{count} vehicles",
-  "@salvVehicleCount": {"placeholders": {"count": {"type": "int"}}},
+  "@salvVehicleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "salvStartsIn": "Starts in {time}",
-  "@salvStartsIn": {"placeholders": {"time": {"type": "String"}}},
+  "@salvStartsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "salvEndsIn": "Ends in {time}",
-  "@salvEndsIn": {"placeholders": {"time": {"type": "String"}}},
+  "@salvEndsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "salvEnded": "Ended",
   "salvSearchHint": "Search make, model, registration, claim no.",
   "salvBidLimit": "Bid limit: {amount}",
-  "@salvBidLimit": {"placeholders": {"amount": {"type": "String"}}},
+  "@salvBidLimit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salvYouAreHighest": "You're highest",
   "salvOutbid": "Outbid",
   "salvAutoBidOn": "Auto-bid on",
   "salvStartPrice": "Starts at {amount}",
-  "@salvStartPrice": {"placeholders": {"amount": {"type": "String"}}},
+  "@salvStartPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salvHighestBid": "Highest bid {amount}",
-  "@salvHighestBid": {"placeholders": {"amount": {"type": "String"}}},
+  "@salvHighestBid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salvYourBid": "Your bid {amount}",
-  "@salvYourBid": {"placeholders": {"amount": {"type": "String"}}},
+  "@salvYourBid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salvSalvageDetails": "Salvage details",
   "salvVehicleDetails": "Vehicle details",
   "salvYard": "Yard and inspection",
@@ -3299,19 +3500,46 @@
   "salvHighestBidLabel": "Highest bid",
   "salvYourBidLabel": "Your bid",
   "salvBidsUsed": "Bids used {used}/{max}",
-  "@salvBidsUsed": {"placeholders": {"used": {"type": "int"}, "max": {"type": "int"}}},
+  "@salvBidsUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "salvWatch": "Watch",
   "salvWatching": "Watching",
   "salvAutoBid": "Auto-bid",
   "salvBiddingClosed": "Bidding is closed",
   "salvNoBidsLeft": "No bids left on this vehicle",
   "salvPlaceBidFrom": "Place bid · from {amount}",
-  "@salvPlaceBidFrom": {"placeholders": {"amount": {"type": "String"}}},
+  "@salvPlaceBidFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salvPlaceBid": "Place bid",
   "salvMinNextBid": "Minimum bid {amount}",
-  "@salvMinNextBid": {"placeholders": {"amount": {"type": "String"}}},
+  "@salvMinNextBid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salvBidAtLeast": "Bid at least {amount}",
-  "@salvBidAtLeast": {"placeholders": {"amount": {"type": "String"}}},
+  "@salvBidAtLeast": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salvBidNote": "The amount is held from your bid limit (the same one live auctions use). Raising a bid holds only the difference.",
   "salvConfirmBid": "Confirm bid",
   "salvAuctionExtended": "The auction was extended by 2 minutes.",
@@ -3323,23 +3551,238 @@
   "salvStatusBackedOut": "Backed out",
   "salvWinningLetter": "Winning letter",
   "addonOnlyTitle": "You already have {plan}",
-  "@addonOnlyTitle": {"placeholders": {"plan": {"type": "String"}}},
+  "@addonOnlyTitle": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
   "addonOnlySubtitle": "Pay only for the add-ons. They open now and run until {date}, when your plan ends.",
-  "@addonOnlySubtitle": {"placeholders": {"date": {"type": "String"}}},
+  "@addonOnlySubtitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "addonOnlyRenewInstead": "Renew {plan} instead",
-  "@addonOnlyRenewInstead": {"placeholders": {"plan": {"type": "String"}}},
+  "@addonOnlyRenewInstead": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
   "addonStateActiveUntil": "Active until {date}",
-  "@addonStateActiveUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@addonStateActiveUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "addonStateCovered": "Open through another plan",
   "addonStatePending": "Payment being confirmed",
   "addonStateNotOffered": "Not offered on this plan",
   "addonsOnPlan": "Add-ons",
   "addonsBuy": "Buy add-ons",
   "addonQueuedNote": "Your current plan runs until {date}; this one starts after it. Add-ons you pick open today.",
-  "@addonQueuedNote": {"placeholders": {"date": {"type": "String"}}},
+  "@addonQueuedNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "addonsAddedCount": "Add-ons added to your plan",
   "addonAddBothFor": "Add both for {price}",
-  "@addonAddBothFor": {"placeholders": {"price": {"type": "String"}}},
+  "@addonAddBothFor": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "addonBothHint": "Your plan also offers {other}.",
-  "@addonBothHint": {"placeholders": {"other": {"type": "String"}}}
+  "@addonBothHint": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "vrGetRcDetails": "Get RC details",
+  "vrBoxSubtitle": "RC · Challan · Valuation",
+  "vrSheetTitle": "Choose reports",
+  "vrRcTitle": "RC Details",
+  "vrChallanTitle": "Challan Details",
+  "vrValuationTitle": "Vehicle Valuation",
+  "vrRcDesc": "Owner, model, insurance, fitness, RTO",
+  "vrChallanDesc": "Pending and paid traffic challans",
+  "vrValuationDesc": "Estimated market value today",
+  "vrAccessFor": "You can view bought reports for {days} days.",
+  "@vrAccessFor": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "vrTotal": "Total",
+  "vrSelectReport": "Select a report",
+  "vrPayAmount": "Pay ₹{amount}",
+  "@vrPayAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "vrViewReport": "View",
+  "vrNotAvailable": "Not available",
+  "vrInvalidNumber": "Enter a valid vehicle number, e.g. MH12AB1234",
+  "vrPaymentFailed": "Payment failed. No money was taken for the report; if it was, it will be refunded.",
+  "vrPaymentPending": "Payment received. Your report is being unlocked, please try again in a minute.",
+  "vrSomethingWrong": "Something went wrong. Please try again.",
+  "vrReportTitle": "Vehicle report",
+  "vrUnavailable": "Could not fetch this report right now. Please try again shortly.",
+  "vrNotFound": "No {report} found for this vehicle.",
+  "@vrNotFound": {
+    "placeholders": {
+      "report": {
+        "type": "String"
+      }
+    }
+  },
+  "vrUpdatedOn": "Updated on {date}",
+  "@vrUpdatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vrUpdatedOnStale": "Last updated on {date} (latest data could not be fetched)",
+  "@vrUpdatedOnStale": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vrOwnerSection": "Owner",
+  "vrVehicleSection": "Vehicle",
+  "vrRegistrationSection": "Registration & insurance",
+  "vrOtherSection": "Other details",
+  "vrNoPendingChallans": "No pending challans",
+  "vrPendingChallans": "{count, plural, =1{1 pending challan} other{{count} pending challans}}",
+  "@vrPendingChallans": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vrPendingAmount": "₹{amount} to pay",
+  "@vrPendingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "vrTotalChallans": "{count, plural, =0{No challans on record} =1{1 challan on record, all cleared} other{{count} challans on record, all cleared}}",
+  "@vrTotalChallans": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vrNoChallans": "No challans found for this vehicle.",
+  "vrPending": "Pending",
+  "vrCourtChallan": "Court challan",
+  "vrEstimatedValue": "Estimated market value",
+  "vrValueRange": "Range ₹{low} – ₹{high}",
+  "@vrValueRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "vrConfidence": "Confidence {percent}%",
+  "@vrConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "vrValuationDisclaimer": "This is an estimate from the vehicle's age, model and usage, not a guaranteed price.",
+  "vrKeyFactors": "Key factors",
+  "vrAssumptions": "Assumptions",
+  "vrEnterNumberHint": "Enter the vehicle registration number",
+  "vrContinue": "Continue",
+  "vrCheckChallan": "Check challan",
+  "vrCheckVehicle": "Check a vehicle",
+  "vrMyReportsTitle": "Vehicle RC",
+  "vrMyReportsSubtitle": "Your RC, challan & valuation reports",
+  "vrNoReportsYet": "No reports yet",
+  "vrNoReportsHint": "Check RC, challans or the value of any vehicle. Your reports will show here.",
+  "vrBuyMore": "Get more",
+  "vrAllReports": "All reports",
+  "vrFree": "Free",
+  "vrValidTill": "Till {date}",
+  "@vrValidTill": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vrExpired": "Expired",
+  "vrfOwnerName": "Owner name",
+  "vrfFatherName": "Father's name",
+  "vrfPresentAddress": "Present address",
+  "vrfPermanentAddress": "Permanent address",
+  "vrfRegistrationNumber": "Registration no.",
+  "vrfMaker": "Maker",
+  "vrfModel": "Model",
+  "vrfVehicleClass": "Vehicle class",
+  "vrfVehicleCategory": "Category",
+  "vrfBodyType": "Body type",
+  "vrfColor": "Colour",
+  "vrfFuelType": "Fuel",
+  "vrfCubicCapacity": "Engine cc",
+  "vrfSeatingCapacity": "Seats",
+  "vrfGrossWeight": "Gross weight (kg)",
+  "vrfChassisNumber": "Chassis no.",
+  "vrfEngineNumber": "Engine no.",
+  "vrfManufactured": "Manufactured",
+  "vrfRegistrationDate": "Registered on",
+  "vrfRegisteredAt": "RTO",
+  "vrfRcStatus": "RC status",
+  "vrfBlacklistStatus": "Blacklist status",
+  "vrfFinancier": "Financier",
+  "vrfInsuranceCompany": "Insurer",
+  "vrfInsurancePolicy": "Policy no.",
+  "vrfInsuranceUpto": "Insurance valid till",
+  "vrfFitnessUpto": "Fitness valid till",
+  "vrfChallanNumber": "Challan no.",
+  "vrfChallanDate": "Date",
+  "vrfChallanPlace": "Place",
+  "vrfOffence": "Offence",
+  "vrfState": "State",
+  "vrfAccusedName": "Name",
+  "vrfCourtName": "Court",
+  "vrfOwnerCount": "Owners so far",
+  "vrfRegistrationYear": "Registration year",
+  "vrfAgeYears": "Age (years)",
+  "vrfOriginalPrice": "Original ex-showroom",
+  "vrfDepreciation": "Depreciation"
 }

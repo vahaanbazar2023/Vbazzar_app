@@ -7745,4 +7745,323 @@ class AppLocalizationsEn extends AppLocalizations {
   String addonBothHint(String other) {
     return 'Your plan also offers $other.';
   }
+
+  @override
+  String get vrGetRcDetails => 'Get RC details';
+
+  @override
+  String get vrBoxSubtitle => 'RC · Challan · Valuation';
+
+  @override
+  String get vrSheetTitle => 'Choose reports';
+
+  @override
+  String get vrRcTitle => 'RC Details';
+
+  @override
+  String get vrChallanTitle => 'Challan Details';
+
+  @override
+  String get vrValuationTitle => 'Vehicle Valuation';
+
+  @override
+  String get vrRcDesc => 'Owner, model, insurance, fitness, RTO';
+
+  @override
+  String get vrChallanDesc => 'Pending and paid traffic challans';
+
+  @override
+  String get vrValuationDesc => 'Estimated market value today';
+
+  @override
+  String vrAccessFor(int days) {
+    return 'You can view bought reports for $days days.';
+  }
+
+  @override
+  String get vrTotal => 'Total';
+
+  @override
+  String get vrSelectReport => 'Select a report';
+
+  @override
+  String vrPayAmount(String amount) {
+    return 'Pay ₹$amount';
+  }
+
+  @override
+  String get vrViewReport => 'View';
+
+  @override
+  String get vrNotAvailable => 'Not available';
+
+  @override
+  String get vrInvalidNumber => 'Enter a valid vehicle number, e.g. MH12AB1234';
+
+  @override
+  String get vrPaymentFailed =>
+      'Payment failed. No money was taken for the report; if it was, it will be refunded.';
+
+  @override
+  String get vrPaymentPending =>
+      'Payment received. Your report is being unlocked, please try again in a minute.';
+
+  @override
+  String get vrSomethingWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get vrReportTitle => 'Vehicle report';
+
+  @override
+  String get vrUnavailable =>
+      'Could not fetch this report right now. Please try again shortly.';
+
+  @override
+  String vrNotFound(String report) {
+    return 'No $report found for this vehicle.';
+  }
+
+  @override
+  String vrUpdatedOn(String date) {
+    return 'Updated on $date';
+  }
+
+  @override
+  String vrUpdatedOnStale(String date) {
+    return 'Last updated on $date (latest data could not be fetched)';
+  }
+
+  @override
+  String get vrOwnerSection => 'Owner';
+
+  @override
+  String get vrVehicleSection => 'Vehicle';
+
+  @override
+  String get vrRegistrationSection => 'Registration & insurance';
+
+  @override
+  String get vrOtherSection => 'Other details';
+
+  @override
+  String get vrNoPendingChallans => 'No pending challans';
+
+  @override
+  String vrPendingChallans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending challans',
+      one: '1 pending challan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vrPendingAmount(String amount) {
+    return '₹$amount to pay';
+  }
+
+  @override
+  String vrTotalChallans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count challans on record, all cleared',
+      one: '1 challan on record, all cleared',
+      zero: 'No challans on record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vrNoChallans => 'No challans found for this vehicle.';
+
+  @override
+  String get vrPending => 'Pending';
+
+  @override
+  String get vrCourtChallan => 'Court challan';
+
+  @override
+  String get vrEstimatedValue => 'Estimated market value';
+
+  @override
+  String vrValueRange(String low, String high) {
+    return 'Range ₹$low – ₹$high';
+  }
+
+  @override
+  String vrConfidence(String percent) {
+    return 'Confidence $percent%';
+  }
+
+  @override
+  String get vrValuationDisclaimer =>
+      'This is an estimate from the vehicle\'s age, model and usage, not a guaranteed price.';
+
+  @override
+  String get vrKeyFactors => 'Key factors';
+
+  @override
+  String get vrAssumptions => 'Assumptions';
+
+  @override
+  String get vrEnterNumberHint => 'Enter the vehicle registration number';
+
+  @override
+  String get vrContinue => 'Continue';
+
+  @override
+  String get vrCheckChallan => 'Check challan';
+
+  @override
+  String get vrCheckVehicle => 'Check a vehicle';
+
+  @override
+  String get vrMyReportsTitle => 'Vehicle RC';
+
+  @override
+  String get vrMyReportsSubtitle => 'Your RC, challan & valuation reports';
+
+  @override
+  String get vrNoReportsYet => 'No reports yet';
+
+  @override
+  String get vrNoReportsHint =>
+      'Check RC, challans or the value of any vehicle. Your reports will show here.';
+
+  @override
+  String get vrBuyMore => 'Get more';
+
+  @override
+  String get vrAllReports => 'All reports';
+
+  @override
+  String get vrFree => 'Free';
+
+  @override
+  String vrValidTill(String date) {
+    return 'Till $date';
+  }
+
+  @override
+  String get vrExpired => 'Expired';
+
+  @override
+  String get vrfOwnerName => 'Owner name';
+
+  @override
+  String get vrfFatherName => 'Father\'s name';
+
+  @override
+  String get vrfPresentAddress => 'Present address';
+
+  @override
+  String get vrfPermanentAddress => 'Permanent address';
+
+  @override
+  String get vrfRegistrationNumber => 'Registration no.';
+
+  @override
+  String get vrfMaker => 'Maker';
+
+  @override
+  String get vrfModel => 'Model';
+
+  @override
+  String get vrfVehicleClass => 'Vehicle class';
+
+  @override
+  String get vrfVehicleCategory => 'Category';
+
+  @override
+  String get vrfBodyType => 'Body type';
+
+  @override
+  String get vrfColor => 'Colour';
+
+  @override
+  String get vrfFuelType => 'Fuel';
+
+  @override
+  String get vrfCubicCapacity => 'Engine cc';
+
+  @override
+  String get vrfSeatingCapacity => 'Seats';
+
+  @override
+  String get vrfGrossWeight => 'Gross weight (kg)';
+
+  @override
+  String get vrfChassisNumber => 'Chassis no.';
+
+  @override
+  String get vrfEngineNumber => 'Engine no.';
+
+  @override
+  String get vrfManufactured => 'Manufactured';
+
+  @override
+  String get vrfRegistrationDate => 'Registered on';
+
+  @override
+  String get vrfRegisteredAt => 'RTO';
+
+  @override
+  String get vrfRcStatus => 'RC status';
+
+  @override
+  String get vrfBlacklistStatus => 'Blacklist status';
+
+  @override
+  String get vrfFinancier => 'Financier';
+
+  @override
+  String get vrfInsuranceCompany => 'Insurer';
+
+  @override
+  String get vrfInsurancePolicy => 'Policy no.';
+
+  @override
+  String get vrfInsuranceUpto => 'Insurance valid till';
+
+  @override
+  String get vrfFitnessUpto => 'Fitness valid till';
+
+  @override
+  String get vrfChallanNumber => 'Challan no.';
+
+  @override
+  String get vrfChallanDate => 'Date';
+
+  @override
+  String get vrfChallanPlace => 'Place';
+
+  @override
+  String get vrfOffence => 'Offence';
+
+  @override
+  String get vrfState => 'State';
+
+  @override
+  String get vrfAccusedName => 'Name';
+
+  @override
+  String get vrfCourtName => 'Court';
+
+  @override
+  String get vrfOwnerCount => 'Owners so far';
+
+  @override
+  String get vrfRegistrationYear => 'Registration year';
+
+  @override
+  String get vrfAgeYears => 'Age (years)';
+
+  @override
+  String get vrfOriginalPrice => 'Original ex-showroom';
+
+  @override
+  String get vrfDepreciation => 'Depreciation';
 }

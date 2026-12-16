@@ -16,6 +16,8 @@ import '../models/auction_listing.dart';
 import '../models/vehicle_listing.dart';
 import 'gate_pass_sheet.dart';
 import '../services/bid_flow.dart';
+import '../../vehicle_reports/vehicle_report_flow.dart';
+import '../../vehicle_reports/widgets/get_vehicle_report_box.dart';
 
 class AuctionVehicleDetailScreen extends StatelessWidget {
   const AuctionVehicleDetailScreen({super.key});
@@ -272,6 +274,14 @@ class AuctionVehicleDetailScreen extends StatelessWidget {
                     ),
 
                     SizedBox(height: AppSpacing.sm),
+
+                    // ── Get RC / challan / valuation ──────────
+                    GetVehicleReportBox(
+                      vehicleNumber: v.registrationNo,
+                      source: VehicleReportSource.auction,
+                      sourceRef: v.vehicleId,
+                      margin: EdgeInsets.only(bottom: AppSpacing.sm),
+                    ),
 
                     // ── Vehicle Details accordion ─────────────
                     TourAnchor(

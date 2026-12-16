@@ -89,6 +89,7 @@ import '../features/partner/partner_binding.dart';
 import '../features/partner/views/partner_with_us_view.dart';
 import '../core/extensions/context_extensions.dart';
 import '../core/services/guest_session.dart';
+import '../features/vehicle_reports/views/my_vehicle_reports_view.dart';
 
 class AppPages {
   AppPages._();
@@ -570,6 +571,12 @@ class AppPages {
       middlewares: [SignInRequiredMiddleware()],
       page: () => const PartnerWithUsView(),
       binding: PartnerBinding(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.myVehicleReports,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const MyVehicleReportsView(),
       transition: Transition.rightToLeft,
     ),
   ];

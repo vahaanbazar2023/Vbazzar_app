@@ -32,6 +32,8 @@ import '../data/models/dashboard_model.dart';
 import '../../categories/controllers/categories_controller.dart';
 import '../../categories/models/category_item.dart';
 import '../../../core/ads/ad_tap_actions.dart';
+import '../../vehicle_reports/models/vehicle_report_models.dart';
+import '../../vehicle_reports/widgets/vehicle_report_posters.dart';
 
 /// Gate for any auction navigation from the home screen.
 /// Checks SUBT001 — if not active, redirects to the subscription screen.
@@ -112,6 +114,9 @@ class HomeScreen extends GetView<HomeController> {
                     // ── Service Categories (static, 3-col) ───────
                     _HomeCategoriesGrid(),
                     SizedBox(height: 24.h),
+                    // ── RC details poster ────────────────────────
+                    const VehicleReportPoster(type: VehicleReportType.rc),
+                    SizedBox(height: 24.h),
                     // ── Ad after categories ───────────────────────
                     if (data.adAfter('live_auctions') != null) ...[
                       _AdBanner(ad: data.adAfter('live_auctions')!),
@@ -159,6 +164,9 @@ class HomeScreen extends GetView<HomeController> {
                     _SectionHeader(title: context.l10n.spareSupportNearYou),
                     SizedBox(height: 12.h),
                     _SpareSupportSection(),
+                    SizedBox(height: 28.h),
+                    // ── E-challan poster ─────────────────────────
+                    const VehicleReportPoster(type: VehicleReportType.challan),
                     SizedBox(height: 28.h),
                     // ── Mechanics Near You ───────────────────────
                     _SectionHeader(

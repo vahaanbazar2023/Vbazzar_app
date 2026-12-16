@@ -86,4 +86,5 @@ class AppRoutes {
 
   // Partner with us (Vendor / Mechanic / Spare Part Shop)
   static const partnerWithUs = '/partner-with-us';
+  static const myVehicleReports = '/my-vehicle-reports';
 }

@@ -19,6 +19,8 @@ import '../../app_tour/screen_tour.dart';
 import '../controllers/vehicle_detail_controller.dart';
 import '../domain/entities/buy_vehicle_entity.dart';
 import '../domain/entities/vehicle_files.dart';
+import '../../vehicle_reports/vehicle_report_flow.dart';
+import '../../vehicle_reports/widgets/get_vehicle_report_box.dart';
 
 class BuyVehicleDetailsView extends StatefulWidget {
   /// When true the screen is opened by the vehicle's owner (from My Vehicles):
@@ -363,6 +365,15 @@ class _BuyVehicleDetailsViewState extends State<BuyVehicleDetailsView> {
                       title: context.l10n.actions,
                     ),
                     SizedBox(height: 8.h),
+
+                    // ── Get RC / challan / valuation (needs the reg. number,
+                    //    which the API sends only with vehicle-details access) ──
+                    GetVehicleReportBox(
+                      vehicleNumber: vehicle.registrationNumber,
+                      source: VehicleReportSource.buySell,
+                      sourceRef: vehicle.sbVehicleId,
+                      margin: EdgeInsets.only(bottom: 12.h),
+                    ),
 
                     // ── Action card 1: Show Interest ──────────────────────────
                     _ActionCard(

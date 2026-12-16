@@ -14169,6 +14169,564 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan also offers {other}.'**
   String addonBothHint(String other);
+
+  /// No description provided for @vrGetRcDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Get RC details'**
+  String get vrGetRcDetails;
+
+  /// No description provided for @vrBoxSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RC · Challan · Valuation'**
+  String get vrBoxSubtitle;
+
+  /// No description provided for @vrSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose reports'**
+  String get vrSheetTitle;
+
+  /// No description provided for @vrRcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RC Details'**
+  String get vrRcTitle;
+
+  /// No description provided for @vrChallanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Challan Details'**
+  String get vrChallanTitle;
+
+  /// No description provided for @vrValuationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Valuation'**
+  String get vrValuationTitle;
+
+  /// No description provided for @vrRcDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner, model, insurance, fitness, RTO'**
+  String get vrRcDesc;
+
+  /// No description provided for @vrChallanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending and paid traffic challans'**
+  String get vrChallanDesc;
+
+  /// No description provided for @vrValuationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated market value today'**
+  String get vrValuationDesc;
+
+  /// No description provided for @vrAccessFor.
+  ///
+  /// In en, this message translates to:
+  /// **'You can view bought reports for {days} days.'**
+  String vrAccessFor(int days);
+
+  /// No description provided for @vrTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get vrTotal;
+
+  /// No description provided for @vrSelectReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a report'**
+  String get vrSelectReport;
+
+  /// No description provided for @vrPayAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay ₹{amount}'**
+  String vrPayAmount(String amount);
+
+  /// No description provided for @vrViewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get vrViewReport;
+
+  /// No description provided for @vrNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get vrNotAvailable;
+
+  /// No description provided for @vrInvalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid vehicle number, e.g. MH12AB1234'**
+  String get vrInvalidNumber;
+
+  /// No description provided for @vrPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed. No money was taken for the report; if it was, it will be refunded.'**
+  String get vrPaymentFailed;
+
+  /// No description provided for @vrPaymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received. Your report is being unlocked, please try again in a minute.'**
+  String get vrPaymentPending;
+
+  /// No description provided for @vrSomethingWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get vrSomethingWrong;
+
+  /// No description provided for @vrReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle report'**
+  String get vrReportTitle;
+
+  /// No description provided for @vrUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not fetch this report right now. Please try again shortly.'**
+  String get vrUnavailable;
+
+  /// No description provided for @vrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No {report} found for this vehicle.'**
+  String vrNotFound(String report);
+
+  /// No description provided for @vrUpdatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated on {date}'**
+  String vrUpdatedOn(String date);
+
+  /// No description provided for @vrUpdatedOnStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated on {date} (latest data could not be fetched)'**
+  String vrUpdatedOnStale(String date);
+
+  /// No description provided for @vrOwnerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get vrOwnerSection;
+
+  /// No description provided for @vrVehicleSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vrVehicleSection;
+
+  /// No description provided for @vrRegistrationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration & insurance'**
+  String get vrRegistrationSection;
+
+  /// No description provided for @vrOtherSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Other details'**
+  String get vrOtherSection;
+
+  /// No description provided for @vrNoPendingChallans.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending challans'**
+  String get vrNoPendingChallans;
+
+  /// No description provided for @vrPendingChallans.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pending challan} other{{count} pending challans}}'**
+  String vrPendingChallans(int count);
+
+  /// No description provided for @vrPendingAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{amount} to pay'**
+  String vrPendingAmount(String amount);
+
+  /// No description provided for @vrTotalChallans.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No challans on record} =1{1 challan on record, all cleared} other{{count} challans on record, all cleared}}'**
+  String vrTotalChallans(int count);
+
+  /// No description provided for @vrNoChallans.
+  ///
+  /// In en, this message translates to:
+  /// **'No challans found for this vehicle.'**
+  String get vrNoChallans;
+
+  /// No description provided for @vrPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get vrPending;
+
+  /// No description provided for @vrCourtChallan.
+  ///
+  /// In en, this message translates to:
+  /// **'Court challan'**
+  String get vrCourtChallan;
+
+  /// No description provided for @vrEstimatedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated market value'**
+  String get vrEstimatedValue;
+
+  /// No description provided for @vrValueRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range ₹{low} – ₹{high}'**
+  String vrValueRange(String low, String high);
+
+  /// No description provided for @vrConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence {percent}%'**
+  String vrConfidence(String percent);
+
+  /// No description provided for @vrValuationDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate from the vehicle\'s age, model and usage, not a guaranteed price.'**
+  String get vrValuationDisclaimer;
+
+  /// No description provided for @vrKeyFactors.
+  ///
+  /// In en, this message translates to:
+  /// **'Key factors'**
+  String get vrKeyFactors;
+
+  /// No description provided for @vrAssumptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Assumptions'**
+  String get vrAssumptions;
+
+  /// No description provided for @vrEnterNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the vehicle registration number'**
+  String get vrEnterNumberHint;
+
+  /// No description provided for @vrContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get vrContinue;
+
+  /// No description provided for @vrCheckChallan.
+  ///
+  /// In en, this message translates to:
+  /// **'Check challan'**
+  String get vrCheckChallan;
+
+  /// No description provided for @vrCheckVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a vehicle'**
+  String get vrCheckVehicle;
+
+  /// No description provided for @vrMyReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle RC'**
+  String get vrMyReportsTitle;
+
+  /// No description provided for @vrMyReportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your RC, challan & valuation reports'**
+  String get vrMyReportsSubtitle;
+
+  /// No description provided for @vrNoReportsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports yet'**
+  String get vrNoReportsYet;
+
+  /// No description provided for @vrNoReportsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check RC, challans or the value of any vehicle. Your reports will show here.'**
+  String get vrNoReportsHint;
+
+  /// No description provided for @vrBuyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Get more'**
+  String get vrBuyMore;
+
+  /// No description provided for @vrAllReports.
+  ///
+  /// In en, this message translates to:
+  /// **'All reports'**
+  String get vrAllReports;
+
+  /// No description provided for @vrFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get vrFree;
+
+  /// No description provided for @vrValidTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Till {date}'**
+  String vrValidTill(String date);
+
+  /// No description provided for @vrExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get vrExpired;
+
+  /// No description provided for @vrfOwnerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner name'**
+  String get vrfOwnerName;
+
+  /// No description provided for @vrfFatherName.
+  ///
+  /// In en, this message translates to:
+  /// **'Father\'s name'**
+  String get vrfFatherName;
+
+  /// No description provided for @vrfPresentAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Present address'**
+  String get vrfPresentAddress;
+
+  /// No description provided for @vrfPermanentAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent address'**
+  String get vrfPermanentAddress;
+
+  /// No description provided for @vrfRegistrationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration no.'**
+  String get vrfRegistrationNumber;
+
+  /// No description provided for @vrfMaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Maker'**
+  String get vrfMaker;
+
+  /// No description provided for @vrfModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get vrfModel;
+
+  /// No description provided for @vrfVehicleClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle class'**
+  String get vrfVehicleClass;
+
+  /// No description provided for @vrfVehicleCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get vrfVehicleCategory;
+
+  /// No description provided for @vrfBodyType.
+  ///
+  /// In en, this message translates to:
+  /// **'Body type'**
+  String get vrfBodyType;
+
+  /// No description provided for @vrfColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get vrfColor;
+
+  /// No description provided for @vrfFuelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get vrfFuelType;
+
+  /// No description provided for @vrfCubicCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine cc'**
+  String get vrfCubicCapacity;
+
+  /// No description provided for @vrfSeatingCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get vrfSeatingCapacity;
+
+  /// No description provided for @vrfGrossWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross weight (kg)'**
+  String get vrfGrossWeight;
+
+  /// No description provided for @vrfChassisNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Chassis no.'**
+  String get vrfChassisNumber;
+
+  /// No description provided for @vrfEngineNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine no.'**
+  String get vrfEngineNumber;
+
+  /// No description provided for @vrfManufactured.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufactured'**
+  String get vrfManufactured;
+
+  /// No description provided for @vrfRegistrationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered on'**
+  String get vrfRegistrationDate;
+
+  /// No description provided for @vrfRegisteredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'RTO'**
+  String get vrfRegisteredAt;
+
+  /// No description provided for @vrfRcStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'RC status'**
+  String get vrfRcStatus;
+
+  /// No description provided for @vrfBlacklistStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Blacklist status'**
+  String get vrfBlacklistStatus;
+
+  /// No description provided for @vrfFinancier.
+  ///
+  /// In en, this message translates to:
+  /// **'Financier'**
+  String get vrfFinancier;
+
+  /// No description provided for @vrfInsuranceCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurer'**
+  String get vrfInsuranceCompany;
+
+  /// No description provided for @vrfInsurancePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy no.'**
+  String get vrfInsurancePolicy;
+
+  /// No description provided for @vrfInsuranceUpto.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance valid till'**
+  String get vrfInsuranceUpto;
+
+  /// No description provided for @vrfFitnessUpto.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness valid till'**
+  String get vrfFitnessUpto;
+
+  /// No description provided for @vrfChallanNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Challan no.'**
+  String get vrfChallanNumber;
+
+  /// No description provided for @vrfChallanDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get vrfChallanDate;
+
+  /// No description provided for @vrfChallanPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get vrfChallanPlace;
+
+  /// No description provided for @vrfOffence.
+  ///
+  /// In en, this message translates to:
+  /// **'Offence'**
+  String get vrfOffence;
+
+  /// No description provided for @vrfState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get vrfState;
+
+  /// No description provided for @vrfAccusedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get vrfAccusedName;
+
+  /// No description provided for @vrfCourtName.
+  ///
+  /// In en, this message translates to:
+  /// **'Court'**
+  String get vrfCourtName;
+
+  /// No description provided for @vrfOwnerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Owners so far'**
+  String get vrfOwnerCount;
+
+  /// No description provided for @vrfRegistrationYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration year'**
+  String get vrfRegistrationYear;
+
+  /// No description provided for @vrfAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Age (years)'**
+  String get vrfAgeYears;
+
+  /// No description provided for @vrfOriginalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Original ex-showroom'**
+  String get vrfOriginalPrice;
+
+  /// No description provided for @vrfDepreciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Depreciation'**
+  String get vrfDepreciation;
 }
 
 class _AppLocalizationsDelegate

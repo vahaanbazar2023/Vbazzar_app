@@ -7833,4 +7833,310 @@ class AppLocalizationsTe extends AppLocalizations {
   String addonBothHint(String other) {
     return 'మీ ప్లాన్ $otherను కూడా ఇస్తుంది.';
   }
+
+  @override
+  String get vrGetRcDetails => 'RC వివరాలు పొందండి';
+
+  @override
+  String get vrBoxSubtitle => 'RC · చలాన్ · విలువ';
+
+  @override
+  String get vrSheetTitle => 'రిపోర్ట్‌లు ఎంచుకోండి';
+
+  @override
+  String get vrRcTitle => 'RC వివరాలు';
+
+  @override
+  String get vrChallanTitle => 'చలాన్ వివరాలు';
+
+  @override
+  String get vrValuationTitle => 'వాహన విలువ';
+
+  @override
+  String get vrRcDesc => 'యజమాని, మోడల్, బీమా, ఫిట్‌నెస్, RTO';
+
+  @override
+  String get vrChallanDesc => 'పెండింగ్ & చెల్లించిన ట్రాఫిక్ చలాన్లు';
+
+  @override
+  String get vrValuationDesc => 'ఈరోజు అంచనా మార్కెట్ విలువ';
+
+  @override
+  String vrAccessFor(int days) {
+    return 'కొన్న రిపోర్ట్‌లను $days రోజులు చూడవచ్చు.';
+  }
+
+  @override
+  String get vrTotal => 'మొత్తం';
+
+  @override
+  String get vrSelectReport => 'రిపోర్ట్ ఎంచుకోండి';
+
+  @override
+  String vrPayAmount(String amount) {
+    return '₹$amount చెల్లించండి';
+  }
+
+  @override
+  String get vrViewReport => 'చూడండి';
+
+  @override
+  String get vrNotAvailable => 'అందుబాటులో లేదు';
+
+  @override
+  String get vrInvalidNumber => 'సరైన వాహన నంబర్ ఇవ్వండి, ఉదా. MH12AB1234';
+
+  @override
+  String get vrPaymentFailed =>
+      'చెల్లింపు విఫలమైంది. డబ్బు కట్ అయితే తిరిగి ఇవ్వబడుతుంది.';
+
+  @override
+  String get vrPaymentPending =>
+      'చెల్లింపు అందింది. మీ రిపోర్ట్ తెరవబడుతోంది, ఒక నిమిషం తర్వాత మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get vrSomethingWrong => 'ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get vrReportTitle => 'వాహన రిపోర్ట్';
+
+  @override
+  String get vrUnavailable =>
+      'ఇప్పుడు ఈ రిపోర్ట్ తీసుకురాలేకపోయాం. కొద్దిసేపటి తర్వాత ప్రయత్నించండి.';
+
+  @override
+  String vrNotFound(String report) {
+    return 'ఈ వాహనానికి $report కనుగొనబడలేదు.';
+  }
+
+  @override
+  String vrUpdatedOn(String date) {
+    return '$dateన అప్‌డేట్ చేయబడింది';
+  }
+
+  @override
+  String vrUpdatedOnStale(String date) {
+    return 'చివరి అప్‌డేట్ $date (తాజా డేటా అందలేదు)';
+  }
+
+  @override
+  String get vrOwnerSection => 'యజమాని';
+
+  @override
+  String get vrVehicleSection => 'వాహనం';
+
+  @override
+  String get vrRegistrationSection => 'రిజిస్ట్రేషన్ & బీమా';
+
+  @override
+  String get vrOtherSection => 'ఇతర వివరాలు';
+
+  @override
+  String get vrNoPendingChallans => 'పెండింగ్ చలాన్లు లేవు';
+
+  @override
+  String vrPendingChallans(int count) {
+    return '$count పెండింగ్ చలాన్లు';
+  }
+
+  @override
+  String vrPendingAmount(String amount) {
+    return '₹$amount చెల్లించాలి';
+  }
+
+  @override
+  String vrTotalChallans(int count) {
+    return 'రికార్డులో $count చలాన్లు';
+  }
+
+  @override
+  String get vrNoChallans => 'ఈ వాహనానికి చలాన్లు లేవు.';
+
+  @override
+  String get vrPending => 'పెండింగ్';
+
+  @override
+  String get vrCourtChallan => 'కోర్టు చలాన్';
+
+  @override
+  String get vrEstimatedValue => 'అంచనా మార్కెట్ విలువ';
+
+  @override
+  String vrValueRange(String low, String high) {
+    return 'పరిధి ₹$low – ₹$high';
+  }
+
+  @override
+  String vrConfidence(String percent) {
+    return 'నమ్మకం $percent%';
+  }
+
+  @override
+  String get vrValuationDisclaimer =>
+      'ఇది వాహనం వయసు, మోడల్, వినియోగం ఆధారంగా అంచనా మాత్రమే, హామీ ధర కాదు.';
+
+  @override
+  String get vrKeyFactors => 'ముఖ్య అంశాలు';
+
+  @override
+  String get vrAssumptions => 'ఊహలు';
+
+  @override
+  String get vrEnterNumberHint => 'వాహన రిజిస్ట్రేషన్ నంబర్ ఇవ్వండి';
+
+  @override
+  String get vrContinue => 'కొనసాగించండి';
+
+  @override
+  String get vrCheckChallan => 'చలాన్ చెక్ చేయండి';
+
+  @override
+  String get vrCheckVehicle => 'వాహనం చెక్ చేయండి';
+
+  @override
+  String get vrMyReportsTitle => 'వాహన RC';
+
+  @override
+  String get vrMyReportsSubtitle => 'మీ RC, చలాన్ & విలువ రిపోర్ట్‌లు';
+
+  @override
+  String get vrNoReportsYet => 'ఇంకా రిపోర్ట్‌లు లేవు';
+
+  @override
+  String get vrNoReportsHint =>
+      'ఏ వాహనం RC, చలాన్లు లేదా విలువ అయినా చెక్ చేయండి. మీ రిపోర్ట్‌లు ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get vrBuyMore => 'మరిన్ని పొందండి';
+
+  @override
+  String get vrAllReports => 'అన్ని రిపోర్ట్‌లు';
+
+  @override
+  String get vrFree => 'ఉచితం';
+
+  @override
+  String vrValidTill(String date) {
+    return '$date వరకు';
+  }
+
+  @override
+  String get vrExpired => 'గడువు ముగిసింది';
+
+  @override
+  String get vrfOwnerName => 'యజమాని పేరు';
+
+  @override
+  String get vrfFatherName => 'తండ్రి పేరు';
+
+  @override
+  String get vrfPresentAddress => 'ప్రస్తుత చిరునామా';
+
+  @override
+  String get vrfPermanentAddress => 'శాశ్వత చిరునామా';
+
+  @override
+  String get vrfRegistrationNumber => 'రిజిస్ట్రేషన్ నం.';
+
+  @override
+  String get vrfMaker => 'తయారీదారు';
+
+  @override
+  String get vrfModel => 'మోడల్';
+
+  @override
+  String get vrfVehicleClass => 'వాహన తరగతి';
+
+  @override
+  String get vrfVehicleCategory => 'వర్గం';
+
+  @override
+  String get vrfBodyType => 'బాడీ రకం';
+
+  @override
+  String get vrfColor => 'రంగు';
+
+  @override
+  String get vrfFuelType => 'ఇంధనం';
+
+  @override
+  String get vrfCubicCapacity => 'ఇంజిన్ cc';
+
+  @override
+  String get vrfSeatingCapacity => 'సీట్లు';
+
+  @override
+  String get vrfGrossWeight => 'మొత్తం బరువు (kg)';
+
+  @override
+  String get vrfChassisNumber => 'ఛాసిస్ నం.';
+
+  @override
+  String get vrfEngineNumber => 'ఇంజిన్ నం.';
+
+  @override
+  String get vrfManufactured => 'తయారీ';
+
+  @override
+  String get vrfRegistrationDate => 'రిజిస్ట్రేషన్ తేదీ';
+
+  @override
+  String get vrfRegisteredAt => 'RTO';
+
+  @override
+  String get vrfRcStatus => 'RC స్థితి';
+
+  @override
+  String get vrfBlacklistStatus => 'బ్లాక్‌లిస్ట్ స్థితి';
+
+  @override
+  String get vrfFinancier => 'ఫైనాన్షియర్';
+
+  @override
+  String get vrfInsuranceCompany => 'బీమా సంస్థ';
+
+  @override
+  String get vrfInsurancePolicy => 'పాలసీ నం.';
+
+  @override
+  String get vrfInsuranceUpto => 'బీమా గడువు';
+
+  @override
+  String get vrfFitnessUpto => 'ఫిట్‌నెస్ గడువు';
+
+  @override
+  String get vrfChallanNumber => 'చలాన్ నం.';
+
+  @override
+  String get vrfChallanDate => 'తేదీ';
+
+  @override
+  String get vrfChallanPlace => 'ప్రదేశం';
+
+  @override
+  String get vrfOffence => 'నేరం';
+
+  @override
+  String get vrfState => 'రాష్ట్రం';
+
+  @override
+  String get vrfAccusedName => 'పేరు';
+
+  @override
+  String get vrfCourtName => 'కోర్టు';
+
+  @override
+  String get vrfOwnerCount => 'ఇప్పటివరకు యజమానులు';
+
+  @override
+  String get vrfRegistrationYear => 'రిజిస్ట్రేషన్ సంవత్సరం';
+
+  @override
+  String get vrfAgeYears => 'వయసు (సంవత్సరాలు)';
+
+  @override
+  String get vrfOriginalPrice => 'అసలు ఎక్స్-షోరూమ్ ధర';
+
+  @override
+  String get vrfDepreciation => 'తరుగుదల';
 }
