@@ -8133,4 +8133,18 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get vrfDepreciation => 'ಸವಕಳಿ';
+
+  @override
+  String get auctionUnlockTitle => 'ಹರಾಜು ವಲಯ ಅನ್‌ಲಾಕ್ ಮಾಡಿ';
+
+  @override
+  String get auctionUnlockSubtitle =>
+      'ಒಂದು ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ. ಪ್ರತಿಯೊಂದು ಯೋಜನೆಯಲ್ಲೂ ಲೈವ್ ಬಿಡ್ಡಿಂಗ್ ತೆರೆಯುತ್ತದೆ; ಯೋಜನೆ ನೀಡುವಲ್ಲಿ ಅನುಮೋದಿತ ವಾಹನಗಳು ಅಥವಾ ವಿಮಾ ಸಾಲ್ವೇಜ್ ಸೇರಿಸಿ.';
+
+  @override
+  String get auctionUnlockNoPlans =>
+      'ಈಗ ಯಾವುದೇ ಹರಾಜು ಯೋಜನೆಗಳು ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get addonNotOnPlan => 'ಈ ಯೋಜನೆಯಲ್ಲಿ ಇಲ್ಲ';
 }

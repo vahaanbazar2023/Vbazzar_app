@@ -41,6 +41,11 @@ Future<void> _openAuction({
   Map<String, dynamic>? arguments,
   String route = AppRoutes.auctionListings,
 }) async {
+  // The Auction Zone itself always opens: without a plan its modules show locked and offer the plans there.
+  if (route == AppRoutes.auctionType) {
+    Get.toNamed(route, arguments: arguments);
+    return;
+  }
   final guard = SubscriptionGuardService.to;
   await guard.ensureLoaded(forceRefresh: false);
 
@@ -340,7 +345,10 @@ class _HomeHeader extends StatelessWidget {
                   // Customer care / support icon
                   GestureDetector(
                     onTap: () async {
-                      final uri = Uri(scheme: 'tel', path: '+91${AppStrings.phoneNumber}');
+                      final uri = Uri(
+                        scheme: 'tel',
+                        path: '+91${AppStrings.phoneNumber}',
+                      );
                       if (await canLaunchUrl(uri)) launchUrl(uri);
                     },
                     child: Image.asset(
@@ -560,36 +568,36 @@ class _PromoPostCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: () => _openAuction(route: AppRoutes.auctionType),
       child: Container(
-      margin: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.12),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16.r),
-        child: Image.asset(
-          imagePath,
-          width: double.infinity,
-          height: 160.h,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Container(
-            color: AppColors.grey100,
-            child: Center(
-              child: Icon(
-                Icons.image_outlined,
-                size: 48.r,
-                color: AppColors.grey400,
+        margin: EdgeInsets.symmetric(horizontal: 16.w),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.12),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16.r),
+          child: Image.asset(
+            imagePath,
+            width: double.infinity,
+            height: 160.h,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(
+              color: AppColors.grey100,
+              child: Center(
+                child: Icon(
+                  Icons.image_outlined,
+                  size: 48.r,
+                  color: AppColors.grey400,
+                ),
               ),
             ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -2015,13 +2023,13 @@ class _MarqueeRowState extends State<_MarqueeRow>
       child: SizedBox(
         height: 160.h,
         child: ListView.separated(
-        controller: _ctrl,
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: widget.items.length,
-        separatorBuilder: (_, __) => SizedBox(width: _gap.w),
-        itemBuilder: (_, i) => _MechanicCard(data: widget.items[i]),
+          controller: _ctrl,
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: widget.items.length,
+          separatorBuilder: (_, __) => SizedBox(width: _gap.w),
+          itemBuilder: (_, i) => _MechanicCard(data: widget.items[i]),
         ),
       ),
     );
@@ -2111,7 +2119,11 @@ class _DashboardShimmer extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(8.w, 0, 8.w, 8.h),
-            child: SkeletonBox(width: double.infinity, height: 24.h, radius: 12),
+            child: SkeletonBox(
+              width: double.infinity,
+              height: 24.h,
+              radius: 12,
+            ),
           ),
         ],
       ),
@@ -2229,7 +2241,9 @@ class _DashboardShimmer extends StatelessWidget {
                     children: [
                       SkeletonBox.circle(size: 40.r),
                       SizedBox(width: 10.w),
-                      const Expanded(child: SkeletonBox(height: 40, radius: 12)),
+                      const Expanded(
+                        child: SkeletonBox(height: 40, radius: 12),
+                      ),
                       SizedBox(width: 10.w),
                       SkeletonBox(width: 26.r, height: 26.r, radius: 6),
                       SizedBox(width: 10.w),

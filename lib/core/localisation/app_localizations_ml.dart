@@ -8147,4 +8147,18 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get vrfDepreciation => 'മൂല്യത്തകർച്ച';
+
+  @override
+  String get auctionUnlockTitle => 'ലേല മേഖല അൺലോക്ക് ചെയ്യുക';
+
+  @override
+  String get auctionUnlockSubtitle =>
+      'ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കുക. എല്ലാ പ്ലാനിലും ലൈവ് ബിഡ്ഡിംഗ് തുറക്കും; പ്ലാൻ നൽകുന്നിടത്ത് അംഗീകൃത വാഹനങ്ങളോ ഇൻഷുറൻസ് സാൽവേജോ ചേർക്കുക.';
+
+  @override
+  String get auctionUnlockNoPlans =>
+      'ഇപ്പോൾ ലേല പ്ലാനുകളൊന്നും ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.';
+
+  @override
+  String get addonNotOnPlan => 'ഈ പ്ലാനിൽ ഇല്ല';
 }

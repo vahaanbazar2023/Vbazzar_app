@@ -14,10 +14,12 @@ import '../../approved_vehicles/services/approved_access_gate.dart';
 import '../../payment/controllers/payment_controller.dart';
 import '../models/plan_addon.dart';
 import '../models/user_subscription.dart';
+import '../views/auction_plans_screen.dart';
 import 'subscription_guard_service.dart';
 
 // Approved Vehicles and Salvage Auction open with a running auction access plan (SUBT001) that includes them or
 // carries them as an add-on. Without one, the module shows locked; tapping it offers:
+//   - no running auction plan at all: every auction plan with its add-ons on one screen (auction_plans_screen.dart);
 //   - the add-on on the running plan, at its price, when the plan offers it (paid through PayU, ends with the plan);
 //   - otherwise the auction access plans that include it or offer it, with the add-on picked at checkout.
 
@@ -74,6 +76,11 @@ Future<bool> ensureModuleAccess(String addonCode) async {
   if (mine.isPending(addonCode)) {
     await _showInfo(appL10n.addonPaymentPending(addonName(addonCode)));
     return false;
+  }
+  if (mine.plans.isEmpty) {
+    // No running auction plan at all: every auction plan with its add-ons, this module ticked.
+    return await showAuctionPlans(focus: addonCode) &&
+        await hasModuleAccess(addonCode);
   }
   final plan = mine.planToBuyOn(addonCode);
   final choice = await Get.dialog<String>(
@@ -183,7 +190,9 @@ class ModuleLockedDialog extends StatelessWidget {
     final price = p?.addon(addonCode)?.price ?? 0;
     // The running plan also sells the other add-on: offer both in one payment.
     final other = p?.addon(otherAddon(addonCode));
-    final both = other != null && other.canBuy ? price + (other.price ?? 0) : null;
+    final both = other != null && other.canBuy
+        ? price + (other.price ?? 0)
+        : null;
     final until = p?.endDate == null
         ? null
         : DateFormat('d MMM yyyy').format(p!.endDate!);

@@ -14727,6 +14727,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Depreciation'**
   String get vrfDepreciation;
+
+  /// No description provided for @auctionUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Auction Zone'**
+  String get auctionUnlockTitle;
+
+  /// No description provided for @auctionUnlockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a plan. Every plan opens Live Bidding; tick Approved Vehicles or Insurance Salvage where a plan offers them.'**
+  String get auctionUnlockSubtitle;
+
+  /// No description provided for @auctionUnlockNoPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'No auction plans are on sale right now. Please try again later.'**
+  String get auctionUnlockNoPlans;
+
+  /// No description provided for @addonNotOnPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this plan'**
+  String get addonNotOnPlan;
 }
 
 class _AppLocalizationsDelegate

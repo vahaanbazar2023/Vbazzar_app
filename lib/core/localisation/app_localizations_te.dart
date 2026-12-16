@@ -8139,4 +8139,18 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get vrfDepreciation => 'తరుగుదల';
+
+  @override
+  String get auctionUnlockTitle => 'ఆక్షన్ జోన్ అన్‌లాక్ చేయండి';
+
+  @override
+  String get auctionUnlockSubtitle =>
+      'ఒక ప్లాన్ ఎంచుకోండి. ప్రతి ప్లాన్‌లో లైవ్ బిడ్డింగ్ తెరుచుకుంటుంది; ప్లాన్ అందించే చోట అప్రూవ్డ్ వాహనాలు లేదా ఇన్సూరెన్స్ సాల్వేజ్ జోడించండి.';
+
+  @override
+  String get auctionUnlockNoPlans =>
+      'ప్రస్తుతం ఆక్షన్ ప్లాన్‌లు అందుబాటులో లేవు. దయచేసి తర్వాత ప్రయత్నించండి.';
+
+  @override
+  String get addonNotOnPlan => 'ఈ ప్లాన్‌లో లేదు';
 }

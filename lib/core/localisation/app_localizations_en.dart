@@ -8064,4 +8064,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vrfDepreciation => 'Depreciation';
+
+  @override
+  String get auctionUnlockTitle => 'Unlock Auction Zone';
+
+  @override
+  String get auctionUnlockSubtitle =>
+      'Pick a plan. Every plan opens Live Bidding; tick Approved Vehicles or Insurance Salvage where a plan offers them.';
+
+  @override
+  String get auctionUnlockNoPlans =>
+      'No auction plans are on sale right now. Please try again later.';
+
+  @override
+  String get addonNotOnPlan => 'Not on this plan';
 }

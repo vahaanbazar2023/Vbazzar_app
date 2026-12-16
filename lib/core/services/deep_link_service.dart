@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:play_install_referrer/play_install_referrer.dart';
 
 import '../design_system/molecules/custom_snackbar.dart';
-import '../extensions/context_extensions.dart';
 import '../services/logger_service.dart';
 import '../storage/local_storage_service.dart';
 import '../storage/secure_storage_service.dart';
@@ -16,8 +15,6 @@ import '../../routes/app_routes.dart';
 import '../../features/approved_vehicles/services/approved_access_gate.dart';
 import '../../features/approved_vehicles/data/repositories/approved_vehicle_repository_impl.dart';
 import '../../features/auth/controllers/auth_controller.dart';
-import '../../features/subscription/models/user_subscription.dart';
-import '../../features/subscription/services/subscription_guard_service.dart';
 
 /// DeepLinkService handles inbound universal links and App Links.
 ///
@@ -181,9 +178,12 @@ class DeepLinkService extends GetxService {
   /// the code is kept for sign-up and the content opens once the user is in.
   Future<void> _checkInstallReferrer() async {
     if (!Platform.isAndroid) return;
-    if (LocalStorageService.to.read<bool>(_kInstallReferrerChecked) == true) return;
+    if (LocalStorageService.to.read<bool>(_kInstallReferrerChecked) == true)
+      return;
     try {
-      final details = await PlayInstallReferrer.installReferrer.timeout(const Duration(seconds: 10));
+      final details = await PlayInstallReferrer.installReferrer.timeout(
+        const Duration(seconds: 10),
+      );
       LocalStorageService.to.write(_kInstallReferrerChecked, true);
       final uri = installReferrerUri(details.installReferrer);
       if (uri == null) return;
@@ -229,12 +229,17 @@ class DeepLinkService extends GetxService {
     if ((q['content'] ?? '').isNotEmpty) {
       path = q['content']!.split('/').where((s) => s.isNotEmpty).toList();
     } else if (_typePaths.containsKey(q['content_type'])) {
-      path = [_typePaths[q['content_type']]!, if ((q['content_id'] ?? '').isNotEmpty) q['content_id']!];
+      path = [
+        _typePaths[q['content_type']]!,
+        if ((q['content_id'] ?? '').isNotEmpty) q['content_id']!,
+      ];
     } else {
       return null; // organic install, ad campaign, etc.
     }
-    if (path.isEmpty || path.length > 2 || !path.every(_safeSegment.hasMatch)) return null;
-    final known = _pathTypes.containsKey(path.first) || path.first == 'referral';
+    if (path.isEmpty || path.length > 2 || !path.every(_safeSegment.hasMatch))
+      return null;
+    final known =
+        _pathTypes.containsKey(path.first) || path.first == 'referral';
     if (!known || (path.first != 'referral' && path.length < 2)) return null;
     final ref = q['ref'] ?? '';
     return Uri(
@@ -329,7 +334,10 @@ class DeepLinkService extends GetxService {
         Get.toNamed(AppRoutes.approvedVehicleBuySell);
         return;
       }
-      Get.toNamed(AppRoutes.approvedVehicleDetail, arguments: {'listing': listing});
+      Get.toNamed(
+        AppRoutes.approvedVehicleDetail,
+        arguments: {'listing': listing},
+      );
     } catch (e) {
       LoggerService.to.error('[DeepLink] approved vehicle open failed: $e');
       CustomSnackbar.show(
@@ -344,24 +352,8 @@ class DeepLinkService extends GetxService {
   Future<void> _navigateToAuctionModule() async {
     final userId = await SecureStorageService.to.read(StorageKeys.userId);
     if (userId == null || userId.isEmpty) return; // pending is kept for login
-    if (await _hasAuctionPlanOrShowPlans()) Get.toNamed(AppRoutes.auctionType);
-  }
-
-  /// The home screen's auction gate (SUBT001): true when the plan is active,
-  /// otherwise opens the plan screen and returns false.
-  Future<bool> _hasAuctionPlanOrShowPlans() async {
-    final guard = SubscriptionGuardService.to;
-    await guard.ensureLoaded(forceRefresh: false);
-    if (guard.hasActiveSubscription(SubscriptionTypeCode.auction)) return true;
-    Get.toNamed(
-      AppRoutes.subscription,
-      arguments: {
-        'subscription_source': SubscriptionTypeCode.auction,
-        'title': appL10n.coreChooseSubscriptionPlan,
-        'subtitle': appL10n.coreChooseSubscriptionPlanAuctionSubtitle,
-      },
-    );
-    return false;
+    // The Auction Zone always opens; without a plan its modules show locked and offer the plans.
+    Get.toNamed(AppRoutes.auctionType);
   }
 
   /// Call from HomeController / MainShellController after login to

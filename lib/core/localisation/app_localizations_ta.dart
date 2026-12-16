@@ -8191,4 +8191,18 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get vrfDepreciation => 'தேய்மானம்';
+
+  @override
+  String get auctionUnlockTitle => 'ஏல மண்டலத்தைத் திறக்கவும்';
+
+  @override
+  String get auctionUnlockSubtitle =>
+      'ஒரு திட்டத்தைத் தேர்ந்தெடுக்கவும். ஒவ்வொரு திட்டத்திலும் நேரலை ஏலம் திறக்கும்; திட்டம் வழங்கும் இடங்களில் அங்கீகரிக்கப்பட்ட வாகனங்கள் அல்லது காப்பீட்டு சால்வேஜ் சேர்க்கவும்.';
+
+  @override
+  String get auctionUnlockNoPlans =>
+      'தற்போது ஏலத் திட்டங்கள் எதுவும் இல்லை. பின்னர் முயற்சிக்கவும்.';
+
+  @override
+  String get addonNotOnPlan => 'இந்தத் திட்டத்தில் இல்லை';
 }
