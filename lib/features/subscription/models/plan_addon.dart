@@ -55,7 +55,8 @@ class UserPlanAddon {
   final String addonCode;
   final String name;
 
-  /// included | active | available | pending | not_available
+  /// included | active | available | pending | covered | not_available
+  /// (covered = already open through another of the user's plans: nothing to buy here)
   final String state;
   final double? price;
   final DateTime? endsAt;
@@ -83,6 +84,7 @@ class UserPlanAddon {
   bool get isOpen => state == 'included' || state == 'active';
   bool get canBuy => state == 'available' && (price ?? 0) > 0;
   bool get isPending => state == 'pending';
+  bool get isCovered => state == 'covered';
 }
 
 /// One running auction access plan with its add-ons.
@@ -129,6 +131,9 @@ class RunningAuctionPlan {
     }
     return null;
   }
+
+  /// Add-ons that can be bought on this plan now.
+  List<UserPlanAddon> get buyable => addons.where((a) => a.canBuy).toList();
 }
 
 /// The user's add-on state: which modules are open now, and every running auction access plan.
@@ -173,4 +178,29 @@ class MyPlanAddons {
 
   bool isPending(String code) =>
       plans.any((p) => p.addon(code)?.isPending ?? false);
+
+  /// The user's running copy of [planCode] that still has add-ons to buy (the one ending last), if any.
+  /// Picking that plan again should sell just the add-ons, not the whole plan.
+  RunningAuctionPlan? runningCopyWithAddons(String planCode) {
+    final copies =
+        plans
+            .where((p) => p.planCode == planCode && p.buyable.isNotEmpty)
+            .toList()
+          ..sort(
+            (a, b) => (b.endDate ?? DateTime(9999)).compareTo(
+              a.endDate ?? DateTime(9999),
+            ),
+          );
+    return copies.isEmpty ? null : copies.first;
+  }
+
+  /// When the user's running auction plans end (the latest); a plan bought now is queued after it.
+  DateTime? get runningUntil {
+    DateTime? latest;
+    for (final p in plans) {
+      final end = p.endDate;
+      if (end != null && (latest == null || end.isAfter(latest))) latest = end;
+    }
+    return latest;
+  }
 }

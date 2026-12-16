@@ -159,18 +159,44 @@ class PaymentController extends GetxController
       return false;
     }
 
-    paymentData.value = res.data;
+    return _openCheckout(res.data!);
+  }
+
+  /// Opens PayU checkout for a payment another backend endpoint already created
+  /// (e.g. `/api/v1/vehicle-lookup/purchase`, which returns the same
+  /// payment_id / txn_id / payu_form_data / merchant_key shape).
+  /// Success / failure are reported to `/api/v1/payments/*` as usual.
+  Future<bool> checkoutWithPaymentData(
+    PaymentData data, {
+    required String planCode,
+  }) async {
+    if (!GuestSession.requireSignIn()) return false;
+    try {
+      errorMessage.value = '';
+      _planCode = planCode;
+      return await _openCheckout(data);
+    } catch (e) {
+      debugPrint('❌ PAYMENT ERROR: $e');
+      status.value = PaymentStatus.failed;
+      errorMessage.value = e.toString();
+      onFailure?.call(e.toString(), null);
+      return false;
+    }
+  }
+
+  Future<bool> _openCheckout(PaymentData data) async {
+    paymentData.value = data;
 
     // Configure PayUConfig with API-returned credentials (the add-on route sends the key only in the form)
-    final merchantKey = res.data!.merchantKey.isNotEmpty
-        ? res.data!.merchantKey
-        : res.data!.payuFormData.key;
+    final merchantKey = data.merchantKey.isNotEmpty
+        ? data.merchantKey
+        : data.payuFormData.key;
     PayUConfig.setMerchantKey(merchantKey);
 
     status.value = PaymentStatus.processing;
 
     // Build PayU payment params using SDK constant keys (matching working code)
-    final payuParams = _buildPayUParams(res.data!);
+    final payuParams = _buildPayUParams(data);
     final payuConfig = _buildPayUConfig();
 
     debugPrint('═══════════════════════════════════════════════════');

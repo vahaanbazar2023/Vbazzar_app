@@ -108,6 +108,10 @@ class CustomInputField extends StatefulWidget {
   /// Custom height (default: 46.h)
   final double? height;
 
+  /// When false the placeholder stays inside the field as a plain hint and
+  /// never floats onto the border (default: true, the usual floating label).
+  final bool floatingLabel;
+
   const CustomInputField({
     super.key,
     this.controller,
@@ -135,6 +139,7 @@ class CustomInputField extends StatefulWidget {
     this.textStyle,
     this.placeholderStyle,
     this.height,
+    this.floatingLabel = true,
   });
 
   @override
@@ -265,7 +270,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
               decoration: InputDecoration(
                 // Floating label: [label] (or the placeholder) sits inside the
                 // empty field and floats onto the border on focus / input.
-                labelText: widget.label ?? widget.placeholder,
+                labelText: widget.floatingLabel ? (widget.label ?? widget.placeholder) : null,
                 labelStyle: AppTextStyles.bodyMedium.copyWith(
                   fontSize: 14.sp,
                   color: AppColors.grey550,
@@ -284,7 +289,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
                 ),
                 floatingLabelBehavior: FloatingLabelBehavior.auto,
                 // The placeholder only shows as a hint when it is not the label.
-                hintText: widget.label != null ? widget.placeholder : null,
+                hintText: (widget.label != null || !widget.floatingLabel) ? widget.placeholder : null,
                 hintStyle:
                     widget.placeholderStyle ??
                     AppTextStyles.bodyMedium.copyWith(

@@ -195,6 +195,15 @@ class ApiEndpoints {
   static const String partnerRequest = '$partnerPrefix/request';
   static const String partnerMyRequest = '$partnerPrefix/my-request';
 
+  // Paid vehicle reports (RC / challan / valuation via Bilapi)
+  static const String vehicleLookupPrefix = '/api/v1/vehicle-lookup';
+  static const String vehicleLookupPurchase = '$vehicleLookupPrefix/purchase';
+  static const String vehicleLookupMyPurchases = '$vehicleLookupPrefix/my-purchases';
+  static String vehicleLookupStatus(String vehicleNumber) =>
+      '$vehicleLookupPrefix/${Uri.encodeComponent(vehicleNumber)}/status';
+  static String vehicleLookupReport(String vehicleNumber, String reportType) =>
+      '$vehicleLookupPrefix/${Uri.encodeComponent(vehicleNumber)}/$reportType';
+
   // ─── Vendor portal & vendor self-service ─────────────────────
   static const String vendorPortalPrefix = '/api/v1/vendor-portal';
   static const String vendorPortalSummary = '$vendorPortalPrefix/summary';

@@ -168,6 +168,10 @@ class AppAssets {
 
   static const List<String> promoPosterImages = [poster1, poster2, poster3];
 
+  // ── Vehicle report posters (home) ─────────────────────────────────────────
+  static const String rcDetailsPoster = '${_images}rc_details_poster.jpg';
+  static const String challanCheckPoster = '${_images}challan_check_poster.jpg';
+
   // ── Miscellaneous images ──────────────────────────────────────────────────
   static const String vbLogo = '${_images}vb_logo.png';
   static const String vahaanBazarText = '${_images}vahaan_bazar_text.png';

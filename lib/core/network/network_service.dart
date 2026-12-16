@@ -197,6 +197,7 @@ class NetworkService extends GetxService {
     // Partner with us (Vendor / Mechanic / Spare Part Shop)
     '/api/v1/partner/request',
     '/api/v1/partner/my-request',
+    '/api/v1/vehicle-lookup/',
 
     // Vendor portal (approved vendors: summary, inventory, orders)
     '/api/v1/vendor-portal/',
