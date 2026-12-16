@@ -104,6 +104,24 @@ class ApiEndpoints {
   // ─── Auction ──────────────────────────────────────────────────
   static const String auctionPrefix = '/api/v1/auctions';
 
+  // ─── Salvage auctions (insurance salvage vehicles) ───────────
+  static const String salvagePrefix = '/api/v1/salvage-auctions';
+  static const String salvageAuctionListings = '$salvagePrefix/auction-listings';
+  static const String salvageVehicleListings = '$salvagePrefix/vehicle-listings';
+  static const String salvageVehicleDetails = '$salvagePrefix/vehicle-details';
+  static const String salvageBid = '$salvagePrefix/bid';
+  static const String salvageWishlistToggle = '$salvagePrefix/wishlist/toggle';
+  static const String salvageWatchlistToggle = '$salvagePrefix/watchlist/toggle';
+  static const String salvageAutoBidToggle = '$salvagePrefix/auto-bid/toggle';
+  static const String salvageMyBids = '$salvagePrefix/my-bids';
+  static const String salvageMyWins = '$salvagePrefix/my-wins';
+  static const String salvageBidLimit = '$salvagePrefix/bid-limit';
+  static const String salvageWinningLetter = '$salvagePrefix/winning-letter';
+
+  // ─── Auction plan add-ons (approved vehicles / salvage auction) ──
+  static const String planAddonsMy = '/api/v1/plan-addons/my';
+  static const String planAddonsBuy = '/api/v1/plan-addons/buy';
+
   // ─── Auction Inspection / Gate Pass ──────────────────────────
   static const String inspectionPrefix = '/api/v1/auction-inspection';
   static const String inspectionRequests = '$inspectionPrefix/requests';

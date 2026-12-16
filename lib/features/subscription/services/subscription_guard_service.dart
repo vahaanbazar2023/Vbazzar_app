@@ -46,6 +46,9 @@ class SubscriptionGuardService extends GetxService {
   /// Server's has_approved_vehicle_access (null on an older server).
   bool? _approvedAccessFromServer;
 
+  /// Server's has_salvage_access (null on an older server, which has no salvage auctions).
+  bool? _salvageAccessFromServer;
+
   /// Plans that open approved vehicles: Gold only. Silver, Bronze and the
   /// auction deposit (SUBT008) do not. Used when the server sends no flag.
   static const approvedVehiclePlanCodes = {'PLAN001'};
@@ -82,6 +85,10 @@ class SubscriptionGuardService extends GetxService {
           approvedVehiclePlanCodes.contains(s.planCode) && s.isCurrentlyValid,
     );
   }
+
+  /// True when salvage auctions are open for the user: a running auction access plan (SUBT001) that includes
+  /// salvage or carries the salvage add-on. Only the server knows this.
+  bool get hasSalvageAccess => _salvageAccessFromServer ?? false;
 
   /// A held refundable auction deposit (SUBT008) counts as auction access (SUBT001) and as a bid limit (SUBT002),
   /// so every existing access / bid-limit check accepts it without change.
@@ -163,6 +170,7 @@ class SubscriptionGuardService extends GetxService {
       final result = await _service.fetchMySubscriptions(userId: userId);
       _buildIndex(result.subscriptions);
       _approvedAccessFromServer = result.hasApprovedVehicleAccess;
+      _salvageAccessFromServer = result.hasSalvageAccess;
       _loaded = true;
     } catch (e, st) {
       debugPrint('⚠️ SubscriptionGuardService load error: $e\n$st');

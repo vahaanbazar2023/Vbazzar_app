@@ -23,6 +23,17 @@ class AuctionPush {
 
   /// Screen to open when the user taps the push, or null for pushes this handler doesn't own.
   static String? routeFor(Map<String, dynamic> data) {
+    // Salvage auction pushes carry module = salvage_auction: they open My salvage bids.
+    if (data['module']?.toString() == 'salvage_auction') {
+      return const {
+            autoBidPlaced,
+            autoBidStopped,
+            outbid,
+            'bid_placed',
+          }.contains(_action(data))
+          ? AppRoutes.salvageMyBids
+          : null;
+    }
     switch (_action(data)) {
       case autoBidPlaced:
       case autoBidStopped:
@@ -36,7 +47,9 @@ class AuctionPush {
 
   /// A push arrived while the app is open: refresh whichever auction screens are showing bids.
   static void onReceived(Map<String, dynamic> data) {
-    if (!isAuctionUpdate(data)) return;
+    if (!isAuctionUpdate(data) ||
+        data['module']?.toString() == 'salvage_auction')
+      return;
     try {
       WatchlistController.refreshIfOpen();
       if (Get.isRegistered<VehicleListingController>()) {

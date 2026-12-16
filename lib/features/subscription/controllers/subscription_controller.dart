@@ -74,7 +74,24 @@ class SubscriptionController extends GetxController {
       final only = extraArgs['only_plan_codes'];
       if (only is Iterable) {
         final codes = only.map((e) => e.toString()).toSet();
-        final matching = sortedPlans.where((p) => codes.contains(p.planCode)).toList();
+        final matching = sortedPlans
+            .where((p) => codes.contains(p.planCode))
+            .toList();
+        if (matching.isNotEmpty) {
+          sortedPlans
+            ..clear()
+            ..addAll(matching);
+        }
+      }
+
+      // A module that is sold as a plan add-on (approved vehicles / salvage auction): keep the plans that include
+      // it or offer it as an add-on. None of them: show everything.
+      final onlyAddon = extraArgs['only_addon'];
+      if (onlyAddon is String && onlyAddon.isNotEmpty) {
+        final matching = sortedPlans.where((p) {
+          final a = p.addon(onlyAddon);
+          return a != null && (a.isIncluded || a.isPaid);
+        }).toList();
         if (matching.isNotEmpty) {
           sortedPlans
             ..clear()
@@ -97,7 +114,8 @@ class SubscriptionController extends GetxController {
   }
 
   void onContinue() {
-    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
+    if (!GuestSession.requireSignIn())
+      return; // browsing as guest: ask to sign in
     if (selectedPlan == null) return;
     Get.toNamed(
       AppRoutes.subscriptionConfirm,
