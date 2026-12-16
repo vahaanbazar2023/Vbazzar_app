@@ -2741,6 +2741,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'नीलामियां अभी लाइव हैं — समय समाप्त होने से पहले बोली लगाएं';
 
   @override
+  String get approvedVehiclesSubtitle =>
+      'जाँची हुई गाड़ियाँ, खरीदने के लिए तैयार — कोई बोली नहीं';
+
+  @override
   String get liveBadge => 'LIVE';
 
   @override
@@ -7951,6 +7955,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vrExpired => 'समाप्त';
+
+  @override
+  String get vrClear => 'कोई समस्या नहीं';
 
   @override
   String get vrfOwnerName => 'मालिक का नाम';

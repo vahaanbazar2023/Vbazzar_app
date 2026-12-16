@@ -2779,6 +2779,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'தற்போது நேரலையில் உள்ள ஏலங்கள் — நேரம் முடிவதற்குள் இப்போதே ஏலம் கோருங்கள்';
 
   @override
+  String get approvedVehiclesSubtitle =>
+      'சரிபார்க்கப்பட்ட வாகனங்கள், வாங்கத் தயார் — ஏலம் இல்லை';
+
+  @override
   String get liveBadge => 'நேரலை';
 
   @override
@@ -8074,6 +8078,9 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get vrExpired => 'காலாவதியானது';
+
+  @override
+  String get vrClear => 'பிரச்சனை இல்லை';
 
   @override
   String get vrfOwnerName => 'உரிமையாளர் பெயர்';

@@ -970,6 +970,10 @@
   "auctionZone": "Auction Zone",
   "chooseAnyOne": "Choose any one",
   "liveAuctionSubtitle": "Auctions currently live — bid now before time runs out",
+  "approvedVehiclesSubtitle": "Verified vehicles, ready to buy — no bidding",
+  "@approvedVehiclesSubtitle": {
+    "description": "Auction Zone: the Approved Vehicles card. They are sold at a fixed price, not auctioned."
+  },
   "liveBadge": "LIVE",
   "auctionKnowCondition": "Know the real condition of your vehicle.",
   "liveTab": "Live",
@@ -3746,6 +3750,10 @@
     }
   },
   "vrExpired": "Expired",
+  "vrClear": "Clear",
+  "@vrClear": {
+    "description": "RC details: the vehicle is not blacklisted."
+  },
   "vrfOwnerName": "Owner name",
   "vrfFatherName": "Father's name",
   "vrfPresentAddress": "Present address",

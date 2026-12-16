@@ -260,8 +260,7 @@ class _ProfilePage extends StatelessWidget {
                   ),
                   _Item(
                     iconData: Icons.badge_outlined,
-                    iconBg: const Color(0xFFE3EBFF),
-                    chipColor: const Color(0xFF1E40AF),
+                    iconBg: AppColors.lightOrangeBackground,
                     label: context.l10n.vrMyReportsTitle,
                     subtitle: context.l10n.vrMyReportsSubtitle,
                     onTap: () => Get.toNamed(AppRoutes.myVehicleReports),

@@ -119,7 +119,7 @@ class _AuctionTypeScreenState extends State<AuctionTypeScreen> {
                       kind: _AuctionKind.approved,
                       imagePath: 'assets/images/png/goverment_inventory.png',
                       title: context.l10n.approvedVehicles,
-                      subtitle: context.l10n.liveAuctionSubtitle,
+                      subtitle: context.l10n.approvedVehiclesSubtitle,
                       badgeLabel: context.l10n.aucVerified,
                       icon: Icons.verified_rounded,
                       locked: snap.data == false,

@@ -2753,6 +2753,10 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഇപ്പോൾ തത്സമയമുള്ള ലേലങ്ങൾ — സമയം തീരുംമുമ്പ് ബിഡ് ചെയ്യൂ';
 
   @override
+  String get approvedVehiclesSubtitle =>
+      'പരിശോധിച്ച വാഹനങ്ങൾ, വാങ്ങാൻ തയ്യാർ — ലേലം ഇല്ല';
+
+  @override
   String get liveBadge => 'തത്സമയം';
 
   @override
@@ -8030,6 +8034,9 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get vrExpired => 'കാലഹരണപ്പെട്ടു';
+
+  @override
+  String get vrClear => 'പ്രശ്നമില്ല';
 
   @override
   String get vrfOwnerName => 'ഉടമയുടെ പേര്';
