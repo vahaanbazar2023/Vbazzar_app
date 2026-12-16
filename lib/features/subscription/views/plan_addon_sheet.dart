@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/design_system/design_system.dart';
@@ -11,12 +12,19 @@ import '../services/plan_addon_gate.dart';
 
 /// Before paying for an auction access plan: what it includes, and the add-ons (Approved Vehicles / Salvage Auction)
 /// the user can tick for their price. Returns the ticked add-on codes, or null when closed without paying.
+///
+/// [queuedAfter]: the user's running auction plan ends then, so this plan starts after it; add-ons open today.
 Future<List<String>?> showPlanAddonSheet(
   SubscriptionPlan plan, {
   Iterable<String> preselect = const [],
+  DateTime? queuedAfter,
 }) {
   return Get.bottomSheet<List<String>>(
-    PlanAddonSheet(plan: plan, preselect: preselect.toSet()),
+    PlanAddonSheet(
+      plan: plan,
+      preselect: preselect.toSet(),
+      queuedAfter: queuedAfter,
+    ),
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
   );
@@ -25,11 +33,13 @@ Future<List<String>?> showPlanAddonSheet(
 class PlanAddonSheet extends StatefulWidget {
   final SubscriptionPlan plan;
   final Set<String> preselect;
+  final DateTime? queuedAfter;
 
   const PlanAddonSheet({
     super.key,
     required this.plan,
     this.preselect = const {},
+    this.queuedAfter,
   });
 
   @override
@@ -186,6 +196,19 @@ class _PlanAddonSheetState extends State<PlanAddonSheet> {
               l.addonEndsWithPlan,
               style: text.copyWith(fontSize: 11.sp, color: AppColors.grey600),
             ),
+            if (widget.queuedAfter != null) ...[
+              SizedBox(height: 4.h),
+              Text(
+                l.addonQueuedNote(
+                  DateFormat('d MMM yyyy').format(widget.queuedAfter!),
+                ),
+                key: const Key('addonQueuedNote'),
+                style: text.copyWith(
+                  fontSize: 11.sp,
+                  color: const Color(0xFF2E7D32),
+                ),
+              ),
+            ],
             Divider(height: 22.h),
             Row(
               children: [

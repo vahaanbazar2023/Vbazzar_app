@@ -2191,5 +2191,18 @@
   "salvStatusWonPayPending": "గెలిచారు · చెల్లింపు పెండింగ్",
   "salvStatusRejected": "ఆమోదించబడలేదు",
   "salvStatusBackedOut": "వెనక్కి తీసుకోబడింది",
-  "salvWinningLetter": "విజేత లేఖ"
+  "salvWinningLetter": "విజేత లేఖ",
+  "addonOnlyTitle": "మీ దగ్గర ఇప్పటికే {plan} ఉంది",
+  "addonOnlySubtitle": "యాడ్-ఆన్‌లకు మాత్రమే చెల్లించండి. ఇవి ఇప్పుడే తెరుచుకుని, మీ ప్లాన్ ముగిసే {date} వరకు ఉంటాయి.",
+  "addonOnlyRenewInstead": "బదులుగా {plan} రిన్యూ చేయండి",
+  "addonStateActiveUntil": "{date} వరకు యాక్టివ్",
+  "addonStateCovered": "మరో ప్లాన్ ద్వారా తెరిచి ఉంది",
+  "addonStatePending": "చెల్లింపు నిర్ధారించబడుతోంది",
+  "addonStateNotOffered": "ఈ ప్లాన్‌లో అందుబాటులో లేదు",
+  "addonsOnPlan": "యాడ్-ఆన్‌లు",
+  "addonsBuy": "యాడ్-ఆన్‌లు కొనండి",
+  "addonQueuedNote": "మీ ప్రస్తుత ప్లాన్ {date} వరకు ఉంటుంది; ఇది దాని తర్వాత మొదలవుతుంది. మీరు ఎంచుకునే యాడ్-ఆన్‌లు ఈరోజే తెరుచుకుంటాయి.",
+  "addonsAddedCount": "యాడ్-ఆన్‌లు మీ ప్లాన్‌కు జోడించబడ్డాయి",
+  "addonAddBothFor": "రెండూ {price}కి జోడించండి",
+  "addonBothHint": "మీ ప్లాన్ {other}ను కూడా ఇస్తుంది."
 }

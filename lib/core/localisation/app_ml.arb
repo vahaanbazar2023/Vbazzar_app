@@ -2363,5 +2363,18 @@
   "salvStatusWonPayPending": "വിജയിച്ചു · പേയ്‌മെന്റ് ബാക്കി",
   "salvStatusRejected": "അംഗീകരിച്ചില്ല",
   "salvStatusBackedOut": "പിൻവലിച്ചു",
-  "salvWinningLetter": "വിജയ കത്ത്"
+  "salvWinningLetter": "വിജയ കത്ത്",
+  "addonOnlyTitle": "നിങ്ങൾക്ക് ഇതിനകം {plan} ഉണ്ട്",
+  "addonOnlySubtitle": "ആഡ്-ഓണുകൾക്ക് മാത്രം പണമടയ്ക്കൂ. ഇവ ഇപ്പോൾ തുറക്കും, നിങ്ങളുടെ പ്ലാൻ അവസാനിക്കുന്ന {date} വരെ ലഭിക്കും.",
+  "addonOnlyRenewInstead": "പകരം {plan} പുതുക്കൂ",
+  "addonStateActiveUntil": "{date} വരെ സജീവം",
+  "addonStateCovered": "മറ്റൊരു പ്ലാൻ വഴി തുറന്നിരിക്കുന്നു",
+  "addonStatePending": "പേയ്‌മെന്റ് സ്ഥിരീകരിക്കുന്നു",
+  "addonStateNotOffered": "ഈ പ്ലാനിൽ ലഭ്യമല്ല",
+  "addonsOnPlan": "ആഡ്-ഓണുകൾ",
+  "addonsBuy": "ആഡ്-ഓണുകൾ വാങ്ങൂ",
+  "addonQueuedNote": "നിങ്ങളുടെ ഇപ്പോഴത്തെ പ്ലാൻ {date} വരെ; ഇത് അതിനുശേഷം തുടങ്ങും. തിരഞ്ഞെടുക്കുന്ന ആഡ്-ഓണുകൾ ഇന്നുതന്നെ തുറക്കും.",
+  "addonsAddedCount": "ആഡ്-ഓണുകൾ നിങ്ങളുടെ പ്ലാനിൽ ചേർത്തു",
+  "addonAddBothFor": "രണ്ടും {price}-ന് ചേർക്കൂ",
+  "addonBothHint": "നിങ്ങളുടെ പ്ലാൻ {other}-ഉം നൽകുന്നു."
 }

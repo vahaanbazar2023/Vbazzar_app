@@ -7780,4 +7780,57 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get salvWinningLetter => 'విజేత లేఖ';
+
+  @override
+  String addonOnlyTitle(String plan) {
+    return 'మీ దగ్గర ఇప్పటికే $plan ఉంది';
+  }
+
+  @override
+  String addonOnlySubtitle(String date) {
+    return 'యాడ్-ఆన్‌లకు మాత్రమే చెల్లించండి. ఇవి ఇప్పుడే తెరుచుకుని, మీ ప్లాన్ ముగిసే $date వరకు ఉంటాయి.';
+  }
+
+  @override
+  String addonOnlyRenewInstead(String plan) {
+    return 'బదులుగా $plan రిన్యూ చేయండి';
+  }
+
+  @override
+  String addonStateActiveUntil(String date) {
+    return '$date వరకు యాక్టివ్';
+  }
+
+  @override
+  String get addonStateCovered => 'మరో ప్లాన్ ద్వారా తెరిచి ఉంది';
+
+  @override
+  String get addonStatePending => 'చెల్లింపు నిర్ధారించబడుతోంది';
+
+  @override
+  String get addonStateNotOffered => 'ఈ ప్లాన్‌లో అందుబాటులో లేదు';
+
+  @override
+  String get addonsOnPlan => 'యాడ్-ఆన్‌లు';
+
+  @override
+  String get addonsBuy => 'యాడ్-ఆన్‌లు కొనండి';
+
+  @override
+  String addonQueuedNote(String date) {
+    return 'మీ ప్రస్తుత ప్లాన్ $date వరకు ఉంటుంది; ఇది దాని తర్వాత మొదలవుతుంది. మీరు ఎంచుకునే యాడ్-ఆన్‌లు ఈరోజే తెరుచుకుంటాయి.';
+  }
+
+  @override
+  String get addonsAddedCount => 'యాడ్-ఆన్‌లు మీ ప్లాన్‌కు జోడించబడ్డాయి';
+
+  @override
+  String addonAddBothFor(String price) {
+    return 'రెండూ $priceకి జోడించండి';
+  }
+
+  @override
+  String addonBothHint(String other) {
+    return 'మీ ప్లాన్ $otherను కూడా ఇస్తుంది.';
+  }
 }

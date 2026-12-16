@@ -1,4 +1,6 @@
+import '../services/plan_addon_gate.dart';
 import 'plan_addon_sheet.dart';
+import 'running_plan_addon_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -186,9 +188,30 @@ mixin _PlanPayment<T extends StatefulWidget> on State<T> {
     if (source == SubscriptionTypeCode.auction && plan.paidAddons.isNotEmpty) {
       final args = Get.arguments is Map ? Get.arguments as Map : const {};
       final preselect = args['preselect_addons'] is Iterable
-          ? (args['preselect_addons'] as Iterable).map((e) => '$e')
+          ? (args['preselect_addons'] as Iterable).map((e) => '$e').toList()
           : const <String>[];
-      final picked = await showPlanAddonSheet(plan, preselect: preselect);
+      final mine = await fetchMyPlanAddons();
+      // Already running this plan with add-ons left to buy: sell just the add-ons (or renew, if they want that).
+      final running = mine?.runningCopyWithAddons(plan.planCode);
+      if (running != null) {
+        final choice = await showRunningPlanAddonSheet(
+          running,
+          preselect: preselect,
+          offerRenew: true,
+        );
+        if (choice == null) return; // closed
+        if (!choice.renew) {
+          if (await buyAddonsOnPlan(running, choice.addons)) {
+            _navigateAfterPayment(source);
+          }
+          return;
+        }
+      }
+      final picked = await showPlanAddonSheet(
+        plan,
+        preselect: preselect,
+        queuedAfter: mine?.runningUntil,
+      );
       if (picked == null) return; // closed without paying
       addons = picked;
       amount =

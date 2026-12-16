@@ -7788,4 +7788,57 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get salvWinningLetter => 'വിജയ കത്ത്';
+
+  @override
+  String addonOnlyTitle(String plan) {
+    return 'നിങ്ങൾക്ക് ഇതിനകം $plan ഉണ്ട്';
+  }
+
+  @override
+  String addonOnlySubtitle(String date) {
+    return 'ആഡ്-ഓണുകൾക്ക് മാത്രം പണമടയ്ക്കൂ. ഇവ ഇപ്പോൾ തുറക്കും, നിങ്ങളുടെ പ്ലാൻ അവസാനിക്കുന്ന $date വരെ ലഭിക്കും.';
+  }
+
+  @override
+  String addonOnlyRenewInstead(String plan) {
+    return 'പകരം $plan പുതുക്കൂ';
+  }
+
+  @override
+  String addonStateActiveUntil(String date) {
+    return '$date വരെ സജീവം';
+  }
+
+  @override
+  String get addonStateCovered => 'മറ്റൊരു പ്ലാൻ വഴി തുറന്നിരിക്കുന്നു';
+
+  @override
+  String get addonStatePending => 'പേയ്‌മെന്റ് സ്ഥിരീകരിക്കുന്നു';
+
+  @override
+  String get addonStateNotOffered => 'ഈ പ്ലാനിൽ ലഭ്യമല്ല';
+
+  @override
+  String get addonsOnPlan => 'ആഡ്-ഓണുകൾ';
+
+  @override
+  String get addonsBuy => 'ആഡ്-ഓണുകൾ വാങ്ങൂ';
+
+  @override
+  String addonQueuedNote(String date) {
+    return 'നിങ്ങളുടെ ഇപ്പോഴത്തെ പ്ലാൻ $date വരെ; ഇത് അതിനുശേഷം തുടങ്ങും. തിരഞ്ഞെടുക്കുന്ന ആഡ്-ഓണുകൾ ഇന്നുതന്നെ തുറക്കും.';
+  }
+
+  @override
+  String get addonsAddedCount => 'ആഡ്-ഓണുകൾ നിങ്ങളുടെ പ്ലാനിൽ ചേർത്തു';
+
+  @override
+  String addonAddBothFor(String price) {
+    return 'രണ്ടും $price-ന് ചേർക്കൂ';
+  }
+
+  @override
+  String addonBothHint(String other) {
+    return 'നിങ്ങളുടെ പ്ലാൻ $other-ഉം നൽകുന്നു.';
+  }
 }

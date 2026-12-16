@@ -7692,4 +7692,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salvWinningLetter => 'Winning letter';
+
+  @override
+  String addonOnlyTitle(String plan) {
+    return 'You already have $plan';
+  }
+
+  @override
+  String addonOnlySubtitle(String date) {
+    return 'Pay only for the add-ons. They open now and run until $date, when your plan ends.';
+  }
+
+  @override
+  String addonOnlyRenewInstead(String plan) {
+    return 'Renew $plan instead';
+  }
+
+  @override
+  String addonStateActiveUntil(String date) {
+    return 'Active until $date';
+  }
+
+  @override
+  String get addonStateCovered => 'Open through another plan';
+
+  @override
+  String get addonStatePending => 'Payment being confirmed';
+
+  @override
+  String get addonStateNotOffered => 'Not offered on this plan';
+
+  @override
+  String get addonsOnPlan => 'Add-ons';
+
+  @override
+  String get addonsBuy => 'Buy add-ons';
+
+  @override
+  String addonQueuedNote(String date) {
+    return 'Your current plan runs until $date; this one starts after it. Add-ons you pick open today.';
+  }
+
+  @override
+  String get addonsAddedCount => 'Add-ons added to your plan';
+
+  @override
+  String addonAddBothFor(String price) {
+    return 'Add both for $price';
+  }
+
+  @override
+  String addonBothHint(String other) {
+    return 'Your plan also offers $other.';
+  }
 }

@@ -82,6 +82,11 @@ Future<bool> ensureModuleAccess(String addonCode) async {
     barrierColor: Colors.black54,
   );
   if (choice == 'buy' && plan != null) return buyAddonOnPlan(plan, addonCode);
+  if (choice == 'both' && plan != null) {
+    // One payment for the module tapped and the other add-on the plan sells.
+    final ok = await buyAddonsOnPlan(plan, [addonCode, otherAddon(addonCode)]);
+    return ok && await hasModuleAccess(addonCode);
+  }
   if (choice == 'plans') openPlansWithAddon(addonCode);
   return false;
 }
@@ -103,6 +108,17 @@ void openPlansWithAddon(String addonCode) {
 
 /// Pays for [addonCode] on the running [plan]. True once it is paid and the access cache is refreshed.
 Future<bool> buyAddonOnPlan(RunningAuctionPlan plan, String addonCode) async {
+  final ok = await buyAddonsOnPlan(plan, [addonCode]);
+  return ok && await hasModuleAccess(addonCode);
+}
+
+/// Pays for [addonCodes] on the running [plan] in one payment (the plan itself is not bought again).
+/// True once it is paid and the access cache is refreshed.
+Future<bool> buyAddonsOnPlan(
+  RunningAuctionPlan plan,
+  List<String> addonCodes,
+) async {
+  if (addonCodes.isEmpty) return false;
   final pc = Get.put(PaymentController());
   pc.reset();
   var paid = false;
@@ -115,16 +131,24 @@ Future<bool> buyAddonOnPlan(RunningAuctionPlan plan, String addonCode) async {
   };
   final ok = await pc.buyPlanAddons(
     userSubCode: plan.userSubCode,
-    addons: [addonCode],
+    addons: addonCodes,
   );
   if (!ok || !paid) return false;
   await SubscriptionGuardService.to.invalidateAndReload();
   CustomSnackbar.show(
-    message: appL10n.addonAdded(addonName(addonCode)),
+    message: addonCodes.length == 1
+        ? appL10n.addonAdded(addonName(addonCodes.first))
+        : appL10n.addonsAddedCount,
     type: SnackbarType.success,
   );
-  return hasModuleAccess(addonCode);
+  return true;
 }
+
+/// The other add-on (approved vehicles <-> salvage auction).
+String otherAddon(String addonCode) =>
+    addonCode == PlanAddonCode.approvedVehicles
+    ? PlanAddonCode.salvageAuction
+    : PlanAddonCode.approvedVehicles;
 
 String addonName(String addonCode) =>
     addonCode == PlanAddonCode.approvedVehicles
@@ -157,6 +181,9 @@ class ModuleLockedDialog extends StatelessWidget {
     final name = addonName(addonCode);
     final p = plan;
     final price = p?.addon(addonCode)?.price ?? 0;
+    // The running plan also sells the other add-on: offer both in one payment.
+    final other = p?.addon(otherAddon(addonCode));
+    final both = other != null && other.canBuy ? price + (other.price ?? 0) : null;
     final until = p?.endDate == null
         ? null
         : DateFormat('d MMM yyyy').format(p!.endDate!);
@@ -220,6 +247,43 @@ class ModuleLockedDialog extends StatelessWidget {
                   onPressed: () => Get.back(result: 'buy'),
                 ),
               ),
+              if (both != null) ...[
+                SizedBox(height: 8.h),
+                SizedBox(
+                  width: double.infinity,
+                  height: 44.h,
+                  child: OutlinedButton(
+                    key: const Key('moduleLockedBuyBoth'),
+                    onPressed: () => Get.back(result: 'both'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                      side: const BorderSide(color: AppColors.primary),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(24.r),
+                      ),
+                    ),
+                    child: Text(
+                      context.l10n.addonAddBothFor(formatRupees(both)),
+                      style: TextStyle(
+                        fontFamily: 'Montserrat',
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 4.h),
+                Text(
+                  context.l10n.addonBothHint(addonName(otherAddon(addonCode))),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontSize: 11.sp,
+                    color: AppColors.grey600,
+                  ),
+                ),
+              ],
               SizedBox(height: 4.h),
               TextButton(
                 onPressed: () => Get.back(result: 'plans'),

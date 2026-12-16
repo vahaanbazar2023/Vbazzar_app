@@ -2425,5 +2425,18 @@
   "salvStatusWonPayPending": "जीते · भुगतान बाकी",
   "salvStatusRejected": "स्वीकृत नहीं",
   "salvStatusBackedOut": "वापस लिया गया",
-  "salvWinningLetter": "विजेता पत्र"
+  "salvWinningLetter": "विजेता पत्र",
+  "addonOnlyTitle": "आपके पास पहले से {plan} है",
+  "addonOnlySubtitle": "सिर्फ ऐड-ऑन का भुगतान करें। ये अभी खुलेंगे और {date} तक चलेंगे, जब आपका प्लान खत्म होगा।",
+  "addonOnlyRenewInstead": "इसके बजाय {plan} रिन्यू करें",
+  "addonStateActiveUntil": "{date} तक सक्रिय",
+  "addonStateCovered": "दूसरे प्लान से खुला है",
+  "addonStatePending": "भुगतान की पुष्टि हो रही है",
+  "addonStateNotOffered": "इस प्लान पर उपलब्ध नहीं",
+  "addonsOnPlan": "ऐड-ऑन",
+  "addonsBuy": "ऐड-ऑन खरीदें",
+  "addonQueuedNote": "आपका मौजूदा प्लान {date} तक चलेगा; यह उसके बाद शुरू होगा। चुने गए ऐड-ऑन आज ही खुलेंगे।",
+  "addonsAddedCount": "ऐड-ऑन आपके प्लान में जोड़े गए",
+  "addonAddBothFor": "दोनों {price} में जोड़ें",
+  "addonBothHint": "आपका प्लान {other} भी देता है।"
 }

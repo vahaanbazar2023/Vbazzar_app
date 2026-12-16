@@ -14091,6 +14091,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Winning letter'**
   String get salvWinningLetter;
+
+  /// No description provided for @addonOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {plan}'**
+  String addonOnlyTitle(String plan);
+
+  /// No description provided for @addonOnlySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay only for the add-ons. They open now and run until {date}, when your plan ends.'**
+  String addonOnlySubtitle(String date);
+
+  /// No description provided for @addonOnlyRenewInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew {plan} instead'**
+  String addonOnlyRenewInstead(String plan);
+
+  /// No description provided for @addonStateActiveUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date}'**
+  String addonStateActiveUntil(String date);
+
+  /// No description provided for @addonStateCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Open through another plan'**
+  String get addonStateCovered;
+
+  /// No description provided for @addonStatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment being confirmed'**
+  String get addonStatePending;
+
+  /// No description provided for @addonStateNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not offered on this plan'**
+  String get addonStateNotOffered;
+
+  /// No description provided for @addonsOnPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons'**
+  String get addonsOnPlan;
+
+  /// No description provided for @addonsBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy add-ons'**
+  String get addonsBuy;
+
+  /// No description provided for @addonQueuedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan runs until {date}; this one starts after it. Add-ons you pick open today.'**
+  String addonQueuedNote(String date);
+
+  /// No description provided for @addonsAddedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons added to your plan'**
+  String get addonsAddedCount;
+
+  /// No description provided for @addonAddBothFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add both for {price}'**
+  String addonAddBothFor(String price);
+
+  /// No description provided for @addonBothHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan also offers {other}.'**
+  String addonBothHint(String other);
 }
 
 class _AppLocalizationsDelegate

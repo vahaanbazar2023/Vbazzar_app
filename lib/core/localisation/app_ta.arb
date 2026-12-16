@@ -2363,5 +2363,18 @@
   "salvStatusWonPayPending": "வென்றீர்கள் · கட்டணம் நிலுவை",
   "salvStatusRejected": "அங்கீகரிக்கப்படவில்லை",
   "salvStatusBackedOut": "திரும்பப் பெறப்பட்டது",
-  "salvWinningLetter": "வெற்றிக் கடிதம்"
+  "salvWinningLetter": "வெற்றிக் கடிதம்",
+  "addonOnlyTitle": "உங்களிடம் ஏற்கனவே {plan} உள்ளது",
+  "addonOnlySubtitle": "ஆட்-ஆன்களுக்கு மட்டும் செலுத்தவும். இவை இப்போதே திறந்து, உங்கள் திட்டம் முடியும் {date} வரை இருக்கும்.",
+  "addonOnlyRenewInstead": "பதிலாக {plan} புதுப்பிக்கவும்",
+  "addonStateActiveUntil": "{date} வரை செயலில்",
+  "addonStateCovered": "மற்றொரு திட்டம் மூலம் திறந்துள்ளது",
+  "addonStatePending": "கட்டணம் உறுதிசெய்யப்படுகிறது",
+  "addonStateNotOffered": "இந்தத் திட்டத்தில் கிடைக்காது",
+  "addonsOnPlan": "ஆட்-ஆன்கள்",
+  "addonsBuy": "ஆட்-ஆன்கள் வாங்கவும்",
+  "addonQueuedNote": "உங்கள் தற்போதைய திட்டம் {date} வரை இருக்கும்; இது அதன் பிறகு தொடங்கும். நீங்கள் தேர்ந்தெடுக்கும் ஆட்-ஆன்கள் இன்றே திறக்கும்.",
+  "addonsAddedCount": "ஆட்-ஆன்கள் உங்கள் திட்டத்தில் சேர்க்கப்பட்டன",
+  "addonAddBothFor": "இரண்டையும் {price}க்கு சேர்க்கவும்",
+  "addonBothHint": "உங்கள் திட்டம் {other}-ஐயும் வழங்குகிறது."
 }

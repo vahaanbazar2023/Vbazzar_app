@@ -2363,5 +2363,18 @@
   "salvStatusWonPayPending": "ಗೆದ್ದಿದ್ದೀರಿ · ಪಾವತಿ ಬಾಕಿ",
   "salvStatusRejected": "ಅನುಮೋದಿಸಲಾಗಿಲ್ಲ",
   "salvStatusBackedOut": "ಹಿಂತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ",
-  "salvWinningLetter": "ವಿಜೇತ ಪತ್ರ"
+  "salvWinningLetter": "ವಿಜೇತ ಪತ್ರ",
+  "addonOnlyTitle": "ನಿಮ್ಮ ಬಳಿ ಈಗಾಗಲೇ {plan} ಇದೆ",
+  "addonOnlySubtitle": "ಆಡ್-ಆನ್‌ಗಳಿಗೆ ಮಾತ್ರ ಪಾವತಿಸಿ. ಇವು ಈಗಲೇ ತೆರೆದು, ನಿಮ್ಮ ಪ್ಲಾನ್ ಮುಗಿಯುವ {date} ವರೆಗೆ ಇರುತ್ತವೆ.",
+  "addonOnlyRenewInstead": "ಬದಲಿಗೆ {plan} ನವೀಕರಿಸಿ",
+  "addonStateActiveUntil": "{date} ವರೆಗೆ ಸಕ್ರಿಯ",
+  "addonStateCovered": "ಇನ್ನೊಂದು ಪ್ಲಾನ್ ಮೂಲಕ ತೆರೆದಿದೆ",
+  "addonStatePending": "ಪಾವತಿ ದೃಢೀಕರಿಸಲಾಗುತ್ತಿದೆ",
+  "addonStateNotOffered": "ಈ ಪ್ಲಾನ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ",
+  "addonsOnPlan": "ಆಡ್-ಆನ್‌ಗಳು",
+  "addonsBuy": "ಆಡ್-ಆನ್‌ಗಳನ್ನು ಖರೀದಿಸಿ",
+  "addonQueuedNote": "ನಿಮ್ಮ ಈಗಿನ ಪ್ಲಾನ್ {date} ವರೆಗೆ ಇರುತ್ತದೆ; ಇದು ಅದರ ನಂತರ ಶುರುವಾಗುತ್ತದೆ. ನೀವು ಆಯ್ಕೆಮಾಡುವ ಆಡ್-ಆನ್‌ಗಳು ಇಂದೇ ತೆರೆಯುತ್ತವೆ.",
+  "addonsAddedCount": "ಆಡ್-ಆನ್‌ಗಳನ್ನು ನಿಮ್ಮ ಪ್ಲಾನ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ",
+  "addonAddBothFor": "ಎರಡನ್ನೂ {price}ಗೆ ಸೇರಿಸಿ",
+  "addonBothHint": "ನಿಮ್ಮ ಪ್ಲಾನ್ {other} ಅನ್ನೂ ನೀಡುತ್ತದೆ."
 }

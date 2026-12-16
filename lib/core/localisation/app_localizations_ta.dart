@@ -7831,4 +7831,57 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get salvWinningLetter => 'வெற்றிக் கடிதம்';
+
+  @override
+  String addonOnlyTitle(String plan) {
+    return 'உங்களிடம் ஏற்கனவே $plan உள்ளது';
+  }
+
+  @override
+  String addonOnlySubtitle(String date) {
+    return 'ஆட்-ஆன்களுக்கு மட்டும் செலுத்தவும். இவை இப்போதே திறந்து, உங்கள் திட்டம் முடியும் $date வரை இருக்கும்.';
+  }
+
+  @override
+  String addonOnlyRenewInstead(String plan) {
+    return 'பதிலாக $plan புதுப்பிக்கவும்';
+  }
+
+  @override
+  String addonStateActiveUntil(String date) {
+    return '$date வரை செயலில்';
+  }
+
+  @override
+  String get addonStateCovered => 'மற்றொரு திட்டம் மூலம் திறந்துள்ளது';
+
+  @override
+  String get addonStatePending => 'கட்டணம் உறுதிசெய்யப்படுகிறது';
+
+  @override
+  String get addonStateNotOffered => 'இந்தத் திட்டத்தில் கிடைக்காது';
+
+  @override
+  String get addonsOnPlan => 'ஆட்-ஆன்கள்';
+
+  @override
+  String get addonsBuy => 'ஆட்-ஆன்கள் வாங்கவும்';
+
+  @override
+  String addonQueuedNote(String date) {
+    return 'உங்கள் தற்போதைய திட்டம் $date வரை இருக்கும்; இது அதன் பிறகு தொடங்கும். நீங்கள் தேர்ந்தெடுக்கும் ஆட்-ஆன்கள் இன்றே திறக்கும்.';
+  }
+
+  @override
+  String get addonsAddedCount => 'ஆட்-ஆன்கள் உங்கள் திட்டத்தில் சேர்க்கப்பட்டன';
+
+  @override
+  String addonAddBothFor(String price) {
+    return 'இரண்டையும் $priceக்கு சேர்க்கவும்';
+  }
+
+  @override
+  String addonBothHint(String other) {
+    return 'உங்கள் திட்டம் $other-ஐயும் வழங்குகிறது.';
+  }
 }
