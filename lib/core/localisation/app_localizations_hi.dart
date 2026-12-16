@@ -8068,4 +8068,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vrfDepreciation => 'मूल्यह्रास';
+
+  @override
+  String get auctionUnlockTitle => 'ऑक्शन ज़ोन अनलॉक करें';
+
+  @override
+  String get auctionUnlockSubtitle =>
+      'एक प्लान चुनें। हर प्लान में लाइव बिडिंग खुलती है; जहाँ प्लान में मिले, अप्रूव्ड वाहन या इंश्योरेंस साल्वेज जोड़ें।';
+
+  @override
+  String get auctionUnlockNoPlans =>
+      'अभी कोई ऑक्शन प्लान उपलब्ध नहीं है। कृपया बाद में प्रयास करें।';
+
+  @override
+  String get addonNotOnPlan => 'इस प्लान में नहीं';
 }

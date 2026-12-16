@@ -9,6 +9,9 @@ import '../../../core/storage/storage_keys.dart';
 import '../../../routes/app_routes.dart';
 import '../../app_tour/screen_tour.dart';
 import '../../subscription/models/plan_addon.dart';
+import '../../subscription/models/user_subscription.dart';
+import '../../subscription/services/subscription_guard_service.dart';
+import '../../subscription/views/auction_plans_screen.dart';
 import '../../subscription/services/plan_addon_gate.dart';
 import '../controllers/auction_controller.dart';
 
@@ -19,8 +22,41 @@ const _kGradient = LinearGradient(
   colors: [AppColors.ctaGradientStart, AppColors.ctaGradientEnd],
 );
 
-class AuctionTypeScreen extends StatelessWidget {
+/// Whether the user has auction access (a running SUBT001 plan, or a held auction deposit).
+Future<bool> hasAuctionPlan() async {
+  final guard = SubscriptionGuardService.to;
+  await guard.ensureLoaded();
+  return guard.hasActiveSubscription(SubscriptionTypeCode.auction);
+}
+
+class AuctionTypeScreen extends StatefulWidget {
   const AuctionTypeScreen({super.key});
+
+  @override
+  State<AuctionTypeScreen> createState() => _AuctionTypeScreenState();
+}
+
+class _AuctionTypeScreenState extends State<AuctionTypeScreen> {
+  // Read once per build of the lock state; refreshed after a plan or add-on is bought here.
+  late Future<bool> _plan;
+  late Future<bool> _approved;
+  late Future<bool> _salvage;
+
+  @override
+  void initState() {
+    super.initState();
+    _readAccess();
+  }
+
+  void _readAccess() {
+    _plan = hasAuctionPlan();
+    _approved = hasModuleAccess(PlanAddonCode.approvedVehicles);
+    _salvage = hasModuleAccess(PlanAddonCode.salvageAuction);
+  }
+
+  void _refresh() {
+    if (mounted) setState(_readAccess);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,13 +91,19 @@ class AuctionTypeScreen extends StatelessWidget {
               Expanded(
                 child: TourAnchor(
                   id: 'aucTypeLive',
-                  child: _TypeCard(
-                    kind: _AuctionKind.live,
-                    imagePath: 'assets/images/png/live_bidding.png',
-                    title: AuctionType.label(AuctionType.live),
-                    subtitle: context.l10n.liveAuctionSubtitle,
-                    badgeLabel: context.l10n.liveBadge,
-                    icon: Icons.gavel_rounded,
+                  // Live bidding: locked until the user has an auction access plan.
+                  child: FutureBuilder<bool>(
+                    future: _plan,
+                    builder: (context, snap) => _TypeCard(
+                      kind: _AuctionKind.live,
+                      imagePath: 'assets/images/png/live_bidding.png',
+                      title: AuctionType.label(AuctionType.live),
+                      subtitle: context.l10n.liveAuctionSubtitle,
+                      badgeLabel: context.l10n.liveBadge,
+                      icon: Icons.gavel_rounded,
+                      locked: snap.data == false,
+                      onAccessChanged: _refresh,
+                    ),
                   ),
                 ),
               ),
@@ -71,8 +113,9 @@ class AuctionTypeScreen extends StatelessWidget {
                 child: TourAnchor(
                   id: 'aucTypeApproved',
                   child: FutureBuilder<bool>(
-                    future: hasModuleAccess(PlanAddonCode.approvedVehicles),
+                    future: _approved,
                     builder: (context, snap) => _TypeCard(
+                      onAccessChanged: _refresh,
                       kind: _AuctionKind.approved,
                       imagePath: 'assets/images/png/goverment_inventory.png',
                       title: context.l10n.approvedVehicles,
@@ -90,8 +133,9 @@ class AuctionTypeScreen extends StatelessWidget {
                 child: TourAnchor(
                   id: 'aucTypeSalvage',
                   child: FutureBuilder<bool>(
-                    future: hasModuleAccess(PlanAddonCode.salvageAuction),
+                    future: _salvage,
                     builder: (context, snap) => _TypeCard(
+                      onAccessChanged: _refresh,
                       kind: _AuctionKind.salvage,
                       imagePath: 'assets/images/png/salvage_auction.jpg',
                       title: context.l10n.insuranceSalvageAuction,
@@ -124,6 +168,9 @@ class _TypeCard extends StatelessWidget {
   /// Shows a lock over the image (a module the user's plan doesn't include).
   final bool locked;
 
+  /// Called after the user bought a plan or add-on from this card, so the locks are read again.
+  final VoidCallback? onAccessChanged;
+
   const _TypeCard({
     required this.kind,
     required this.imagePath,
@@ -132,6 +179,7 @@ class _TypeCard extends StatelessWidget {
     required this.badgeLabel,
     required this.icon,
     this.locked = false,
+    this.onAccessChanged,
   });
 
   @override
@@ -140,11 +188,16 @@ class _TypeCard extends StatelessWidget {
       onTap: () async {
         switch (kind) {
           case _AuctionKind.live:
+            if (!await hasAuctionPlan()) {
+              // No auction plan: every plan and the deposit; live bidding opens once one is paid.
+              if (!await showAuctionPlans()) return;
+              onAccessChanged?.call();
+            }
             Get.toNamed(AppRoutes.auctionCategory);
           case _AuctionKind.approved:
-            if (!await ensureModuleAccess(PlanAddonCode.approvedVehicles)) {
-              return;
-            }
+            final ok = await ensureModuleAccess(PlanAddonCode.approvedVehicles);
+            onAccessChanged?.call();
+            if (!ok) return;
             final userType =
                 await SecureStorageService.to.read(StorageKeys.userType) ?? '';
             if (userType.toUpperCase().trim() == 'VENDOR') {
@@ -153,7 +206,9 @@ class _TypeCard extends StatelessWidget {
               Get.toNamed(AppRoutes.approvedVehicleCategory);
             }
           case _AuctionKind.salvage:
-            if (!await ensureModuleAccess(PlanAddonCode.salvageAuction)) return;
+            final ok = await ensureModuleAccess(PlanAddonCode.salvageAuction);
+            onAccessChanged?.call();
+            if (!ok) return;
             Get.toNamed(AppRoutes.salvageAuctions);
         }
       },

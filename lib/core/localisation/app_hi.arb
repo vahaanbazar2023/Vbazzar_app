@@ -2533,5 +2533,9 @@
   "vrfRegistrationYear": "पंजीकरण वर्ष",
   "vrfAgeYears": "उम्र (वर्ष)",
   "vrfOriginalPrice": "मूल एक्स-शोरूम कीमत",
-  "vrfDepreciation": "मूल्यह्रास"
+  "vrfDepreciation": "मूल्यह्रास",
+  "auctionUnlockTitle": "ऑक्शन ज़ोन अनलॉक करें",
+  "auctionUnlockSubtitle": "एक प्लान चुनें। हर प्लान में लाइव बिडिंग खुलती है; जहाँ प्लान में मिले, अप्रूव्ड वाहन या इंश्योरेंस साल्वेज जोड़ें।",
+  "auctionUnlockNoPlans": "अभी कोई ऑक्शन प्लान उपलब्ध नहीं है। कृपया बाद में प्रयास करें।",
+  "addonNotOnPlan": "इस प्लान में नहीं"
 }

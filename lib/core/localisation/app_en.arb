@@ -3784,5 +3784,9 @@
   "vrfRegistrationYear": "Registration year",
   "vrfAgeYears": "Age (years)",
   "vrfOriginalPrice": "Original ex-showroom",
-  "vrfDepreciation": "Depreciation"
+  "vrfDepreciation": "Depreciation",
+  "auctionUnlockTitle": "Unlock Auction Zone",
+  "auctionUnlockSubtitle": "Pick a plan. Every plan opens Live Bidding; tick Approved Vehicles or Insurance Salvage where a plan offers them.",
+  "auctionUnlockNoPlans": "No auction plans are on sale right now. Please try again later.",
+  "addonNotOnPlan": "Not on this plan"
 }
