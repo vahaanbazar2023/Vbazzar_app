@@ -7303,4 +7303,779 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adLeadRequestReceived => 'Request received';
+
+  @override
+  String get aucSearchMyBids => 'Search by vehicle or reg. no.';
+
+  @override
+  String get deleteAccountTitle => 'Request account deletion?';
+
+  @override
+  String get deleteAccountBody =>
+      'We\'ll delete your VahaanBazar account and its personal data (name, phone number, email and location) within 30 days. You\'ll be signed out on all your devices now. Any wallet balance, reward coins and active plans on this account will be lost. Payment records are kept only where the law requires it. Changed your mind? Sign in again before then and the request is cancelled.';
+
+  @override
+  String get deleteAccountConfirmButton => 'Request deletion';
+
+  @override
+  String get accountDeleted =>
+      'Deletion requested. Your account will be deleted within 30 days.';
+
+  @override
+  String get deleteAccountFailed =>
+      'We couldn\'t delete your account. Please check your connection and try again.';
+
+  @override
+  String get exploreWithoutSignIn => 'Explore without signing in';
+
+  @override
+  String get guestSignInTitle => 'Sign in to continue';
+
+  @override
+  String get guestSignInBody =>
+      'You can browse vehicles without an account. To bid, buy a plan, save vehicles, contact sellers or sell your vehicle, sign in with your mobile number.';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get guestSessionFailed =>
+      'Couldn\'t open the app right now. Please check your connection and try again.';
+
+  @override
+  String get insuranceSalvageAuction => 'Insurance Salvage Auction';
+
+  @override
+  String get salvageAuction => 'Salvage auction';
+
+  @override
+  String get salvageAuctionSubtitle =>
+      'Accident, flood and fire vehicles from insurers';
+
+  @override
+  String get salvageBadge => 'Salvage';
+
+  @override
+  String get tourAucTypeSalvageTitle => 'Insurance salvage';
+
+  @override
+  String get tourAucTypeSalvageBody =>
+      'Bid on damaged vehicles from insurance claims. Opens with the salvage add-on on your auction plan.';
+
+  @override
+  String addonLockedTitle(String module) {
+    return '$module is locked';
+  }
+
+  @override
+  String addonLockedPickPlan(String module) {
+    return 'Choose an auction plan that includes $module or offers it as an add-on.';
+  }
+
+  @override
+  String addonLockedBuyOnPlan(String module, String plan, String date) {
+    return 'Add $module to your $plan plan. It runs until $date, when the plan ends.';
+  }
+
+  @override
+  String addonLockedBuyOnPlanNoEnd(String module, String plan) {
+    return 'Add $module to your $plan plan. It runs for as long as the plan does.';
+  }
+
+  @override
+  String addonAddFor(String price) {
+    return 'Add for $price';
+  }
+
+  @override
+  String get addonSeePlans => 'See plans';
+
+  @override
+  String get addonUnlock => 'Unlock';
+
+  @override
+  String addonAdded(String module) {
+    return '$module added to your plan';
+  }
+
+  @override
+  String addonPaymentPending(String module) {
+    return 'Your payment for $module is being confirmed. Please try again in a minute.';
+  }
+
+  @override
+  String addonPickPlanSubtitle(String module) {
+    return 'Pick a plan with $module';
+  }
+
+  @override
+  String get addonSalvageUnavailable =>
+      'Salvage auctions are not available yet. Please update the app or try again later.';
+
+  @override
+  String get addonSheetTitle => 'Add more to your plan';
+
+  @override
+  String get addonSheetSubtitle =>
+      'Tick the auctions you also want with this plan.';
+
+  @override
+  String get addonIncluded => 'Included';
+
+  @override
+  String addonAddModule(String module) {
+    return 'Add $module';
+  }
+
+  @override
+  String get addonEndsWithPlan => 'Add-ons end when the plan ends.';
+
+  @override
+  String get addonTotal => 'Total';
+
+  @override
+  String addonPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get salvTabLive => 'Live';
+
+  @override
+  String get salvTabUpcoming => 'Upcoming';
+
+  @override
+  String get salvTabClosingToday => 'Closing today';
+
+  @override
+  String get salvTabClosed => 'Closed';
+
+  @override
+  String get salvMyBids => 'My bids';
+
+  @override
+  String get salvMyWins => 'My wins';
+
+  @override
+  String get salvMyBidsTitle => 'My salvage bids';
+
+  @override
+  String get salvLoadFailed =>
+      'Couldn\'t load. Please check your connection and try again.';
+
+  @override
+  String get salvNoAuctions => 'No salvage auctions here right now.';
+
+  @override
+  String get salvNoVehicles => 'No vehicles found.';
+
+  @override
+  String get salvNoBids => 'You haven\'t bid on a salvage vehicle yet.';
+
+  @override
+  String get salvNoWins => 'No salvage wins yet.';
+
+  @override
+  String salvVehicleCount(int count) {
+    return '$count vehicles';
+  }
+
+  @override
+  String salvStartsIn(String time) {
+    return 'Starts in $time';
+  }
+
+  @override
+  String salvEndsIn(String time) {
+    return 'Ends in $time';
+  }
+
+  @override
+  String get salvEnded => 'Ended';
+
+  @override
+  String get salvSearchHint => 'Search make, model, registration, claim no.';
+
+  @override
+  String salvBidLimit(String amount) {
+    return 'Bid limit: $amount';
+  }
+
+  @override
+  String get salvYouAreHighest => 'You\'re highest';
+
+  @override
+  String get salvOutbid => 'Outbid';
+
+  @override
+  String get salvAutoBidOn => 'Auto-bid on';
+
+  @override
+  String salvStartPrice(String amount) {
+    return 'Starts at $amount';
+  }
+
+  @override
+  String salvHighestBid(String amount) {
+    return 'Highest bid $amount';
+  }
+
+  @override
+  String salvYourBid(String amount) {
+    return 'Your bid $amount';
+  }
+
+  @override
+  String get salvSalvageDetails => 'Salvage details';
+
+  @override
+  String get salvVehicleDetails => 'Vehicle details';
+
+  @override
+  String get salvYard => 'Yard and inspection';
+
+  @override
+  String get salvLossType => 'Loss type';
+
+  @override
+  String get salvInsurer => 'Insurer';
+
+  @override
+  String get salvAccidentDate => 'Date of loss';
+
+  @override
+  String get salvRcStatus => 'RC status';
+
+  @override
+  String get salvDrivable => 'Drivable';
+
+  @override
+  String get salvCertificate => 'Salvage certificate';
+
+  @override
+  String get salvClaimNumber => 'Claim no.';
+
+  @override
+  String get salvDamage => 'Damage';
+
+  @override
+  String get salvRegistration => 'Registration';
+
+  @override
+  String get salvFuel => 'Fuel';
+
+  @override
+  String get salvTransmission => 'Transmission';
+
+  @override
+  String get salvKms => 'Kilometres';
+
+  @override
+  String get salvRto => 'RTO';
+
+  @override
+  String get salvMarketValue => 'Market value';
+
+  @override
+  String get salvRemarks => 'Remarks';
+
+  @override
+  String get salvYardName => 'Yard';
+
+  @override
+  String get salvYardLocation => 'Location';
+
+  @override
+  String get salvParking => 'Parking charges';
+
+  @override
+  String get salvContact => 'Contact';
+
+  @override
+  String get salvLossAccident => 'Accident';
+
+  @override
+  String get salvLossFlood => 'Flood';
+
+  @override
+  String get salvLossFire => 'Fire';
+
+  @override
+  String get salvLossTheft => 'Theft recovery';
+
+  @override
+  String get salvLossOther => 'Other';
+
+  @override
+  String get salvRcActive => 'Active';
+
+  @override
+  String get salvRcCancelled => 'Cancelled';
+
+  @override
+  String get salvRcToBeCancelled => 'To be cancelled';
+
+  @override
+  String get salvStartPriceLabel => 'Start price';
+
+  @override
+  String get salvHighestBidLabel => 'Highest bid';
+
+  @override
+  String get salvYourBidLabel => 'Your bid';
+
+  @override
+  String salvBidsUsed(int used, int max) {
+    return 'Bids used $used/$max';
+  }
+
+  @override
+  String get salvWatch => 'Watch';
+
+  @override
+  String get salvWatching => 'Watching';
+
+  @override
+  String get salvAutoBid => 'Auto-bid';
+
+  @override
+  String get salvBiddingClosed => 'Bidding is closed';
+
+  @override
+  String get salvNoBidsLeft => 'No bids left on this vehicle';
+
+  @override
+  String salvPlaceBidFrom(String amount) {
+    return 'Place bid · from $amount';
+  }
+
+  @override
+  String get salvPlaceBid => 'Place bid';
+
+  @override
+  String salvMinNextBid(String amount) {
+    return 'Minimum bid $amount';
+  }
+
+  @override
+  String salvBidAtLeast(String amount) {
+    return 'Bid at least $amount';
+  }
+
+  @override
+  String get salvBidNote =>
+      'The amount is held from your bid limit (the same one live auctions use). Raising a bid holds only the difference.';
+
+  @override
+  String get salvConfirmBid => 'Confirm bid';
+
+  @override
+  String get salvAuctionExtended => 'The auction was extended by 2 minutes.';
+
+  @override
+  String get salvIncreaseBidLimit => 'Increase bid limit';
+
+  @override
+  String get salvStatusInProgress => 'In progress';
+
+  @override
+  String get salvStatusWon => 'Won';
+
+  @override
+  String get salvStatusWonPayPending => 'Won · payment pending';
+
+  @override
+  String get salvStatusRejected => 'Not approved';
+
+  @override
+  String get salvStatusBackedOut => 'Backed out';
+
+  @override
+  String get salvWinningLetter => 'Winning letter';
+
+  @override
+  String addonOnlyTitle(String plan) {
+    return 'You already have $plan';
+  }
+
+  @override
+  String addonOnlySubtitle(String date) {
+    return 'Pay only for the add-ons. They open now and run until $date, when your plan ends.';
+  }
+
+  @override
+  String addonOnlyRenewInstead(String plan) {
+    return 'Renew $plan instead';
+  }
+
+  @override
+  String addonStateActiveUntil(String date) {
+    return 'Active until $date';
+  }
+
+  @override
+  String get addonStateCovered => 'Open through another plan';
+
+  @override
+  String get addonStatePending => 'Payment being confirmed';
+
+  @override
+  String get addonStateNotOffered => 'Not offered on this plan';
+
+  @override
+  String get addonsOnPlan => 'Add-ons';
+
+  @override
+  String get addonsBuy => 'Buy add-ons';
+
+  @override
+  String addonQueuedNote(String date) {
+    return 'Your current plan runs until $date; this one starts after it. Add-ons you pick open today.';
+  }
+
+  @override
+  String get addonsAddedCount => 'Add-ons added to your plan';
+
+  @override
+  String addonAddBothFor(String price) {
+    return 'Add both for $price';
+  }
+
+  @override
+  String addonBothHint(String other) {
+    return 'Your plan also offers $other.';
+  }
+
+  @override
+  String get vrGetRcDetails => 'Get RC details';
+
+  @override
+  String get vrBoxSubtitle => 'RC · Challan · Valuation';
+
+  @override
+  String get vrSheetTitle => 'Choose reports';
+
+  @override
+  String get vrRcTitle => 'RC Details';
+
+  @override
+  String get vrChallanTitle => 'Challan Details';
+
+  @override
+  String get vrValuationTitle => 'Vehicle Valuation';
+
+  @override
+  String get vrRcDesc => 'Owner, model, insurance, fitness, RTO';
+
+  @override
+  String get vrChallanDesc => 'Pending and paid traffic challans';
+
+  @override
+  String get vrValuationDesc => 'Estimated market value today';
+
+  @override
+  String vrAccessFor(int days) {
+    return 'You can view bought reports for $days days.';
+  }
+
+  @override
+  String get vrTotal => 'Total';
+
+  @override
+  String get vrSelectReport => 'Select a report';
+
+  @override
+  String vrPayAmount(String amount) {
+    return 'Pay ₹$amount';
+  }
+
+  @override
+  String get vrViewReport => 'View';
+
+  @override
+  String get vrNotAvailable => 'Not available';
+
+  @override
+  String get vrInvalidNumber => 'Enter a valid vehicle number, e.g. MH12AB1234';
+
+  @override
+  String get vrPaymentFailed =>
+      'Payment failed. No money was taken for the report; if it was, it will be refunded.';
+
+  @override
+  String get vrPaymentPending =>
+      'Payment received. Your report is being unlocked, please try again in a minute.';
+
+  @override
+  String get vrSomethingWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get vrReportTitle => 'Vehicle report';
+
+  @override
+  String get vrUnavailable =>
+      'Could not fetch this report right now. Please try again shortly.';
+
+  @override
+  String vrNotFound(String report) {
+    return 'No $report found for this vehicle.';
+  }
+
+  @override
+  String vrUpdatedOn(String date) {
+    return 'Updated on $date';
+  }
+
+  @override
+  String vrUpdatedOnStale(String date) {
+    return 'Last updated on $date (latest data could not be fetched)';
+  }
+
+  @override
+  String get vrOwnerSection => 'Owner';
+
+  @override
+  String get vrVehicleSection => 'Vehicle';
+
+  @override
+  String get vrRegistrationSection => 'Registration & insurance';
+
+  @override
+  String get vrOtherSection => 'Other details';
+
+  @override
+  String get vrNoPendingChallans => 'No pending challans';
+
+  @override
+  String vrPendingChallans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending challans',
+      one: '1 pending challan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vrPendingAmount(String amount) {
+    return '₹$amount to pay';
+  }
+
+  @override
+  String vrTotalChallans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count challans on record, all cleared',
+      one: '1 challan on record, all cleared',
+      zero: 'No challans on record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vrNoChallans => 'No challans found for this vehicle.';
+
+  @override
+  String get vrPending => 'Pending';
+
+  @override
+  String get vrCourtChallan => 'Court challan';
+
+  @override
+  String get vrEstimatedValue => 'Estimated market value';
+
+  @override
+  String vrValueRange(String low, String high) {
+    return 'Range ₹$low – ₹$high';
+  }
+
+  @override
+  String vrConfidence(String percent) {
+    return 'Confidence $percent%';
+  }
+
+  @override
+  String get vrValuationDisclaimer =>
+      'This is an estimate from the vehicle\'s age, model and usage, not a guaranteed price.';
+
+  @override
+  String get vrKeyFactors => 'Key factors';
+
+  @override
+  String get vrAssumptions => 'Assumptions';
+
+  @override
+  String get vrEnterNumberHint => 'Enter the vehicle registration number';
+
+  @override
+  String get vrContinue => 'Continue';
+
+  @override
+  String get vrCheckChallan => 'Check challan';
+
+  @override
+  String get vrCheckVehicle => 'Check a vehicle';
+
+  @override
+  String get vrMyReportsTitle => 'Vehicle RC';
+
+  @override
+  String get vrMyReportsSubtitle => 'Your RC, challan & valuation reports';
+
+  @override
+  String get vrNoReportsYet => 'No reports yet';
+
+  @override
+  String get vrNoReportsHint =>
+      'Check RC, challans or the value of any vehicle. Your reports will show here.';
+
+  @override
+  String get vrBuyMore => 'Get more';
+
+  @override
+  String get vrAllReports => 'All reports';
+
+  @override
+  String get vrFree => 'Free';
+
+  @override
+  String vrValidTill(String date) {
+    return 'Till $date';
+  }
+
+  @override
+  String get vrExpired => 'Expired';
+
+  @override
+  String get vrfOwnerName => 'Owner name';
+
+  @override
+  String get vrfFatherName => 'Father\'s name';
+
+  @override
+  String get vrfPresentAddress => 'Present address';
+
+  @override
+  String get vrfPermanentAddress => 'Permanent address';
+
+  @override
+  String get vrfRegistrationNumber => 'Registration no.';
+
+  @override
+  String get vrfMaker => 'Maker';
+
+  @override
+  String get vrfModel => 'Model';
+
+  @override
+  String get vrfVehicleClass => 'Vehicle class';
+
+  @override
+  String get vrfVehicleCategory => 'Category';
+
+  @override
+  String get vrfBodyType => 'Body type';
+
+  @override
+  String get vrfColor => 'Colour';
+
+  @override
+  String get vrfFuelType => 'Fuel';
+
+  @override
+  String get vrfCubicCapacity => 'Engine cc';
+
+  @override
+  String get vrfSeatingCapacity => 'Seats';
+
+  @override
+  String get vrfGrossWeight => 'Gross weight (kg)';
+
+  @override
+  String get vrfChassisNumber => 'Chassis no.';
+
+  @override
+  String get vrfEngineNumber => 'Engine no.';
+
+  @override
+  String get vrfManufactured => 'Manufactured';
+
+  @override
+  String get vrfRegistrationDate => 'Registered on';
+
+  @override
+  String get vrfRegisteredAt => 'RTO';
+
+  @override
+  String get vrfRcStatus => 'RC status';
+
+  @override
+  String get vrfBlacklistStatus => 'Blacklist status';
+
+  @override
+  String get vrfFinancier => 'Financier';
+
+  @override
+  String get vrfInsuranceCompany => 'Insurer';
+
+  @override
+  String get vrfInsurancePolicy => 'Policy no.';
+
+  @override
+  String get vrfInsuranceUpto => 'Insurance valid till';
+
+  @override
+  String get vrfFitnessUpto => 'Fitness valid till';
+
+  @override
+  String get vrfChallanNumber => 'Challan no.';
+
+  @override
+  String get vrfChallanDate => 'Date';
+
+  @override
+  String get vrfChallanPlace => 'Place';
+
+  @override
+  String get vrfOffence => 'Offence';
+
+  @override
+  String get vrfState => 'State';
+
+  @override
+  String get vrfAccusedName => 'Name';
+
+  @override
+  String get vrfCourtName => 'Court';
+
+  @override
+  String get vrfOwnerCount => 'Owners so far';
+
+  @override
+  String get vrfRegistrationYear => 'Registration year';
+
+  @override
+  String get vrfAgeYears => 'Age (years)';
+
+  @override
+  String get vrfOriginalPrice => 'Original ex-showroom';
+
+  @override
+  String get vrfDepreciation => 'Depreciation';
+
+  @override
+  String get auctionUnlockTitle => 'Unlock Auction Zone';
+
+  @override
+  String get auctionUnlockSubtitle =>
+      'Pick a plan. Every plan opens Live Bidding; tick Approved Vehicles or Insurance Salvage where a plan offers them.';
+
+  @override
+  String get auctionUnlockNoPlans =>
+      'No auction plans are on sale right now. Please try again later.';
+
+  @override
+  String get addonNotOnPlan => 'Not on this plan';
 }

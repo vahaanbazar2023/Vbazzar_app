@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/design_system/molecules/custom_snackbar.dart';
@@ -20,9 +22,10 @@ import '../services/auto_bid_service.dart';
 import '../services/bid_flow.dart';
 import '../services/vehicle_listing_service.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/services/guest_session.dart';
 
 class VehicleListingController extends GetxController
-    with GetTickerProviderStateMixin {
+    with GetTickerProviderStateMixin, WidgetsBindingObserver {
   final VehicleListingService _service;
   final AuctionRepository _repository;
 
@@ -210,7 +213,131 @@ class VehicleListingController extends GetxController
     fetchCategories();
     fetchBanks();
     loadAllStates(); // Load all states upfront for filter
+
+    WidgetsBinding.instance.addObserver(this);
+    _startLivePolling();
   }
+
+  // ── Live bid figures ──────────────────────────────────────────────────────
+  // Other people's bids reach this screen only through polling: the outbid push
+  // goes just to the outbid user and may not arrive. While the screen is open and
+  // the app is in the foreground, the open tab's loaded vehicles are re-read every
+  // [livePollInterval] and updated in place (same order, same scroll position,
+  // same pages loaded).
+
+  static const livePollInterval = Duration(seconds: 10);
+
+  /// Pages re-read per poll at most (20 vehicles each). Vehicles further down
+  /// keep their values until the user scrolls back or pulls to refresh.
+  static const _livePollMaxPages = 3;
+
+  Timer? _livePollTimer;
+  bool _livePolling = false;
+
+  void _startLivePolling() {
+    _livePollTimer?.cancel();
+    _livePollTimer = Timer.periodic(livePollInterval, (_) => pollLiveBids());
+  }
+
+  void _stopLivePolling() {
+    _livePollTimer?.cancel();
+    _livePollTimer = null;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _startLivePolling();
+      pollLiveBids(); // catch up on bids made while the app was in the background
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _stopLivePolling();
+    }
+  }
+
+  /// Re-reads the open tab's loaded vehicles and swaps in the fresh figures
+  /// (highest bid, your bid, next bid, bids left...). Skipped while that tab is
+  /// loading or a bid is being placed. Upcoming auctions take no bids yet.
+  Future<void> pollLiveBids() async {
+    if (_livePolling || isClosed) return;
+    final i = tabController.index.clamp(0, 2);
+    if (i == 2) return;
+    if (_tabLoading[i].value ||
+        _tabLoadingMore[i].value ||
+        !_tabInitialized[i] ||
+        isPlacingBid.value ||
+        _chrome.hidden.value) {
+      // Busy, or the user is scrolling: try again on the next tick so the
+      // refresh never shows (no loader, no rebuild mid-fling).
+      return;
+    }
+    _livePolling = true;
+    try {
+      final userId =
+          await SecureStorageService.to.read(StorageKeys.userId) ?? '';
+      final pages = _tabPage[i].clamp(1, _livePollMaxPages);
+      final fresh = <VehicleListing>[];
+      for (int page = 1; page <= pages; page++) {
+        final result = await _service.fetchVehicles(
+          userId: userId,
+          auctionType: _tabTypes[i],
+          auctionId: auctionId,
+          vehicleType: vehicleType,
+          category: selectedCategory.value ?? '',
+          regionId: '',
+          stateId: selectedState.value?.stateId ?? '',
+          bankName: selectedBank.value ?? '',
+          page: page,
+        );
+        fresh.addAll(result.vehicles);
+        if (!result.pagination.hasNext) break;
+      }
+      // The user switched tab, reloaded or placed a bid meanwhile: drop this poll.
+      if (isClosed || tabController.index != i || _tabLoading[i].value) return;
+      final merged = mergeLiveVehicles(_tabVehicles[i], fresh);
+      if (merged != null) {
+        _tabVehicles[i].assignAll(merged);
+        if (i == 0) vehicles.assignAll(merged);
+      }
+      if (isSearchActive) await _refreshSearch();
+    } catch (e) {
+      debugPrint('⚠️ [VehicleListing.pollLiveBids] $e');
+    } finally {
+      _livePolling = false;
+    }
+  }
+
+  /// [current] with each vehicle replaced by its fresh copy (matched on
+  /// vehicle_id); order and vehicles missing from [fresh] are kept, so the list
+  /// never jumps. Null when no bid figure changed (nothing to rebuild).
+  @visibleForTesting
+  static List<VehicleListing>? mergeLiveVehicles(
+    List<VehicleListing> current,
+    List<VehicleListing> fresh,
+  ) {
+    final byId = {for (final v in fresh) v.vehicleId: v};
+    var changed = false;
+    final out = <VehicleListing>[];
+    for (final v in current) {
+      final n = byId[v.vehicleId];
+      if (n != null && _bidFiguresDiffer(v, n)) {
+        changed = true;
+        out.add(n);
+      } else {
+        out.add(v);
+      }
+    }
+    return changed ? out : null;
+  }
+
+  static bool _bidFiguresDiffer(VehicleListing a, VehicleListing b) =>
+      a.currentHighestBid != b.currentHighestBid ||
+      a.yourBid != b.yourBid ||
+      a.minimumNextBid != b.minimumNextBid ||
+      a.bidsReceived != b.bidsReceived ||
+      a.bidsLeft != b.bidsLeft ||
+      a.currentBid != b.currentBid ||
+      a.auctionEndDate != b.auctionEndDate;
 
   // ── Hide search / filter / bottom nav while the list is scrolling ─────────
   final ScrollChrome _chrome = ScrollChrome();
@@ -223,6 +350,8 @@ class VehicleListingController extends GetxController
 
   @override
   void onClose() {
+    _stopLivePolling();
+    WidgetsBinding.instance.removeObserver(this);
     _chrome.dispose();
     _searchDebouncer?.dispose();
     tabController.dispose();
@@ -309,9 +438,23 @@ class VehicleListingController extends GetxController
     }
   }
 
-  Future<void> refresh() => _reloadAll();
+  Future<void> refresh() async {
+    await Future.wait([_reloadAll(), _refreshSearch()]);
+  }
 
-  Future<void> silentRefresh() => _loadTab(tabController.index, refresh: true);
+  /// Reloads the open tab and, while a search is showing, its results too:
+  /// the search list is a separate copy, so a bid would otherwise keep showing
+  /// the old figures there (typing the same text again does not search again).
+  Future<void> silentRefresh() async {
+    await Future.wait([
+      _loadTab(tabController.index, refresh: true),
+      _refreshSearch(),
+    ]);
+  }
+
+  Future<void> _refreshSearch() async {
+    if (isSearchActive) await _performSearch(searchQuery.value, silent: true);
+  }
 
   Future<void> _reloadAll() async {
     for (int i = 0; i < 3; i++) {
@@ -593,7 +736,10 @@ class VehicleListingController extends GetxController
     return _tabVehicles[tab];
   }
 
-  Future<void> _performSearch(String query) async {
+  /// Runs the search for [query] in the open tab. [silent] re-fetches the
+  /// current results in the background (after a bid, a bid push or a pull to
+  /// refresh): no loader, and on failure the results already shown stay.
+  Future<void> _performSearch(String query, {bool silent = false}) async {
     final trimmed = query.trim();
 
     // Clear search results if query is too short
@@ -609,8 +755,10 @@ class VehicleListingController extends GetxController
     final seq = ++_searchSeq;
     final tab = tabController.index.clamp(0, 2);
     _searchTab = tab;
-    isSearching.value = true;
-    searchError.value = '';
+    if (!silent) {
+      isSearching.value = true;
+      searchError.value = '';
+    }
     _searchPage = 1;
 
     try {
@@ -631,13 +779,13 @@ class VehicleListingController extends GetxController
       searchResults.assignAll(result.vehicles);
       searchPagination.value = result.pagination;
 
-      if (result.vehicles.isEmpty) {
-        searchError.value = appL10n.aucNoVehiclesFoundMatching(trimmed);
-      }
+      searchError.value = result.vehicles.isEmpty
+          ? appL10n.aucNoVehiclesFoundMatching(trimmed)
+          : '';
     } catch (e, st) {
       if (seq != _searchSeq) return;
       debugPrint('❌ [VehicleListing._performSearch] $e\n$st');
-      searchError.value = appL10n.aucSearchFailed;
+      if (!silent) searchError.value = appL10n.aucSearchFailed;
     } finally {
       if (seq == _searchSeq) isSearching.value = false;
     }
@@ -702,6 +850,7 @@ class VehicleListingController extends GetxController
   /// Toggles wishlist status for a vehicle.
   /// Optimistically updates UI, then calls API.
   Future<void> toggleWishlist(VehicleListing vehicle) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (isTogglingWishlist.contains(vehicle.vehicleId)) {
       return; // Prevent double-tap
     }
@@ -743,6 +892,12 @@ class VehicleListingController extends GetxController
           _tabVehicles[i][index] = updatedVehicle;
         }
       }
+      final si = searchResults.indexWhere((v) => v.vehicleId == vehicle.vehicleId);
+      if (si != -1) {
+        searchResults[si] = searchResults[si].copyWith(
+          isWishlisted: newWishlistState,
+        );
+      }
 
       // Show success message
       CustomSnackbar.show(
@@ -766,6 +921,7 @@ class VehicleListingController extends GetxController
 
   /// Adds the vehicle to the auction watchlist, or removes it (which also switches its auto-bid off).
   Future<void> toggleWatchlist(VehicleListing vehicle) async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (isTogglingWatchlist.contains(vehicle.vehicleId)) return;
     isTogglingWatchlist.add(vehicle.vehicleId);
     try {

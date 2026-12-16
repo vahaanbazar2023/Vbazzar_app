@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../core/localisation/app_localizations.dart';
 import '../../../core/services/logger_service.dart';
+import '../../../core/services/meta_events_service.dart';
 import '../../../core/services/notification_service.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/models/location_models.dart';
@@ -513,6 +514,12 @@ class AuthController extends GetxController {
         );
         _clearTransactionData();
 
+        if (data.isNewUser || isNewUser.value) {
+          MetaEventsService.to.logRegistration(method: 'phone_otp');
+        } else {
+          MetaEventsService.to.logLogin(method: 'phone_otp');
+        }
+
         CustomSnackbar.show(
           message: response.message.isNotEmpty
               ? response.message
@@ -579,6 +586,7 @@ class AuthController extends GetxController {
         return;
       }
       passwordController.clear();
+      MetaEventsService.to.logLogin(method: 'password');
       _landOnHome();
     } catch (e, stack) {
       LoggerService.to.error('loginWithPassword error', e, stack);

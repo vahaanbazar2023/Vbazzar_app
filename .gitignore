@@ -75,3 +75,7 @@ android/app/*.keystore
 # backups of local signing settings
 android/key.properties.*
 *.aab
+
+# Meta (Facebook) SDK credentials (see the .example files)
+android/meta.properties
+ios/Flutter/Meta.xcconfig

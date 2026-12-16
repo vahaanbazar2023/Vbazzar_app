@@ -12,9 +12,12 @@ import '../../../features/payment/controllers/payment_controller.dart';
 import '../../../features/spare_and_fms/controllers/spare_and_fms_controller.dart';
 import '../../../features/service_support/controllers/service_support_controller.dart';
 import '../../../routes/app_routes.dart';
+import '../models/plan_addon.dart';
 import '../models/subscription_plan.dart';
 import '../models/user_subscription.dart';
+import '../services/plan_addon_gate.dart';
 import '../services/subscription_guard_service.dart';
+import '../views/plan_addon_sheet.dart';
 
 class SubscriptionEligibility {
   final double walletBalance;
@@ -128,6 +131,32 @@ class SubscriptionConfirmController extends GetxController {
       return;
     }
 
+    // Auction access plan with add-ons on offer (e.g. renewing Gold): offer them, ticking the ones the user has now
+    // so a renewal keeps them.
+    var addons = const <String>[];
+    double? amount;
+    if (source == SubscriptionTypeCode.auction && plan.paidAddons.isNotEmpty) {
+      final mine = await fetchMyPlanAddons();
+      final held = <String>{
+        for (final p in mine?.plans ?? const <RunningAuctionPlan>[])
+          if (p.planCode == plan.planCode)
+            for (final a in p.addons)
+              if (a.state == 'active') a.addonCode,
+      };
+      final picked = await showPlanAddonSheet(
+        plan,
+        preselect: held,
+        queuedAfter: mine?.runningUntil,
+      );
+      if (picked == null) return; // closed without paying
+      addons = picked;
+      amount =
+          plan.price +
+          plan.paidAddons
+              .where((a) => picked.contains(a.addonCode))
+              .fold<double>(0, (s, a) => s + a.price);
+    }
+
     isPaymentInProgress.value = true;
 
     _paymentCtrl.onSuccess = (data, callback) async {
@@ -152,6 +181,8 @@ class SubscriptionConfirmController extends GetxController {
     final success = await _paymentCtrl.initiatePayment(
       userId: userId,
       planCode: plan.planCode,
+      forPayment: amount,
+      addons: addons.isEmpty ? null : addons,
     );
 
     if (!success && isPaymentInProgress.value) {

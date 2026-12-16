@@ -3,12 +3,14 @@ import 'package:flutter/widgets.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import '../../../core/services/deep_link_service.dart';
+import '../../../core/services/meta_events_service.dart';
 import '../../../core/storage/secure_storage_service.dart';
 import '../../../core/storage/storage_keys.dart';
 import '../../../features/profile/repositories/profile_repository.dart';
 import '../data/models/dashboard_model.dart';
 import '../data/repositories/dashboard_repository.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/services/guest_session.dart';
 
 class HomeController extends GetxController {
   final DashboardRepository _repository = DashboardRepository();
@@ -25,7 +27,11 @@ class HomeController extends GetxController {
   void onReady() {
     super.onReady();
     _loadUserName();
-    _loadLocationLabel();
+    // ATT waits for the location prompt: iOS drops a second system prompt
+    // that is asked for while the first is on screen.
+    _loadLocationLabel().whenComplete(
+      MetaEventsService.to.requestTrackingAuthorization,
+    );
     fetchDashboard();
     // Handle any pending deep link from cold start (e.g. shared vehicle link)
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -93,6 +99,7 @@ class HomeController extends GetxController {
   // ─── User name ───────────────────────────────────────────────
 
   Future<void> _loadUserName() async {
+    if (GuestSession.isGuest) return;
     try {
       final response = await _profileRepository.fetchProfile();
       if (response.isSuccess && response.data != null) {

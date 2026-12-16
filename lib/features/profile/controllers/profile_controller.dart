@@ -7,6 +7,7 @@ import '../../../core/models/location_models.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../routes/app_routes.dart';
+import '../../../core/services/guest_session.dart';
 import '../models/activity_summary.dart';
 import '../models/profile_models.dart';
 import '../models/wallet_models.dart';
@@ -153,6 +154,7 @@ class ProfileController extends GetxController {
 
   // ── Fetch profile ─────────────────────────────────────────────
   Future<void> fetchProfile() async {
+    if (GuestSession.isGuest) return; // a guest has no profile or wallet
     isLoading.value = true;
     try {
       final response = await _repository.fetchProfile();
@@ -168,6 +170,7 @@ class ProfileController extends GetxController {
 
   /// Loads the stats; on failure the card keeps its last numbers (or shows dashes).
   Future<void> fetchActivity() async {
+    if (GuestSession.isGuest) return; // a guest has no profile or wallet
     isLoadingActivity.value = true;
     try {
       final summary = await _repository.fetchActivitySummary();
@@ -393,6 +396,7 @@ class ProfileController extends GetxController {
 
   // ── Fetch wallet dashboard ───────────────────────────────────
   Future<void> fetchWalletDashboard() async {
+    if (GuestSession.isGuest) return; // a guest has no profile or wallet
     isLoadingWallet.value = true;
     try {
       final response = await _repository.fetchWalletDashboard();
@@ -477,6 +481,7 @@ class ProfileController extends GetxController {
   }
 
   Future<void> fetchCoinConversionEligibility() async {
+    if (GuestSession.isGuest) return; // a guest has no profile or wallet
     isLoadingCoinEligibility.value = true;
     try {
       coinConversionEligibility.value = await _repository
@@ -532,5 +537,32 @@ class ProfileController extends GetxController {
       return LogoutResponse(status: 'error', code: 0, message: e.toString());
     }).ignore();
     Get.offAllNamed(AppRoutes.login);
+  }
+
+  // ── Delete account ────────────────────────────────────────────
+  final isDeletingAccount = false.obs;
+
+  /// Deletes the account on the server (after the user confirmed in the UI),
+  /// clears this phone's session and returns to the start of the app.
+  Future<void> deleteAccount() async {
+    if (isDeletingAccount.value) return;
+    isDeletingAccount.value = true;
+    try {
+      final ok = await _repository.deleteAccount();
+      if (!ok) throw Exception('Server did not confirm the deletion');
+      Get.offAllNamed(AppRoutes.login);
+      CustomSnackbar.show(
+        message: appL10n.accountDeleted,
+        type: SnackbarType.success,
+      );
+    } catch (e) {
+      LoggerService.to.error('deleteAccount error: $e');
+      CustomSnackbar.show(
+        message: appL10n.deleteAccountFailed,
+        type: SnackbarType.error,
+      );
+    } finally {
+      isDeletingAccount.value = false;
+    }
   }
 }

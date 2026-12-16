@@ -84,6 +84,12 @@
 				<string>vahaanbazar</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb$(FACEBOOK_APP_ID)</string>
+			</array>
+		</dict>
 	</array>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
@@ -143,6 +149,25 @@
 	<string>This app needs permission to add photos to your library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app needs access to your photo library to save and read media files.</string>
+	<key>FacebookAppID</key>
+	<string>$(FACEBOOK_APP_ID)</string>
+	<key>FacebookClientToken</key>
+	<string>$(FACEBOOK_CLIENT_TOKEN)</string>
+	<key>FacebookDisplayName</key>
+	<string>Vahaan Bazar</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Allow tracking so we can measure which of our ads brought you to Vahaan Bazar and show you more relevant vehicle offers.</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>v9wttpbfk9.skadnetwork</string>
+		</dict>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>n38lu8286q.skadnetwork</string>
+		</dict>
+	</array>
 	<key>NSUserNotificationsUsageDescription</key>
 	<string>This app uses notifications to keep you updated about auction bids, payment confirmations, and service requests.</string>
 </dict>

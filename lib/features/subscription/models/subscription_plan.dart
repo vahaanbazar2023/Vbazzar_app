@@ -1,4 +1,5 @@
 import '../../../core/extensions/context_extensions.dart';
+import 'plan_addon.dart';
 
 class SubscriptionPlan {
   final String typeCode;
@@ -23,6 +24,9 @@ class SubscriptionPlan {
   final String? iconUrlBenefit;
   final String? benefitLabel;
 
+  /// Auction access plans (SUBT001): Approved Vehicles / Salvage Auction, each included or sold as an add-on.
+  final List<PlanAddonOption> addons;
+
   const SubscriptionPlan({
     required this.typeCode,
     required this.planCode,
@@ -42,6 +46,7 @@ class SubscriptionPlan {
     this.iconUrlShield,
     this.iconUrlBenefit,
     this.benefitLabel,
+    this.addons = const [],
   });
 
   factory SubscriptionPlan.fromJson(Map<String, dynamic> json) {
@@ -64,7 +69,19 @@ class SubscriptionPlan {
       iconUrlShield: json['icon_url_shield'] as String?,
       iconUrlBenefit: json['icon_url_benefit'] as String?,
       benefitLabel: json['benefit_label'] as String?,
+      addons: PlanAddonOption.listFrom(json['addons']),
     );
+  }
+
+  /// Add-ons the user can pick and pay for with this plan.
+  List<PlanAddonOption> get paidAddons =>
+      addons.where((a) => a.isPaid).toList();
+
+  PlanAddonOption? addon(String code) {
+    for (final a in addons) {
+      if (a.addonCode == code) return a;
+    }
+    return null;
   }
 
   /// e.g. "99 Days" or "₹1,00,000 Limit"

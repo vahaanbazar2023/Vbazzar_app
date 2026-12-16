@@ -1,0 +1,4 @@
+// Meta (Facebook) SDK credentials. Copy to ios/Flutter/Meta.xcconfig (gitignored) and fill in.
+// Meta for Developers > your app > Settings > Basic (App ID) and Settings > Advanced (Client Token).
+FACEBOOK_APP_ID = YOUR_META_APP_ID
+FACEBOOK_CLIENT_TOKEN = YOUR_META_CLIENT_TOKEN

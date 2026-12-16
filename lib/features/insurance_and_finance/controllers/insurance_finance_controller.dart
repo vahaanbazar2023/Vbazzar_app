@@ -21,6 +21,7 @@ import '../domain/entities/insurance_request_entity.dart';
 import '../domain/entities/quote_entity.dart';
 import '../domain/repositories/insurance_finance_repository.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/services/guest_session.dart';
 
 /// Main controller for the Insurance & Finance module.
 ///
@@ -256,6 +257,7 @@ class InsuranceFinanceController extends GetxController
   // ─── Insurance form: submission ─────────────────────────────
 
   Future<void> submitInsuranceRequest() async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (!_validateInsuranceForm()) return;
 
     final userId = _currentUserId;
@@ -523,6 +525,7 @@ class InsuranceFinanceController extends GetxController
   // ─── Finance form: submission ───────────────────────────────
 
   Future<void> submitFinanceRequest() async {
+    if (!GuestSession.requireSignIn()) return; // browsing as guest: ask to sign in
     if (!_validateFinanceForm()) return;
 
     final userId = _currentUserId;

@@ -145,6 +145,39 @@ class PaymentService {
     }
   }
 
+  // ── Buy add-ons on a running auction access plan ─────────────────────────
+  /// POST /api/v1/plan-addons/buy: starts a PayU payment for [addons] on the running plan [userSubCode], at their
+  /// full price; on success they run until the plan ends. Same response shape as /payments/initiate.
+  Future<InitiatePaymentRes> buyPlanAddons({
+    required String userSubCode,
+    required List<String> addons,
+  }) async {
+    try {
+      final response = await _paymentDio.post(
+        ApiEndpoints.planAddonsBuy,
+        data: {'user_sub_code': userSubCode, 'addons': addons},
+      );
+      return InitiatePaymentRes.fromJson(_safeMap(response.data));
+    } on DioException catch (e) {
+      debugPrint('❌ /plan-addons/buy DioException: ${e.message}');
+      final msg = e.response?.data is Map
+          ? (e.response?.data['message'] as String? ??
+                appL10n.corePaymentInitiationFailed)
+          : appL10n.corePaymentInitiationFailed;
+      return InitiatePaymentRes(
+        status: 'error',
+        code: e.response?.statusCode ?? 500,
+        message: msg,
+      );
+    } catch (e) {
+      return InitiatePaymentRes(
+        status: 'error',
+        code: 500,
+        message: appL10n.coreUnexpectedError(e.toString()),
+      );
+    }
+  }
+
   // ── Sign a PayU SDK hash on the backend ───────────────────────────────────
   /// Forwards PayU Checkout Pro's `generateHash` request to the backend and
   /// returns the signed hash, or null when the backend refuses or is unreachable.

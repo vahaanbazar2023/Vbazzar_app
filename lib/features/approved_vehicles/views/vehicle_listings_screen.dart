@@ -381,6 +381,34 @@ class _VehicleListingCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
+                  // Bank / NBFC selling the vehicle (same style as auction cards)
+                  if (listing.displayBankName.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.only(bottom: AppSpacing.xs),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.account_balance_outlined,
+                            size: 12.sp,
+                            color: AppColors.primary,
+                          ),
+                          SizedBox(width: 4.w),
+                          Expanded(
+                            child: Text(
+                              listing.displayBankName,
+                              style: TextStyle(
+                                fontFamily: 'Montserrat',
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primary,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   // Chips — year + location + price
                   Row(
                     children: [

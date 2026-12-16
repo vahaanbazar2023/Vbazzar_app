@@ -294,4 +294,21 @@ class ProfileDataSource {
       throw Exception(msg);
     }
   }
+
+  /// POST /api/v2/auth/delete-account — permanently delete the signed-in account.
+  /// True when the server confirms the deletion.
+  Future<bool> deleteAccount() async {
+    try {
+      final response = await networkService.post(ApiEndpoints.deleteAccount);
+      final body = response.data;
+      return body is Map && body['status'] == 'success';
+    } on DioException catch (e) {
+      final msg =
+          e.response?.data?['message'] as String? ??
+          e.message ??
+          'Account deletion failed';
+      LoggerService.to.error('deleteAccount DioException: $msg');
+      throw Exception(msg);
+    }
+  }
 }

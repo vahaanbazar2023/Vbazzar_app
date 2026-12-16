@@ -14,6 +14,7 @@ import '../models/subscription_plan.dart';
 import '../models/user_subscription.dart';
 import '../services/subscription_service.dart';
 import 'subscription_ui.dart';
+import 'plan_addons_panel.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Tab 1 — My Plans
@@ -224,6 +225,9 @@ class MyPlanCard extends StatelessWidget {
               if (sub.canRenew) RenewPlanButton(sub: sub),
             ],
           ),
+          // ── Auction access plan: its add-ons, and buying just the add-ons ──
+          if (sub.typeCode == SubscriptionTypeCode.auction && sub.isCurrentlyValid)
+            PlanAddonsPanel(userSubCode: sub.userSubCode),
           // ── Renew: the days left are kept (the new period starts when this one ends) ──
           if (sub.canRenew && (sub.daysLeft ?? 0) > 0) ...[
             SizedBox(height: 8.h),

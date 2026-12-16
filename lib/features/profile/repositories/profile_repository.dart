@@ -93,6 +93,16 @@ class ProfileRepository {
     return response;
   }
 
+  /// Deletes the account on the server, then clears this phone's session.
+  Future<bool> deleteAccount() async {
+    final ok = await _dataSource.deleteAccount();
+    if (ok) {
+      await _clearSession();
+      await _secureStorage.delete(StorageKeys.profileRequiredAfterPayment);
+    }
+    return ok;
+  }
+
   /// Returns the stored user_id for display / requests
   Future<String> getUserId() async {
     return await _secureStorage.read(StorageKeys.userId) ?? '';
@@ -107,5 +117,6 @@ class ProfileRepository {
       _secureStorage.delete(StorageKeys.profileCompleted),
     ]);
     LocalStorageService.to.setBool('is_logged_in', false);
+    LocalStorageService.to.setBool(StorageKeys.isGuest, false);
   }
 }

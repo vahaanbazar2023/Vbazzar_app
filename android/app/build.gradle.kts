@@ -15,6 +15,14 @@ if (keyPropertiesFile.exists()) {
     keyProperties.load(FileInputStream(keyPropertiesFile))
 }
 
+// Meta (Facebook) SDK: App ID and Client Token from android/meta.properties (not committed; copy
+// meta.properties.example). Without it the build uses App ID "0" and the app skips Meta events.
+val metaPropertiesFile = rootProject.file("meta.properties")
+val metaProperties = Properties()
+if (metaPropertiesFile.exists()) {
+    metaProperties.load(FileInputStream(metaPropertiesFile))
+}
+
 android {
     namespace = "com.vahaanbazar.app"
     compileSdk = 36
@@ -39,6 +47,10 @@ android {
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // String resources, not manifest placeholders: a numeric meta-data value would be read as an int.
+        resValue("string", "facebook_app_id", metaProperties.getProperty("facebookAppId", "0"))
+        resValue("string", "facebook_client_token", metaProperties.getProperty("facebookClientToken", ""))
     }
 
     signingConfigs {

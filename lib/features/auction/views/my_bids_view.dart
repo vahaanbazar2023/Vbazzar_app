@@ -25,6 +25,17 @@ class MyBidsView extends GetView<MyBidsController> {
       title: context.l10n.myBids,
       subtitle: context.l10n.yourAuctionBids,
       showBack: true,
+      // Search: make, model, registration, vehicle ID or auction title.
+      headerExtra: Padding(
+        padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 4.h),
+        child: CustomSearchBar(
+          controller: controller.searchController,
+          hint: context.l10n.aucSearchMyBids,
+          showGradientBorder: false,
+          borderColor: AppColors.grey300,
+          height: 40,
+        ),
+      ),
       body: Obx(() {
         if (controller.isLoading.value) {
           return const _BidCardSkeletonList();
@@ -35,7 +46,15 @@ class MyBidsView extends GetView<MyBidsController> {
             onRetry: controller.refresh,
           );
         }
-        if (controller.bids.isEmpty) {
+        final query = controller.searchQuery.value.trim();
+        final visible = controller.visibleBids;
+        if (visible.isEmpty && query.isNotEmpty) {
+          return _EmptyState(
+            icon: Icons.search_off_rounded,
+            message: context.l10n.aucNoVehiclesFoundMatching(query),
+          );
+        }
+        if (visible.isEmpty) {
           return _EmptyState(
             icon: Icons.gavel_outlined,
             message: context.l10n.noBidsYet,
@@ -53,10 +72,9 @@ class MyBidsView extends GetView<MyBidsController> {
               AppSpacing.md,
             ),
             itemCount:
-                controller.bids.length +
-                (controller.isLoadingMore.value ? 1 : 0),
+                visible.length + (controller.isLoadingMore.value ? 1 : 0),
             itemBuilder: (_, i) {
-              if (i >= controller.bids.length) {
+              if (i >= visible.length) {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
                   child: const Center(
@@ -66,7 +84,10 @@ class MyBidsView extends GetView<MyBidsController> {
               }
               return Padding(
                 padding: EdgeInsets.only(bottom: AppSpacing.md),
-                child: _BidCard(item: controller.bids[i]),
+                child: _BidCard(
+                  key: ValueKey(visible[i].bidId),
+                  item: visible[i],
+                ),
               );
             },
           ),
@@ -200,7 +221,7 @@ class _BidCardSkeleton extends StatelessWidget {
 
 class _BidCard extends StatefulWidget {
   final MyBidItem item;
-  const _BidCard({required this.item});
+  const _BidCard({super.key, required this.item});
 
   @override
   State<_BidCard> createState() => _BidCardState();

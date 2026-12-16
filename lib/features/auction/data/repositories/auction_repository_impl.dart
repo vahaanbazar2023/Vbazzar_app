@@ -1,6 +1,7 @@
 import 'package:get/get.dart' hide Response;
 import '../../../../core/network/endpoints/api_endpoints.dart';
 import '../../../../core/network/network_service.dart';
+import '../../../../core/services/meta_events_service.dart';
 import '../../domain/entities/auction_entity.dart';
 import '../../domain/entities/bid_entity.dart';
 import '../../domain/entities/vehicle_listing_entity.dart';
@@ -196,6 +197,12 @@ class AuctionRepositoryImpl implements AuctionRepository {
         _logError(ApiEndpoints.placeBid, '[$errorCode] $errorDetails');
         throw BidException(errorDetails, errorCode);
       }
+
+      MetaEventsService.to.logBidPlaced(
+        vehicleId: vehicleId,
+        auctionId: auctionId,
+        amount: bidAmount,
+      );
 
       final data = responseData['data'];
       if (data == null || data is! Map<String, dynamic>) {

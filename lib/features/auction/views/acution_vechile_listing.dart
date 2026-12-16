@@ -26,6 +26,8 @@ import '../../../core/design_system/molecules/collapsible_section.dart';
 import 'auction_filter_bottom_sheet.dart';
 import 'gate_pass_sheet.dart';
 import '../services/bid_flow.dart';
+import '../../vehicle_reports/vehicle_report_flow.dart';
+import '../../vehicle_reports/widgets/get_vehicle_report_box.dart';
 
 class AuctionVehicleListingScreen extends GetView<VehicleListingController> {
   const AuctionVehicleListingScreen({super.key});
@@ -248,6 +250,7 @@ class _TabContent extends StatelessWidget {
             return Padding(
               padding: EdgeInsets.only(bottom: AppSpacing.s),
               child: _VehicleCard(
+                key: ValueKey('search-${searchVehicles[index].vehicleId}'),
                 vehicle: searchVehicles[index],
                 bidIncrementAmount: ctrl.bidIncrementAmount,
                 controller: ctrl,
@@ -327,6 +330,7 @@ class _TabContent extends StatelessWidget {
             child: TourAnchor(
               id: 'aucListCard',
               child: _VehicleCard(
+                key: ValueKey(vehicles[index].vehicleId),
                 vehicle: vehicles[index],
                 bidIncrementAmount: ctrl.bidIncrementAmount,
                 controller: ctrl,
@@ -472,6 +476,7 @@ class _VehicleCard extends StatefulWidget {
   final bool isUpcoming;
 
   const _VehicleCard({
+    super.key,
     required this.vehicle,
     required this.bidIncrementAmount,
     required this.controller,
@@ -487,6 +492,7 @@ class _VehicleCardState extends State<_VehicleCard> {
   bool _isPlacingBid = false;
   late int _bidAmount;
   late TextEditingController _bidController;
+  final FocusNode _bidFocus = FocusNode();
 
   @override
   void initState() {
@@ -497,8 +503,26 @@ class _VehicleCardState extends State<_VehicleCard> {
     _bidController = TextEditingController(text: _fmt(_bidAmount));
   }
 
+  /// Fresh figures arrived (live poll, push, own bid). If someone else's bid
+  /// raised the minimum next bid above the amount in the box, move the box up
+  /// to it, unless the user is typing there right now.
+  @override
+  void didUpdateWidget(covariant _VehicleCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final next = nextBidAfterUpdate(
+      current: _bidAmount,
+      newMinimum: widget.vehicle.minimumNextBid ?? widget.vehicle.minimumPrice,
+      editing: _bidFocus.hasFocus,
+    );
+    if (next != _bidAmount) {
+      _bidAmount = next;
+      _bidController.text = _fmt(_bidAmount);
+    }
+  }
+
   @override
   void dispose() {
+    _bidFocus.dispose();
     _bidController.dispose();
     super.dispose();
   }
@@ -1046,6 +1070,7 @@ class _VehicleCardState extends State<_VehicleCard> {
                               Expanded(
                                 child: TextField(
                                   controller: _bidController,
+                                  focusNode: _bidFocus,
                                   keyboardType: TextInputType.number,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
@@ -1150,6 +1175,15 @@ class _VehicleCardState extends State<_VehicleCard> {
                   ),
                 ),
               ], // end else (upcoming guard)
+
+              // Get RC / challan / valuation for this vehicle (paid report).
+              GetVehicleReportBox(
+                vehicleNumber: v.registrationNo,
+                source: VehicleReportSource.auction,
+                sourceRef: v.vehicleId,
+                compact: true,
+                margin: EdgeInsets.fromLTRB(10.w, 0, 10.w, 10.h),
+              ),
             ],
           ),
           // Heart / share / watch — one evenly spaced column at the top right of the card.
@@ -1679,4 +1713,18 @@ class _BidChip extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// Bid box value after new figures arrive: raised to [newMinimum] when it fell
+/// below it (someone outbid), otherwise left as the user set it. Untouched while
+/// the user is typing in it.
+@visibleForTesting
+int nextBidAfterUpdate({
+  required int current,
+  required int newMinimum,
+  required bool editing,
+}) {
+  if (editing) return current;
+  return current < newMinimum ? newMinimum : current;
 }

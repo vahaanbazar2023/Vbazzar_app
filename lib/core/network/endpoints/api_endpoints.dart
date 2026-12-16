@@ -17,6 +17,10 @@ class ApiEndpoints {
   // GET/PUT — current / change the app language (Bearer). The language chosen before login is
   // sent on login + verify-otp instead.
   static const String userLanguage = '/api/v2/auth/language';
+  // POST — delete the signed-in user's account (Bearer). Wipes personal data, revokes every token.
+  static const String deleteAccount = '/api/v2/auth/delete-account';
+  // POST (API key only) — browse-only guest token for people who skip sign-in.
+  static const String guestSession = '/api/v2/auth/guest-session';
 
   // ─── Revvot (finance buying power) ───────────────────────────
   static const String revvotSessions = '/api/v1/revvot/sessions';
@@ -100,6 +104,24 @@ class ApiEndpoints {
   // ─── Auction ──────────────────────────────────────────────────
   static const String auctionPrefix = '/api/v1/auctions';
 
+  // ─── Salvage auctions (insurance salvage vehicles) ───────────
+  static const String salvagePrefix = '/api/v1/salvage-auctions';
+  static const String salvageAuctionListings = '$salvagePrefix/auction-listings';
+  static const String salvageVehicleListings = '$salvagePrefix/vehicle-listings';
+  static const String salvageVehicleDetails = '$salvagePrefix/vehicle-details';
+  static const String salvageBid = '$salvagePrefix/bid';
+  static const String salvageWishlistToggle = '$salvagePrefix/wishlist/toggle';
+  static const String salvageWatchlistToggle = '$salvagePrefix/watchlist/toggle';
+  static const String salvageAutoBidToggle = '$salvagePrefix/auto-bid/toggle';
+  static const String salvageMyBids = '$salvagePrefix/my-bids';
+  static const String salvageMyWins = '$salvagePrefix/my-wins';
+  static const String salvageBidLimit = '$salvagePrefix/bid-limit';
+  static const String salvageWinningLetter = '$salvagePrefix/winning-letter';
+
+  // ─── Auction plan add-ons (approved vehicles / salvage auction) ──
+  static const String planAddonsMy = '/api/v1/plan-addons/my';
+  static const String planAddonsBuy = '/api/v1/plan-addons/buy';
+
   // ─── Auction Inspection / Gate Pass ──────────────────────────
   static const String inspectionPrefix = '/api/v1/auction-inspection';
   static const String inspectionRequests = '$inspectionPrefix/requests';
@@ -172,6 +194,15 @@ class ApiEndpoints {
   static const String partnerPrefix = '/api/v1/partner';
   static const String partnerRequest = '$partnerPrefix/request';
   static const String partnerMyRequest = '$partnerPrefix/my-request';
+
+  // Paid vehicle reports (RC / challan / valuation via Bilapi)
+  static const String vehicleLookupPrefix = '/api/v1/vehicle-lookup';
+  static const String vehicleLookupPurchase = '$vehicleLookupPrefix/purchase';
+  static const String vehicleLookupMyPurchases = '$vehicleLookupPrefix/my-purchases';
+  static String vehicleLookupStatus(String vehicleNumber) =>
+      '$vehicleLookupPrefix/${Uri.encodeComponent(vehicleNumber)}/status';
+  static String vehicleLookupReport(String vehicleNumber, String reportType) =>
+      '$vehicleLookupPrefix/${Uri.encodeComponent(vehicleNumber)}/$reportType';
 
   // ─── Vendor portal & vendor self-service ─────────────────────
   static const String vendorPortalPrefix = '/api/v1/vendor-portal';

@@ -1,2 +1,8 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
 #include "Generated.xcconfig"
+
+// Meta (Facebook) SDK. Placeholders, overridden by the untracked Meta.xcconfig
+// (copy Meta.xcconfig.example). App ID 0 means the app skips Meta events.
+FACEBOOK_APP_ID = 0
+FACEBOOK_CLIENT_TOKEN =
+#include? "Meta.xcconfig"

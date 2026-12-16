@@ -1,0 +1,4 @@
+# Meta (Facebook) SDK credentials. Copy to android/meta.properties (gitignored) and fill in.
+# Meta for Developers > your app > Settings > Basic (App ID) and Settings > Advanced (Client Token).
+facebookAppId=YOUR_META_APP_ID
+facebookClientToken=YOUR_META_CLIENT_TOKEN
