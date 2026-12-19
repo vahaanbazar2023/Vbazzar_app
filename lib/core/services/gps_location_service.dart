@@ -71,6 +71,37 @@ class GpsLocationService extends GetxService {
     }
   }
 
+  /// Records a position fetched elsewhere (e.g. the home location label) so later callers can reuse it.
+  void remember(double lat, double lng) {
+    if (lat == 0 && lng == 0) return;
+    latitude.value = lat;
+    longitude.value = lng;
+    hasLocation.value = true;
+  }
+
+  /// The phone's position if it is already known, without ever showing a permission prompt: the last fetched
+  /// position, else the OS's last known fix when permission is already granted. Null when unknown or (0, 0).
+  /// Used to geo-target ads.
+  Future<({double latitude, double longitude})?> knownPosition() async {
+    if (hasLocation.value && !(latitude.value == 0 && longitude.value == 0)) {
+      return (latitude: latitude.value, longitude: longitude.value);
+    }
+    try {
+      final permission = await Geolocator.checkPermission();
+      if (permission != LocationPermission.always &&
+          permission != LocationPermission.whileInUse) {
+        return null;
+      }
+      final pos = await Geolocator.getLastKnownPosition();
+      if (pos == null || (pos.latitude == 0 && pos.longitude == 0)) return null;
+      remember(pos.latitude, pos.longitude);
+      return (latitude: pos.latitude, longitude: pos.longitude);
+    } catch (e) {
+      debugPrint('GpsLocationService: knownPosition error - $e');
+      return null;
+    }
+  }
+
   /// Opens the device location settings (to turn GPS on).
   Future<void> openLocationSettings() async {
     await Geolocator.openLocationSettings();
