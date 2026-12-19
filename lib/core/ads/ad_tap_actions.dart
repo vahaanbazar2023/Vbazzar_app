@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,6 +13,8 @@ import '../design_system/design_system.dart';
 import '../design_system/organisms/app_bottom_nav_bar.dart';
 import '../extensions/context_extensions.dart';
 import '../network/network_service.dart';
+import '../services/guest_session.dart';
+import '../services/gps_location_service.dart';
 import '../storage/secure_storage_service.dart';
 import '../storage/storage_keys.dart';
 
@@ -20,11 +24,19 @@ import '../storage/storage_keys.dart';
 /// - `redirect_type = lead_capture` (e.g. RTO services, bus insurance): nothing opens. The user is filed in the CRM
 ///   Leads inbox (`POST /api/v1/dashboard/ad-lead`) and sees a "we will call you back" sheet.
 /// - `internal_screen` with `/rewards` (Refer & Earn): switches to the Rewards tab of the main shell.
+///
+/// Every other tap is also reported (fire-and-forget) to `POST /api/v1/dashboard/ad-tap` so the advertiser company
+/// gets the user as an ad lead; lead_capture taps are not, because ad-lead already records them.
 class AdTapActions {
   AdTapActions._();
 
   static const leadCapture = 'lead_capture';
   static const _adLeadPath = '/api/v1/dashboard/ad-lead';
+  static const _adTapPath = '/api/v1/dashboard/ad-tap';
+
+  /// `kind` values for [recordTap].
+  static const kindAdvertisement = 'advertisement';
+  static const kindFlashAd = 'flash_ad';
 
   static bool _busy = false;
 
@@ -33,11 +45,13 @@ class AdTapActions {
     required int adId,
     required String redirectType,
     required String redirectValue,
+    String surface = '',
   }) async {
     if (redirectType == leadCapture) {
       await requestCallBack(adId: adId, service: redirectValue);
       return true;
     }
+    unawaited(recordTap(kind: kindAdvertisement, adId: adId, surface: surface));
     if (redirectType == 'internal_screen' &&
         redirectValue.trim() == AppRoutes.rewards) {
       openRewardsTab();
@@ -76,12 +90,47 @@ class AdTapActions {
     }
   }
 
+  /// Files the tap as an ad lead for the advertiser. Never throws and never shows anything to the user, so
+  /// callers do not await it before opening the ad's target. Skipped for browse-only guests (no phone number to
+  /// call back, and the server's 403 would pop the sign-in prompt) and when no user id is stored.
+  static Future<void> recordTap({
+    required String kind,
+    required int adId,
+    String surface = '',
+  }) async {
+    try {
+      if (GuestSession.isGuest) return;
+      final userId = await SecureStorageService.to.read(StorageKeys.userId);
+      if (userId == null || userId.isEmpty) return;
+      final pos = await GpsLocationService.to.knownPosition();
+      await NetworkService.to.post(
+        _adTapPath,
+        data: {
+          'user_id': userId,
+          'kind': kind,
+          'ad_id': adId,
+          if (surface.isNotEmpty) 'surface': surface,
+          if (pos != null) 'latitude': pos.latitude,
+          if (pos != null) 'longitude': pos.longitude,
+        },
+      );
+    } catch (e) {
+      debugPrint('ad-tap failed: $e');
+    }
+  }
+
   static Future<bool> _post(int adId, String? userId) async {
     if (userId == null || userId.isEmpty) return false;
     try {
+      final pos = await GpsLocationService.to.knownPosition();
       final response = await NetworkService.to.post(
         _adLeadPath,
-        data: {'user_id': userId, 'advertisement_id': adId},
+        data: {
+          'user_id': userId,
+          'advertisement_id': adId,
+          if (pos != null) 'latitude': pos.latitude,
+          if (pos != null) 'longitude': pos.longitude,
+        },
       );
       final raw = response.data;
       return raw is Map && raw['status'] == 'success';

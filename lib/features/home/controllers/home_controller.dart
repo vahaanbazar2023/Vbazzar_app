@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import '../../../core/services/deep_link_service.dart';
 import '../../../core/services/meta_events_service.dart';
+import '../../../core/services/gps_location_service.dart';
 import '../../../core/storage/secure_storage_service.dart';
 import '../../../core/storage/storage_keys.dart';
 import '../../../features/profile/repositories/profile_repository.dart';
@@ -62,6 +63,8 @@ class HomeController extends GetxController {
           accuracy: LocationAccuracy.low,
         ),
       );
+      // Shared with ad geo-targeting (home feed, ad taps).
+      GpsLocationService.to.remember(pos.latitude, pos.longitude);
 
       // Pure HTTP reverse geocode — no native dependency
       final dio = Dio();

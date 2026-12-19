@@ -755,6 +755,7 @@ class _MechanicAdBanner extends StatelessWidget {
           adId: ad.id,
           redirectType: ad.redirectType,
           redirectValue: ad.redirectValue,
+          surface: ad.surface,
         )) {
           return;
         }
