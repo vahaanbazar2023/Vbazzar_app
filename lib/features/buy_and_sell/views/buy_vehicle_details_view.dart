@@ -20,7 +20,6 @@ import '../controllers/vehicle_detail_controller.dart';
 import '../domain/entities/buy_vehicle_entity.dart';
 import '../domain/entities/vehicle_files.dart';
 import '../../vehicle_reports/vehicle_report_flow.dart';
-import '../../vehicle_reports/widgets/get_vehicle_report_box.dart';
 
 class BuyVehicleDetailsView extends StatefulWidget {
   /// When true the screen is opened by the vehicle's owner (from My Vehicles):
@@ -368,12 +367,30 @@ class _BuyVehicleDetailsViewState extends State<BuyVehicleDetailsView> {
 
                     // ── Get RC / challan / valuation (needs the reg. number,
                     //    which the API sends only with vehicle-details access) ──
-                    GetVehicleReportBox(
-                      vehicleNumber: vehicle.registrationNumber,
-                      source: VehicleReportSource.buySell,
-                      sourceRef: vehicle.sbVehicleId,
-                      margin: EdgeInsets.only(bottom: 12.h),
-                    ),
+                    if (vehicle.registrationNumber?.trim() case final number?
+                        when number.isNotEmpty) ...[
+                      _ActionCard(
+                        gradient: const LinearGradient(
+                          colors: [
+                            AppColors.ctaGradientStart,
+                            AppColors.ctaGradientEnd,
+                          ],
+                        ),
+                        icon: Icons.badge_outlined,
+                        title: context.l10n.vrGetRcDetails,
+                        subtitle: context.l10n.vrBoxSubtitle,
+                        buttonText: context.l10n.vrViewReport,
+                        buttonColor: Colors.white,
+                        buttonTextColor: AppColors.primary,
+                        onTap: () => VehicleReportFlow.start(
+                          context,
+                          vehicleNumber: number,
+                          source: VehicleReportSource.buySell,
+                          sourceRef: vehicle.sbVehicleId,
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
+                    ],
 
                     // ── Action card 1: Show Interest ──────────────────────────
                     _ActionCard(

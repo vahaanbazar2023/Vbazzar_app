@@ -8274,4 +8274,27 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get addonPageNonePicked => 'ஒரு கூடுதல் சேவையைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String festExtraCoins(String n) {
+    return '$n கூடுதல் காயின்கள்';
+  }
+
+  @override
+  String festOfferEnds(String date) {
+    return 'சலுகை முடியும் நாள்: $date';
+  }
+
+  @override
+  String get festTapToOpen => 'திறக்க தட்டவும்';
+
+  @override
+  String festTotalDays(String n) {
+    return 'மொத்தம் $n நாட்கள்';
+  }
+
+  @override
+  String festPlusDays(String n) {
+    return '+$n நாட்கள்';
+  }
 }

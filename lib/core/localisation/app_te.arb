@@ -2318,5 +2318,10 @@
   "addonPageAlreadyOpen": "మీకు ఇప్పటికే తెరిచి ఉంది",
   "addonPagePending": "చెల్లింపు నిర్ధారించబడుతోంది",
   "addonPagePicked": "{count, plural, =1{1 యాడ్-ఆన్} other{{count} యాడ్-ఆన్‌లు}}",
-  "addonPageNonePicked": "ఒక యాడ్-ఆన్ ఎంచుకోండి"
+  "addonPageNonePicked": "ఒక యాడ్-ఆన్ ఎంచుకోండి",
+  "festExtraCoins": "{n} అదనపు కాయిన్లు",
+  "festOfferEnds": "ఆఫర్ ముగింపు: {date}",
+  "festTapToOpen": "తెరవడానికి ట్యాప్ చేయండి",
+  "festTotalDays": "మొత్తం {n} రోజులు",
+  "festPlusDays": "+{n} రోజులు"
 }

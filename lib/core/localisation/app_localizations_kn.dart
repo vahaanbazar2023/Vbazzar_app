@@ -8216,4 +8216,27 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get addonPageNonePicked => 'ಒಂದು ಆಡ್-ಆನ್ ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String festExtraCoins(String n) {
+    return '$n ಹೆಚ್ಚುವರಿ ಕಾಯಿನ್‌ಗಳು';
+  }
+
+  @override
+  String festOfferEnds(String date) {
+    return 'ಆಫರ್ ಮುಕ್ತಾಯ: $date';
+  }
+
+  @override
+  String get festTapToOpen => 'ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ';
+
+  @override
+  String festTotalDays(String n) {
+    return 'ಒಟ್ಟು $n ದಿನಗಳು';
+  }
+
+  @override
+  String festPlusDays(String n) {
+    return '+$n ದಿನಗಳು';
+  }
 }

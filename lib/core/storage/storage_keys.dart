@@ -23,6 +23,9 @@ class StorageKeys {
   /// Set once the first-run Home tour has been finished or skipped.
   static const String hasSeenHomeTour = 'has_seen_home_tour';
 
+  /// Day and id of the last flash ad shown (see FlashAd).
+  static const String flashAdSeen = 'flash_ad_seen';
+
   /// Per-screen first-visit tours (see TourScope). Listed so "Replay app
   /// tour" can reset them all.
   static const List<String> screenTourIds = [

@@ -8230,4 +8230,27 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get addonPageNonePicked => 'ഒരു ആഡ്-ഓൺ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String festExtraCoins(String n) {
+    return '$n അധിക കോയിനുകൾ';
+  }
+
+  @override
+  String festOfferEnds(String date) {
+    return 'ഓഫർ അവസാനിക്കുന്നത്: $date';
+  }
+
+  @override
+  String get festTapToOpen => 'തുറക്കാൻ ടാപ്പ് ചെയ്യൂ';
+
+  @override
+  String festTotalDays(String n) {
+    return 'ആകെ $n ദിവസം';
+  }
+
+  @override
+  String festPlusDays(String n) {
+    return '+$n ദിവസം';
+  }
 }

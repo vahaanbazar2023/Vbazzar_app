@@ -11,6 +11,7 @@ import '../../../core/extensions/context_extensions.dart';
 import '../controllers/profile_controller.dart';
 import '../models/wallet_models.dart';
 import 'cash_out_coming_soon.dart';
+import '../../festive/festive_decor.dart';
 
 class CashOutScreen extends StatefulWidget {
   const CashOutScreen({super.key});
@@ -52,24 +53,27 @@ class _CashOutScreenState extends State<CashOutScreen>
     if (!CashOutScreen.enabled) return const CashOutComingSoonView();
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: Column(
-        children: [
-          SizedBox(height: MediaQuery.of(context).padding.top),
-          AppHeader(title: context.l10n.profWithdrawToBank),
-          // ── Balance strip ────────────────────────────────────
-          _BalanceSummaryStrip(ctrl: _ctrl),
-          // ── Tabs ─────────────────────────────────────────────
-          _buildTabBar(),
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                _CashOutRequestTab(ctrl: _ctrl),
-                _CashOutHistoryTab(ctrl: _ctrl),
-              ],
+      body: FestiveBackdrop(
+        color: const Color(0xFFF5F5F5),
+        child: Column(
+          children: [
+            SizedBox(height: MediaQuery.of(context).padding.top),
+            AppHeader(title: context.l10n.profWithdrawToBank),
+            // ── Balance strip ────────────────────────────────────
+            _BalanceSummaryStrip(ctrl: _ctrl),
+            // ── Tabs ─────────────────────────────────────────────
+            _buildTabBar(),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  _CashOutRequestTab(ctrl: _ctrl),
+                  _CashOutHistoryTab(ctrl: _ctrl),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -648,7 +652,9 @@ class _CashOutFormSkeleton extends StatelessWidget {
                 SizedBox(height: 20.h),
                 SkeletonBox(width: double.infinity, height: 48.h, radius: 24),
                 SizedBox(height: 8.h),
-                Center(child: SkeletonBox(width: 180.w, height: 10.h)),
+                Center(
+                  child: SkeletonBox(width: 180.w, height: 10.h),
+                ),
               ],
             ),
           ),

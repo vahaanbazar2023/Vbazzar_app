@@ -16,6 +16,8 @@ import '../models/user_subscription.dart';
 import '../services/plan_addon_gate.dart';
 import '../services/subscription_guard_service.dart';
 import '../services/subscription_service.dart';
+import '../../festive/festive_decor.dart';
+import '../../festive/festive_night.dart';
 
 // For a user with no auction access: every way in, on one full screen that fits without scrolling.
 //   - each auction access plan (SUBT001), with what it opens: Live Bidding always; Approved Vehicles and Insurance
@@ -229,24 +231,33 @@ class _AuctionPlansScreenState extends State<AuctionPlansScreen> {
       title: l.auctionUnlockTitle,
       showBack: true,
       showBottomNav: false,
+      festiveLook: FestiveLook.night,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
             key: const Key('auctionPlansTitle'),
             padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 6.h),
-            child: Text(
-              l.auctionUnlockSubtitle,
-              style: _text.copyWith(
-                fontSize: 11.5.sp,
-                color: AppColors.grey600,
-                height: 1.3,
+            child: FestiveNight(
+              builder: (_, night) => Text(
+                l.auctionUnlockSubtitle,
+                style: _text.copyWith(
+                  fontSize: 11.5.sp,
+                  color: night ? Colors.white : AppColors.grey600,
+                  height: 1.3,
+                ),
               ),
             ),
           ),
           Expanded(
             child: plans == null && !_failed
-                ? const Center(child: CircularProgressIndicator())
+                ? Center(
+                    child: FestiveNight(
+                      builder: (_, night) => CircularProgressIndicator(
+                        color: night ? Colors.white : null,
+                      ),
+                    ),
+                  )
                 : _failed
                 ? _message(l.profSubFailedLoadPlans, retry: true)
                 : all.isEmpty
@@ -257,11 +268,19 @@ class _AuctionPlansScreenState extends State<AuctionPlansScreen> {
                     child: Column(
                       children: [
                         for (final d in _deposits) ...[
-                          _depositCard(d),
+                          FestiveDress(
+                            holly: false,
+                            hat: identical(d, selected),
+                            child: _depositCard(d),
+                          ),
                           SizedBox(height: 10.h),
                         ],
                         for (final p in plans!) ...[
-                          _planCard(p),
+                          FestiveDress(
+                            holly: !identical(p, selected),
+                            hat: identical(p, selected),
+                            child: _planCard(p),
+                          ),
                           SizedBox(height: 8.h),
                         ],
                       ],
@@ -321,20 +340,22 @@ class _AuctionPlansScreenState extends State<AuctionPlansScreen> {
                       ),
                       KeyedSubtree(
                         key: const Key('auctionPlansPayButton'),
-                        child: GradientButton.filled(
-                          text: _isDeposit(selected)
-                              ? l.auctionDepPay
-                              : l.profSubPayNow,
-                          onPressed: () => Get.back(
-                            result: _Choice(
-                              plan: selected,
-                              addons: _picked[selected.planCode]!.toList(),
+                        child: FestiveGoldRim(
+                          child: GradientButton.filled(
+                            text: _isDeposit(selected)
+                                ? l.auctionDepPay
+                                : l.profSubPayNow,
+                            onPressed: () => Get.back(
+                              result: _Choice(
+                                plan: selected,
+                                addons: _picked[selected.planCode]!.toList(),
+                              ),
                             ),
+                            height: 36.h,
+                            width: 130,
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w600,
                           ),
-                          height: 36.h,
-                          width: 130,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],
@@ -348,20 +369,23 @@ class _AuctionPlansScreenState extends State<AuctionPlansScreen> {
     );
   }
 
-  Widget _message(String text, {bool retry = false}) => Center(
-    child: Padding(
-      padding: EdgeInsets.all(24.r),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: _text.copyWith(color: AppColors.grey600),
-          ),
-          if (retry)
-            TextButton(onPressed: _load, child: Text(context.l10n.retry)),
-        ],
+  Widget _message(String text, {bool retry = false}) => FestiveNightPanel(
+    center: true,
+    child: Center(
+      child: Padding(
+        padding: EdgeInsets.all(24.r),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: _text.copyWith(color: AppColors.grey600),
+            ),
+            if (retry)
+              TextButton(onPressed: _load, child: Text(context.l10n.retry)),
+          ],
+        ),
       ),
     ),
   );

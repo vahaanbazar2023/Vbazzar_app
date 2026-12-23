@@ -11,6 +11,8 @@ import '../controllers/subscription_controller.dart';
 import 'my_plans_tab.dart';
 import 'explore_plans_tab.dart';
 import 'combo_plans_tab.dart';
+import '../../festive/festive_decor.dart';
+import '../../festive/festive_night.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MySubscriptionScreen — uses ShellLayout (no extra bottom nav)
@@ -61,12 +63,16 @@ class _MySubscriptionScreenState extends State<MySubscriptionScreen>
       final shell = Get.find<MainShellController>();
       final subscriptions = BottomNavTab.subscriptions.index;
       _shellWorkers
-        ..add(ever<int>(shell.currentIndex, (i) {
-          if (i == subscriptions) _showExplore();
-        }))
-        ..add(ever<int>(shell.reselectTick, (_) {
-          if (shell.reselectedIndex.value == subscriptions) _showExplore();
-        }));
+        ..add(
+          ever<int>(shell.currentIndex, (i) {
+            if (i == subscriptions) _showExplore();
+          }),
+        )
+        ..add(
+          ever<int>(shell.reselectTick, (_) {
+            if (shell.reselectedIndex.value == subscriptions) _showExplore();
+          }),
+        );
     }
   }
 
@@ -94,6 +100,7 @@ class _MySubscriptionScreenState extends State<MySubscriptionScreen>
           title: context.l10n.profSubSubscription,
           subtitle: _subtitles(context)[_tabController.index],
           showBack: false,
+          festiveLook: FestiveLook.nightScroll,
           headerExtra: _SubTabBar(controller: _tabController),
           body: TabBarView(
             controller: _tabController,
@@ -122,44 +129,48 @@ class _SubTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TabBar(
-      controller: controller,
-      labelColor: AppColors.primary,
-      unselectedLabelColor: AppColors.grey500,
-      indicatorColor: AppColors.primary,
-      indicatorWeight: 2,
-      dividerColor: AppColors.grey200,
-      labelPadding: EdgeInsets.symmetric(horizontal: 4.w),
-      labelStyle: TextStyle(
-        fontFamily: 'Montserrat',
-        fontSize: 12.sp,
-        fontWeight: FontWeight.w600,
+    return FestiveNight(
+      builder: (_, night) => TabBar(
+        controller: controller,
+        labelColor: night ? Colors.white : AppColors.primary,
+        unselectedLabelColor: night
+            ? const Color(0xFFFFD9D2)
+            : AppColors.grey500,
+        indicatorColor: night ? const Color(0xFFFFC928) : AppColors.primary,
+        indicatorWeight: 2,
+        dividerColor: night ? Colors.white24 : AppColors.grey200,
+        labelPadding: EdgeInsets.symmetric(horizontal: 4.w),
+        labelStyle: TextStyle(
+          fontFamily: 'Montserrat',
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w600,
+        ),
+        unselectedLabelStyle: TextStyle(
+          fontFamily: 'Montserrat',
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w500,
+        ),
+        tabs: [
+          Tab(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(context.l10n.profSubMyPlans, maxLines: 1),
+            ),
+          ),
+          Tab(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(context.l10n.profSubExplorePlans, maxLines: 1),
+            ),
+          ),
+          Tab(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(context.l10n.profSubComboPlans, maxLines: 1),
+            ),
+          ),
+        ],
       ),
-      unselectedLabelStyle: TextStyle(
-        fontFamily: 'Montserrat',
-        fontSize: 12.sp,
-        fontWeight: FontWeight.w500,
-      ),
-      tabs: [
-        Tab(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(context.l10n.profSubMyPlans, maxLines: 1),
-          ),
-        ),
-        Tab(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(context.l10n.profSubExplorePlans, maxLines: 1),
-          ),
-        ),
-        Tab(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(context.l10n.profSubComboPlans, maxLines: 1),
-          ),
-        ),
-      ],
     );
   }
 }

@@ -8222,4 +8222,27 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get addonPageNonePicked => 'ఒక యాడ్-ఆన్ ఎంచుకోండి';
+
+  @override
+  String festExtraCoins(String n) {
+    return '$n అదనపు కాయిన్లు';
+  }
+
+  @override
+  String festOfferEnds(String date) {
+    return 'ఆఫర్ ముగింపు: $date';
+  }
+
+  @override
+  String get festTapToOpen => 'తెరవడానికి ట్యాప్ చేయండి';
+
+  @override
+  String festTotalDays(String n) {
+    return 'మొత్తం $n రోజులు';
+  }
+
+  @override
+  String festPlusDays(String n) {
+    return '+$n రోజులు';
+  }
 }

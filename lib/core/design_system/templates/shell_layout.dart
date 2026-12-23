@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../organisms/app_header.dart';
+import '../../../features/festive/festive_decor.dart';
 
 /// Shell-tab layout: same [AppHeader] decorative header but with
 /// **no bottom navigation bar** — the shell scaffold provides it.
@@ -19,6 +20,9 @@ class ShellLayout extends StatelessWidget {
   final Widget? headerExtra;
   final Color? bodyColor;
 
+  /// How the screen dresses up while a festival is live.
+  final FestiveLook festiveLook;
+
   const ShellLayout({
     super.key,
     required this.title,
@@ -29,6 +33,7 @@ class ShellLayout extends StatelessWidget {
     this.onBack,
     this.headerExtra,
     this.bodyColor,
+    this.festiveLook = FestiveLook.day,
   });
 
   @override
@@ -40,21 +45,26 @@ class ShellLayout extends StatelessWidget {
       child: Scaffold(
         backgroundColor: bodyColor ?? Colors.white,
         // No bottomNavigationBar — provided by the shell
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: topPad),
-            AppHeader(
-              title: title,
-              showBack: showBack,
-              onBack: onBack,
-              actions: actions,
-            ),
-            if (headerExtra != null) headerExtra!,
-            Expanded(
-              child: Container(color: bodyColor ?? Colors.white, child: body),
-            ),
-          ],
+        body: FestiveBackdrop(
+          color: bodyColor ?? Colors.white,
+          look: festiveLook,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: topPad),
+              AppHeader(
+                title: title,
+                showBack: showBack,
+                onBack: onBack,
+                actions: actions,
+              ),
+              if (headerExtra != null) headerExtra!,
+              Expanded(
+                // The Scaffold already paints bodyColor; staying clear shows the festive decorations.
+                child: body,
+              ),
+            ],
+          ),
         ),
       ),
     );

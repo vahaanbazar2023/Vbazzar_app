@@ -2490,5 +2490,10 @@
   "addonPageAlreadyOpen": "ನಿಮಗೆ ಈಗಾಗಲೇ ತೆರೆದಿದೆ",
   "addonPagePending": "ಪಾವತಿ ದೃಢೀಕರಿಸಲಾಗುತ್ತಿದೆ",
   "addonPagePicked": "{count, plural, =1{1 ಆಡ್-ಆನ್} other{{count} ಆಡ್-ಆನ್‌ಗಳು}}",
-  "addonPageNonePicked": "ಒಂದು ಆಡ್-ಆನ್ ಆಯ್ಕೆಮಾಡಿ"
+  "addonPageNonePicked": "ಒಂದು ಆಡ್-ಆನ್ ಆಯ್ಕೆಮಾಡಿ",
+  "festExtraCoins": "{n} ಹೆಚ್ಚುವರಿ ಕಾಯಿನ್‌ಗಳು",
+  "festOfferEnds": "ಆಫರ್ ಮುಕ್ತಾಯ: {date}",
+  "festTapToOpen": "ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+  "festTotalDays": "ಒಟ್ಟು {n} ದಿನಗಳು",
+  "festPlusDays": "+{n} ದಿನಗಳು"
 }

@@ -2552,5 +2552,10 @@
   "addonPageAlreadyOpen": "आपके लिए पहले से खुला है",
   "addonPagePending": "भुगतान की पुष्टि हो रही है",
   "addonPagePicked": "{count, plural, =1{1 ऐड-ऑन} other{{count} ऐड-ऑन}}",
-  "addonPageNonePicked": "कोई ऐड-ऑन चुनें"
+  "addonPageNonePicked": "कोई ऐड-ऑन चुनें",
+  "festExtraCoins": "{n} अतिरिक्त कॉइन",
+  "festOfferEnds": "ऑफ़र {date} को समाप्त",
+  "festTapToOpen": "खोलने के लिए टैप करें",
+  "festTotalDays": "कुल {n} दिन",
+  "festPlusDays": "+{n} दिन"
 }

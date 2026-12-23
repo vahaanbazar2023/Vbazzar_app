@@ -1,4 +1,5 @@
 import '../../../core/extensions/context_extensions.dart';
+import '../../festive/festive_service.dart';
 import 'plan_addon.dart';
 
 class SubscriptionPlan {
@@ -61,7 +62,7 @@ class SubscriptionPlan {
       featDescription: json['feat_description'] as String? ?? '',
       planMetric: json['plan_metric'] as String? ?? 'days',
       planMetricValue: json['plan_metric_value'] as String? ?? '',
-      offerBonusDays: json['offer_bonus_days'] as String?,
+      offerBonusDays: json['offer_bonus_days']?.toString(),
       iconUrlMain: json['icon_url_main'] as String?,
       iconUrlSupport: json['icon_url_support'] as String?,
       supportLabel: json['support_label'] as String?,
@@ -84,10 +85,16 @@ class SubscriptionPlan {
     return null;
   }
 
-  /// e.g. "99 Days" or "₹1,00,000 Limit"
+  /// Extra days from the live festive offer; 0 when there is none.
+  int get festiveDays => FestiveService.bonusDays(typeCode, price);
+
+  /// e.g. "99 Days", "99 Days +30 days" during a festive offer, or "₹1,00,000 Limit"
   String get metricLabel {
     if (planMetric == 'days') {
-      return appL10n.profSubDaysMetric(planMetricValue);
+      final days = appL10n.profSubDaysMetric(planMetricValue);
+      return festiveDays > 0
+          ? '$days ${appL10n.festPlusDays('$festiveDays')}'
+          : days;
     }
     final amount = int.tryParse(planMetricValue) ?? 0;
     return appL10n.profSubLimitMetric(_formatAmount(amount));

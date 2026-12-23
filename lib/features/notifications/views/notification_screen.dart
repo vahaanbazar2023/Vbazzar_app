@@ -9,6 +9,7 @@ import '../../../core/design_system/organisms/app_header.dart';
 import '../controllers/notification_controller.dart';
 import '../models/notification_model.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../festive/festive_decor.dart';
 
 class NotificationScreen extends GetView<NotificationController> {
   const NotificationScreen({super.key});
@@ -22,116 +23,120 @@ class NotificationScreen extends GetView<NotificationController> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: Column(
-        children: [
-          SafeArea(
-            bottom: false,
-            child: AppHeader(
-              title: context.l10n.coreNotifications,
-              showBack: true,
-            ),
-          ),
-          // ── Mark all read — right-aligned, below header ──────
-          Obx(() {
-            if (controller.unreadCount.value == 0) {
-              return const SizedBox.shrink();
-            }
-            return Align(
-              alignment: Alignment.centerRight,
-              child: GestureDetector(
-                onTap: controller.markAllRead,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 6.h,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.done_all_rounded,
-                        size: 14.r,
-                        color: AppColors.primary,
-                      ),
-                      SizedBox(width: 4.w),
-                      Flexible(
-                        child: Text(
-                          context.l10n.coreMarkAllRead,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Montserrat',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+      body: FestiveBackdrop(
+        color: const Color(0xFFF5F5F5),
+        child: Column(
+          children: [
+            SafeArea(
+              bottom: false,
+              child: AppHeader(
+                title: context.l10n.coreNotifications,
+                showBack: true,
               ),
-            );
-          }),
-          Expanded(
-            child: Obx(() {
-              if (controller.isLoading.value) {
-                return const _NotificationListSkeleton();
+            ),
+            // ── Mark all read — right-aligned, below header ──────
+            Obx(() {
+              if (controller.unreadCount.value == 0) {
+                return const SizedBox.shrink();
               }
-              if (controller.errorMessage.value.isNotEmpty &&
-                  controller.notifications.isEmpty) {
-                return Center(
-                  child: Text(
-                    controller.errorMessage.value,
-                    style: TextStyle(
-                      fontFamily: 'Montserrat',
-                      fontSize: 14.sp,
-                      color: AppColors.grey500,
+              return Align(
+                alignment: Alignment.centerRight,
+                child: GestureDetector(
+                  onTap: controller.markAllRead,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 6.h,
                     ),
-                  ),
-                );
-              }
-              if (controller.notifications.isEmpty) {
-                return _EmptyState();
-              }
-
-              final grouped = _groupByDay(context, controller.notifications);
-
-              return NotificationListener<ScrollNotification>(
-                onNotification: (n) {
-                  if (n is ScrollEndNotification &&
-                      n.metrics.pixels >= n.metrics.maxScrollExtent - 200) {
-                    controller.fetchNotifications();
-                  }
-                  return false;
-                },
-                child: RefreshIndicator(
-                  color: AppColors.primary,
-                  onRefresh: () => controller.fetchNotifications(refresh: true),
-                  child: ListView.builder(
-                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
-                    itemCount:
-                        _countItems(grouped) +
-                        (controller.isLoadingMore.value ? 1 : 0),
-                    itemBuilder: (_, i) {
-                      if (i == _countItems(grouped)) {
-                        return Padding(
-                          padding: EdgeInsets.symmetric(vertical: 16.h),
-                          child: const Center(
-                            child: CircularProgressIndicator(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.done_all_rounded,
+                          size: 14.r,
+                          color: AppColors.primary,
+                        ),
+                        SizedBox(width: 4.w),
+                        Flexible(
+                          child: Text(
+                            context.l10n.coreMarkAllRead,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Montserrat',
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.primary,
                             ),
                           ),
-                        );
-                      }
-                      return _buildItem(grouped, i);
-                    },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );
             }),
-          ),
-        ],
+            Expanded(
+              child: Obx(() {
+                if (controller.isLoading.value) {
+                  return const _NotificationListSkeleton();
+                }
+                if (controller.errorMessage.value.isNotEmpty &&
+                    controller.notifications.isEmpty) {
+                  return Center(
+                    child: Text(
+                      controller.errorMessage.value,
+                      style: TextStyle(
+                        fontFamily: 'Montserrat',
+                        fontSize: 14.sp,
+                        color: AppColors.grey500,
+                      ),
+                    ),
+                  );
+                }
+                if (controller.notifications.isEmpty) {
+                  return _EmptyState();
+                }
+
+                final grouped = _groupByDay(context, controller.notifications);
+
+                return NotificationListener<ScrollNotification>(
+                  onNotification: (n) {
+                    if (n is ScrollEndNotification &&
+                        n.metrics.pixels >= n.metrics.maxScrollExtent - 200) {
+                      controller.fetchNotifications();
+                    }
+                    return false;
+                  },
+                  child: RefreshIndicator(
+                    color: AppColors.primary,
+                    onRefresh: () =>
+                        controller.fetchNotifications(refresh: true),
+                    child: ListView.builder(
+                      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
+                      itemCount:
+                          _countItems(grouped) +
+                          (controller.isLoadingMore.value ? 1 : 0),
+                      itemBuilder: (_, i) {
+                        if (i == _countItems(grouped)) {
+                          return Padding(
+                            padding: EdgeInsets.symmetric(vertical: 16.h),
+                            child: const Center(
+                              child: CircularProgressIndicator(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          );
+                        }
+                        return _buildItem(grouped, i);
+                      },
+                    ),
+                  ),
+                );
+              }),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -495,7 +500,9 @@ class _NotificationListSkeleton extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.only(top: 16.h, bottom: 8.h),
-          child: AppShimmer(child: SkeletonBox(width: 60.w, height: 13.h)),
+          child: AppShimmer(
+            child: SkeletonBox(width: 60.w, height: 13.h),
+          ),
         ),
         for (var i = 0; i < 6; i++) _tile(),
       ],

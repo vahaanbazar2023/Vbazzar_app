@@ -6,6 +6,7 @@ import '../molecules/collapsible_section.dart';
 import '../organisms/app_bottom_nav_bar.dart';
 import '../organisms/app_header.dart';
 import '../../../features/main_shell/controllers/main_shell_controller.dart';
+import '../../../features/festive/festive_decor.dart';
 
 /// Main app layout: white body with [AppHeader] at the top.
 class AppLayout extends StatelessWidget {
@@ -16,6 +17,9 @@ class AppLayout extends StatelessWidget {
   final bool showBack;
   final VoidCallback? onBack;
   final Color? bodyColor;
+
+  /// How the screen dresses up while a festival is live.
+  final FestiveLook festiveLook;
   final Widget? headerExtra;
   final Widget? floatingActionButton;
 
@@ -48,6 +52,7 @@ class AppLayout extends StatelessWidget {
     this.onBack,
     this.headerExtra,
     this.bodyColor,
+    this.festiveLook = FestiveLook.day,
     this.floatingActionButton,
     this.hideBottomNav,
     this.showBottomNav = true,
@@ -63,21 +68,26 @@ class AppLayout extends StatelessWidget {
         backgroundColor: bodyColor ?? Colors.white,
         floatingActionButton: floatingActionButton,
         bottomNavigationBar: showBottomNav ? _bottomNav() : null,
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: topPad),
-            AppHeader(
-              title: title,
-              showBack: showBack,
-              onBack: onBack,
-              actions: actions,
-            ),
-            if (headerExtra != null) headerExtra!,
-            Expanded(
-              child: Container(color: bodyColor ?? Colors.white, child: body),
-            ),
-          ],
+        body: FestiveBackdrop(
+          color: bodyColor ?? Colors.white,
+          look: festiveLook,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: topPad),
+              AppHeader(
+                title: title,
+                showBack: showBack,
+                onBack: onBack,
+                actions: actions,
+              ),
+              if (headerExtra != null) headerExtra!,
+              Expanded(
+                // The Scaffold already paints bodyColor; staying clear shows the festive decorations.
+                child: body,
+              ),
+            ],
+          ),
         ),
       ),
     );

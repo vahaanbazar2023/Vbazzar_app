@@ -13,6 +13,9 @@ import '../../../routes/app_routes.dart';
 import '../controllers/combo_controller.dart';
 import '../models/combo_listing_model.dart';
 import '../services/subscription_guard_service.dart';
+import '../../festive/festive_gift.dart';
+import '../../festive/festive_models.dart';
+import '../../festive/festive_night.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Combo icon + chip image helper — pick PNG based on combo index & plan type
@@ -70,15 +73,15 @@ class ComboPlansTab extends StatelessWidget {
     return Obx(() {
       if (ctrl.isLoading.value) return _ComboShimmer();
       if (ctrl.errorMessage.value.isNotEmpty) {
-        return _ErrorState(
+        return FestiveNightPanel(center: true, child: _ErrorState(
           message: ctrl.errorMessage.value,
           onRetry: ctrl.retry,
-        );
+        ));
       }
       final combos = ctrl.combos;
       final ownerPacks = ctrl.ownerPacks;
       if (combos.isEmpty && ownerPacks.isEmpty) {
-        return _EmptyState(onRetry: ctrl.retry);
+        return FestiveNightPanel(center: true, child: _EmptyState(onRetry: ctrl.retry));
       }
       return RefreshIndicator(
         color: AppColors.primary,
@@ -89,27 +92,27 @@ class ComboPlansTab extends StatelessWidget {
             ...combos.asMap().entries.map(
               (e) => Padding(
                 padding: EdgeInsets.only(bottom: 8.h),
-                child: _ComboCard(combo: e.value, index: e.key),
+                child: FestiveDress(child: _ComboCard(combo: e.value, index: e.key)),
               ),
             ),
             if (ownerPacks.isNotEmpty) ...[
               if (combos.isNotEmpty) SizedBox(height: 4.h),
               Padding(
                 padding: EdgeInsets.only(bottom: 10.h),
-                child: Text(
+                child: FestiveNight(builder: (_, night) => Text(
                   context.l10n.profSubOwnerContactPacks,
                   style: TextStyle(
                     fontFamily: 'Montserrat',
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: night ? Colors.white : AppColors.textPrimary,
                   ),
-                ),
+                )),
               ),
               ...ownerPacks.map(
                 (p) => Padding(
                   padding: EdgeInsets.only(bottom: 12.h),
-                  child: _OwnerPackCard(pack: p),
+                  child: FestiveDress(child: _OwnerPackCard(pack: p)),
                 ),
               ),
             ],
@@ -177,6 +180,12 @@ class _ComboCard extends StatelessWidget {
           ),
         ],
       ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+      Padding(
       padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 8.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,6 +316,16 @@ class _ComboCard extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ],
+      )),
+          // The festive offer's extra days for this combo; nothing when there are none.
+          FestivePlanGift(
+            typeCode: FestiveOffer.comboType,
+            price: combo.sellingPrice,
+            days: commonDays,
+            isSelected: true,
+            onPick: () {},
           ),
         ],
       ),
