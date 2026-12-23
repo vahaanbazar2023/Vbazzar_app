@@ -11,6 +11,7 @@ import '../design_system/design_system.dart';
 import '../design_system/organisms/app_bottom_nav_bar.dart';
 import '../extensions/context_extensions.dart';
 import '../network/network_service.dart';
+import '../services/guest_session.dart';
 import '../storage/secure_storage_service.dart';
 import '../storage/storage_keys.dart';
 
@@ -25,6 +26,10 @@ class AdTapActions {
 
   static const leadCapture = 'lead_capture';
   static const _adLeadPath = '/api/v1/dashboard/ad-lead';
+  static const _adTapPath = '/api/v1/dashboard/ad-tap';
+
+  /// `kind` value for [recordTap].
+  static const kindFlashAd = 'flash_ad';
 
   static bool _busy = false;
 
@@ -73,6 +78,32 @@ class AdTapActions {
       }
     } finally {
       _busy = false;
+    }
+  }
+
+  /// Files the tap as an ad lead for the advertiser. Never throws and never shows anything to the user, so
+  /// callers do not await it before opening the ad's target. Skipped for browse-only guests (no phone number to
+  /// call back, and the server's 403 would pop the sign-in prompt) and when no user id is stored.
+  static Future<void> recordTap({
+    required String kind,
+    required int adId,
+    String surface = '',
+  }) async {
+    try {
+      if (GuestSession.isGuest) return;
+      final userId = await SecureStorageService.to.read(StorageKeys.userId);
+      if (userId == null || userId.isEmpty) return;
+      await NetworkService.to.post(
+        _adTapPath,
+        data: {
+          'user_id': userId,
+          'kind': kind,
+          'ad_id': adId,
+          if (surface.isNotEmpty) 'surface': surface,
+        },
+      );
+    } catch (e) {
+      debugPrint('ad-tap failed: $e');
     }
   }
 
