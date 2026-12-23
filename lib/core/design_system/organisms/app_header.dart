@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../constants/app_colors.dart';
 import '../tokens/app_spacing.dart';
+import 'package:get/get.dart';
+import '../../../features/festive/festive_decor.dart';
 
 /// Standalone decorative header — decorative image strip with back button,
 /// title and optional actions overlaid on top.
@@ -38,11 +40,16 @@ class AppHeader extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // ── Decorative background image ──────────────────────────────
+          // A live festival draws its own decorations behind the whole screen instead.
           Positioned.fill(
-            child: Image.asset(
-              'assets/images/png/Top_header_bar.png',
-              fit: BoxFit.cover,
-              alignment: Alignment.centerRight,
+            child: Obx(
+              () => FestiveBackdrop.isLive(context)
+                  ? const SizedBox.shrink()
+                  : Image.asset(
+                      'assets/images/png/Top_header_bar.png',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.centerRight,
+                    ),
             ),
           ),
 
@@ -85,15 +92,19 @@ class AppHeader extends StatelessWidget {
                       ),
                     ),
                   Expanded(
-                    child: Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Montserrat',
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                    child: Obx(
+                      () => Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Montserrat',
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
+                          color: FestiveBackdrop.isNight(context)
+                              ? Colors.white
+                              : AppColors.textPrimary,
+                        ),
                       ),
                     ),
                   ),

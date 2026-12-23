@@ -8,6 +8,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/storage/local_storage_service.dart';
 import '../../../core/storage/storage_keys.dart';
 import '../../../routes/app_routes.dart';
+import '../../festive/festive_decor.dart';
 
 /// Short greeting shown in the popup bubble next to Vaani, per app language.
 const Map<String, String> kVaaniNudge = {
@@ -142,7 +143,9 @@ class _VaaniFloatingButtonState extends State<VaaniFloatingButton> {
                 onPanEnd: (_) {
                   setState(() {
                     _dragging = false;
-                    _fx = (_fx ?? 1.0) < 0.5 ? 0.0 : 1.0; // snap to the nearest side
+                    _fx = (_fx ?? 1.0) < 0.5
+                        ? 0.0
+                        : 1.0; // snap to the nearest side
                   });
                   try {
                     LocalStorageService.to.write(_keyX, _fx);
@@ -155,26 +158,34 @@ class _VaaniFloatingButtonState extends State<VaaniFloatingButton> {
                   child: AnimatedScale(
                     scale: _dragging ? 1.08 : 1.0,
                     duration: const Duration(milliseconds: 150),
-                    child: Container(
-                      width: _size,
-                      height: _size,
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.primary, width: 1.5),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: _dragging ? 0.25 : 0.15),
-                            blurRadius: _dragging ? 14 : 8,
-                            offset: const Offset(0, 3),
+                    child: FestiveHat(
+                      size: _size,
+                      child: Container(
+                        width: _size,
+                        height: _size,
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: AppColors.primary,
+                            width: 1.5,
                           ),
-                        ],
-                      ),
-                      child: Image.asset(
-                        AppAssets.vaaniAi,
-                        fit: BoxFit.contain,
-                        cacheWidth: 240,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(
+                                alpha: _dragging ? 0.25 : 0.15,
+                              ),
+                              blurRadius: _dragging ? 14 : 8,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: Image.asset(
+                          AppAssets.vaaniAi,
+                          fit: BoxFit.contain,
+                          cacheWidth: 240,
+                        ),
                       ),
                     ),
                   ),
@@ -250,7 +261,11 @@ class _Popup extends StatelessWidget {
                     radius: 16,
                     child: const Padding(
                       padding: EdgeInsets.all(4),
-                      child: Icon(Icons.close_rounded, size: 16, color: AppColors.grey500),
+                      child: Icon(
+                        Icons.close_rounded,
+                        size: 16,
+                        color: AppColors.grey500,
+                      ),
                     ),
                   ),
                 ],

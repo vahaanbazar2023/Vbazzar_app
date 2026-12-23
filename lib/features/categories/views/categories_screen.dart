@@ -6,6 +6,8 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../controllers/categories_controller.dart';
 import '../models/category_item.dart';
+import '../../festive/festive_card.dart';
+import '../../festive/festive_decor.dart';
 
 class CategoriesScreen extends GetView<CategoriesController> {
   const CategoriesScreen({super.key});
@@ -17,30 +19,33 @@ class CategoriesScreen extends GetView<CategoriesController> {
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: AppColors.white,
-        body: SafeArea(
-          child: CustomScrollView(
-            slivers: [
-              const SliverToBoxAdapter(child: _Header()),
+        body: FestiveBackdrop(
+          child: SafeArea(
+            child: CustomScrollView(
+              slivers: [
+                const SliverToBoxAdapter(child: _Header()),
 
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                sliver: SliverGrid(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 16,
-                    crossAxisSpacing: 16,
-                    childAspectRatio: .95,
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                  sliver: SliverGrid(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 16,
+                          crossAxisSpacing: 16,
+                          childAspectRatio: .95,
+                        ),
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      final item = CategoriesController.categories[index];
+                      return _CategoryCard(
+                        item: item,
+                        onTap: () => controller.onCategoryTapped(item),
+                      );
+                    }, childCount: CategoriesController.categories.length),
                   ),
-                  delegate: SliverChildBuilderDelegate((context, index) {
-                    final item = CategoriesController.categories[index];
-                    return _CategoryCard(
-                      item: item,
-                      onTap: () => controller.onCategoryTapped(item),
-                    );
-                  }, childCount: CategoriesController.categories.length),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -124,10 +129,13 @@ class _CategoryCard extends StatelessWidget {
 
               // Character image — fills upper portion above the pill
               Positioned.fill(
-                bottom: 44,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
-                  child: Image.asset(item.assetPath, fit: BoxFit.contain),
+                child: FestiveCard(
+                  radius: 14,
+                  tint: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
+                    child: FestiveServiceImage(item.assetPath, hatRoom: 14),
+                  ),
                 ),
               ),
 

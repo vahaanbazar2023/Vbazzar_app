@@ -1182,6 +1182,8 @@
   "aucStatusWon": "வென்றது",
   "aucAllCategories": "அனைத்து வகைகள்",
   "aucAllStates": "அனைத்து மாநிலங்கள்",
+  "aucAllCities": "அனைத்து நகரங்கள்",
+  "aucSelectStateFirst": "முதலில் மாநிலத்தைத் தேர்ந்தெடுக்கவும்",
   "aucClientName": "கிளையன்ட் பெயர்",
   "aucAllClients": "அனைத்து கிளையன்ட்கள்",
   "aucApply": "பயன்படுத்து",
@@ -2488,5 +2490,10 @@
   "addonPageAlreadyOpen": "உங்களுக்கு ஏற்கனவே திறந்துள்ளது",
   "addonPagePending": "கட்டணம் உறுதிசெய்யப்படுகிறது",
   "addonPagePicked": "{count, plural, =1{1 கூடுதல் சேவை} other{{count} கூடுதல் சேவைகள்}}",
-  "addonPageNonePicked": "ஒரு கூடுதல் சேவையைத் தேர்ந்தெடுக்கவும்"
+  "addonPageNonePicked": "ஒரு கூடுதல் சேவையைத் தேர்ந்தெடுக்கவும்",
+  "festExtraCoins": "{n} கூடுதல் காயின்கள்",
+  "festOfferEnds": "சலுகை முடியும் நாள்: {date}",
+  "festTapToOpen": "திறக்க தட்டவும்",
+  "festTotalDays": "மொத்தம் {n} நாட்கள்",
+  "festPlusDays": "+{n} நாட்கள்"
 }

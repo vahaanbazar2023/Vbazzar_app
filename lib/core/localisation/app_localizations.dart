@@ -7198,6 +7198,18 @@ abstract class AppLocalizations {
   /// **'All States'**
   String get aucAllStates;
 
+  /// No description provided for @aucAllCities.
+  ///
+  /// In en, this message translates to:
+  /// **'All Cities'**
+  String get aucAllCities;
+
+  /// No description provided for @aucSelectStateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a state first'**
+  String get aucSelectStateFirst;
+
   /// No description provided for @aucClientName.
   ///
   /// In en, this message translates to:
@@ -14829,6 +14841,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tick an add-on'**
   String get addonPageNonePicked;
+
+  /// No description provided for @festExtraCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} extra coins'**
+  String festExtraCoins(String n);
+
+  /// No description provided for @festOfferEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer ends {date}'**
+  String festOfferEnds(String date);
+
+  /// No description provided for @festTapToOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open'**
+  String get festTapToOpen;
+
+  /// No description provided for @festTotalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days in total'**
+  String festTotalDays(String n);
+
+  /// No description provided for @festPlusDays.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} days'**
+  String festPlusDays(String n);
 }
 
 class _AppLocalizationsDelegate

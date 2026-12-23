@@ -25,6 +25,9 @@ import '../../../features/auction/controllers/my_bids_wins_controller.dart';
 import '../../../features/buy_and_sell/controllers/vehicle_detail_controller.dart';
 import '../../../features/payment/controllers/payment_controller.dart';
 import '../../../routes/app_routes.dart';
+import '../../festive/festive_decor.dart';
+import '../../festive/festive_gift.dart';
+import '../../festive/festive_night.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SubscriptionScreen — uses AppLayout (back button + bottom nav included)
@@ -97,6 +100,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           : widget.subtitle!,
       showBack: true,
       onBack: _onBack,
+      festiveLook: FestiveLook.night,
       body: Obx(() {
         if (controller.isLoading.value) {
           if (widget.subscriptionSource == SubscriptionTypeCode.auction &&
@@ -111,9 +115,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           );
         }
         if (controller.errorMessage.value.isNotEmpty) {
-          return _ErrorState(
-            message: controller.errorMessage.value,
-            onRetry: controller.retry,
+          return FestiveNightPanel(
+            center: true,
+            child: _ErrorState(
+              message: controller.errorMessage.value,
+              onRetry: controller.retry,
+            ),
           );
         }
         // Auction Zone entry: offer the access pass (SUBT001) and the refundable deposit (SUBT008) side by side.
@@ -344,29 +351,43 @@ class _SubscriptionPlanBodyState extends State<SubscriptionPlanBody>
         Expanded(
           child: Obx(
             () => ListView.builder(
-              padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 8.h),
+              padding: EdgeInsets.fromLTRB(
+                16.w,
+                FestiveBackdrop.isNight(context) ? 22.h : 10.h,
+                16.w,
+                8.h,
+              ),
               itemCount: widget.controller.plans.length,
               itemBuilder: (_, i) => Padding(
-                padding: EdgeInsets.only(bottom: 8.h),
+                padding: EdgeInsets.only(
+                  bottom: FestiveBackdrop.isNight(context) ? 14.h : 8.h,
+                ),
                 child: Obx(
                   () =>
                       widget.subscriptionSource ==
                           SubscriptionTypeCode.auctionDeposit
-                      ? _DepositPlanCard(
-                          plan: widget.controller.plans[i],
-                          isSelected:
-                              widget.controller.selectedPlanIndex.value == i,
-                          isFirst: i == 0,
-                          onTap: () => widget.controller.selectPlan(i),
+                      ? FestiveDress(
+                          holly: i > 0,
+                          hat: widget.controller.selectedPlanIndex.value == i,
+                          child: _DepositPlanCard(
+                            plan: widget.controller.plans[i],
+                            isSelected:
+                                widget.controller.selectedPlanIndex.value == i,
+                            isFirst: i == 0,
+                            onTap: () => widget.controller.selectPlan(i),
+                          ),
                         )
-                      : _PlanCard(
-                          plan: widget.controller.plans[i],
-                          index: i,
-                          isSelected:
-                              widget.controller.selectedPlanIndex.value == i,
-                          isMostPopular: i == 0,
-                          subscriptionSource: widget.subscriptionSource,
-                          onTap: () => widget.controller.selectPlan(i),
+                      : FestiveDress(
+                          hat: widget.controller.selectedPlanIndex.value == i,
+                          child: _PlanCard(
+                            plan: widget.controller.plans[i],
+                            index: i,
+                            isSelected:
+                                widget.controller.selectedPlanIndex.value == i,
+                            isMostPopular: i == 0,
+                            subscriptionSource: widget.subscriptionSource,
+                            onTap: () => widget.controller.selectPlan(i),
+                          ),
                         ),
                 ),
               ),
@@ -378,40 +399,49 @@ class _SubscriptionPlanBodyState extends State<SubscriptionPlanBody>
           final hasPlan = widget.controller.selectedPlan != null;
           final isDeposit =
               widget.subscriptionSource == SubscriptionTypeCode.auctionDeposit;
+          final night = FestiveBackdrop.isNight(context);
           return Container(
-            color: Colors.white,
+            color: night ? null : Colors.white,
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 28.h),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                GradientButton.filled(
-                  text: isDeposit
-                      ? context.l10n.auctionDepPay
-                      : context.l10n.profSubPayNow,
-                  onPressed: hasPlan ? _onProceed : null,
-                  height: 36.h,
-                  width: 120,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w600,
+                FestiveGoldRim(
+                  child: GradientButton.filled(
+                    text: isDeposit
+                        ? context.l10n.auctionDepPay
+                        : context.l10n.profSubPayNow,
+                    onPressed: hasPlan ? _onProceed : null,
+                    height: 36.h,
+                    width: 120,
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 if (isDeposit) ...[
                   SizedBox(height: 8.h),
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: '${context.l10n.auctionDepFootnote} '),
-                        WidgetSpan(
-                          alignment: PlaceholderAlignment.baseline,
-                          baseline: TextBaseline.alphabetic,
-                          child: TermsAndConditionsLink(fontSize: 11.sp),
-                        ),
-                      ],
+                  FestiveNightPanel(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
                     ),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Montserrat',
-                      fontSize: 11.sp,
-                      color: AppColors.grey600,
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: '${context.l10n.auctionDepFootnote} '),
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.baseline,
+                            baseline: TextBaseline.alphabetic,
+                            child: TermsAndConditionsLink(fontSize: 11.sp),
+                          ),
+                        ],
+                      ),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'Montserrat',
+                        fontSize: 11.sp,
+                        color: AppColors.grey600,
+                      ),
                     ),
                   ),
                 ],
@@ -463,8 +493,9 @@ class _PlanCard extends StatelessWidget {
     }
   }
 
-  Color get _bgColor {
-    if (!isSelected) return Colors.white;
+  Color _bgColor(bool night) {
+    if (!isSelected) return night ? const Color(0xFFFBF5EF) : Colors.white;
+    if (night) return const Color(0xFFFFF0D6);
     switch (plan.name.toLowerCase()) {
       case 'gold':
       case 'elite':
@@ -477,9 +508,10 @@ class _PlanCard extends StatelessWidget {
     }
   }
 
-  Color get _borderColor {
+  Color _borderColor(bool night) {
     // Unselected cards sit on a white screen, so the border must be clearly visible.
-    if (!isSelected) return const Color(0xFFD6D6D6);
+    if (!isSelected && !night) return const Color(0xFFD6D6D6);
+    if (isSelected && night) return const Color(0xFFDB9A1E);
     switch (plan.name.toLowerCase()) {
       case 'gold':
       case 'elite':
@@ -536,19 +568,23 @@ class _PlanCard extends StatelessWidget {
   // Validity sits under the plan name, so the chips show support / safety / benefit instead of repeating it.
   @override
   Widget build(BuildContext context) {
-    const chipDivider = VerticalDivider(
+    final night = FestiveBackdrop.isNight(context);
+    final chipDivider = VerticalDivider(
       width: 1,
       thickness: 1,
-      color: Color(0xFFF0F0F0),
+      color: night ? const Color(0xFFE6D9C6) : const Color(0xFFF0F0F0),
     );
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         decoration: BoxDecoration(
-          color: _bgColor,
+          color: _bgColor(night),
           borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: _borderColor, width: isSelected ? 2 : 1.2),
+          border: Border.all(
+            color: _borderColor(night),
+            width: isSelected ? 2 : 1.2,
+          ),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.10),
@@ -560,184 +596,213 @@ class _PlanCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Stack(
           children: [
-            Padding(
-              // Room for the MOST POPULAR ribbon so it never covers the plan name.
-              padding: EdgeInsets.fromLTRB(
-                10.w,
-                isMostPopular ? 20.h : 8.h,
-                10.w,
-                6.h,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // ── Top: badge + name/validity + radio/price ─────
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  // Room for the MOST POPULAR ribbon so it never covers the plan name.
+                  padding: EdgeInsets.fromLTRB(
+                    10.w,
+                    isMostPopular ? (night ? 24.h : 20.h) : 8.h,
+                    10.w,
+                    6.h,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Image.asset(
-                        _tierAsset,
-                        width: 38.r,
-                        height: 38.r,
-                        fit: BoxFit.contain,
+                      // ── Top: badge + name/validity + radio/price ─────
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                            _tierAsset,
+                            width: 38.r,
+                            height: 38.r,
+                            fit: BoxFit.contain,
+                          ),
+                          SizedBox(width: 10.w),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  plan.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: 'Montserrat',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 16.sp,
+                                    height: 1.2,
+                                    color: AppColors.black,
+                                  ),
+                                ),
+                                Text(
+                                  plan.featDescription.isNotEmpty
+                                      ? plan.featDescription
+                                      : context.l10n.profSubUnlimitedAccess,
+                                  style: TextStyle(
+                                    fontFamily: 'Montserrat',
+                                    fontSize: 11.sp,
+                                    color: night
+                                        ? AppColors.grey700
+                                        : AppColors.grey500,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(width: 6.w),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              Text(
+                                '₹${_fmt(plan.price)}',
+                                style: TextStyle(
+                                  fontFamily: 'Montserrat',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 18.sp,
+                                  color: AppColors.black,
+                                ),
+                              ),
+                              SizedBox(width: 4.w),
+                              Text(
+                                '₹$_originalPrice',
+                                style: TextStyle(
+                                  fontFamily: 'Montserrat',
+                                  fontSize: 11.sp,
+                                  color: night
+                                      ? AppColors.grey600
+                                      : AppColors.grey400,
+                                  decoration: TextDecoration.lineThrough,
+                                  decorationColor: night
+                                      ? AppColors.grey600
+                                      : AppColors.grey400,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(width: 8.w),
+                          Container(
+                            width: 20.r,
+                            height: 20.r,
+                            decoration: isSelected
+                                ? const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.primary,
+                                  )
+                                : BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: night
+                                          ? AppColors.grey500
+                                          : AppColors.grey300,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                            child: isSelected
+                                ? Icon(
+                                    Icons.check_rounded,
+                                    color: Colors.white,
+                                    size: 13.r,
+                                  )
+                                : null,
+                          ),
+                        ],
                       ),
-                      SizedBox(width: 10.w),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                      SizedBox(height: 6.h),
+                      Divider(
+                        height: 1,
+                        color: night
+                            ? const Color(0xFFE6D9C6)
+                            : const Color(0xFFF0F0F0),
+                      ),
+                      SizedBox(height: 2.h),
+                      // ── Feature chips ─────────────────────────────────
+                      IntrinsicHeight(
+                        child: Row(
                           children: [
-                            Text(
-                              plan.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Montserrat',
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16.sp,
-                                height: 1.2,
-                                color: AppColors.black,
+                            Expanded(
+                              child: _isBidLimit
+                                  ? _FeatureChip(
+                                      icon: AppAssets.bidPng,
+                                      iconUrl: plan.iconUrlBenefit,
+                                      label:
+                                          plan.benefitLabel ??
+                                          context.l10n.profSubBidLimit,
+                                      value: plan.metricLabel,
+                                    )
+                                  : _FeatureChip(
+                                      icon: _supportIcon,
+                                      iconUrl: _supportIconUrl,
+                                      label: '',
+                                      value: _supportLabel(context),
+                                    ),
+                            ),
+                            chipDivider,
+                            Expanded(
+                              child: _FeatureChip(
+                                icon: AppAssets.subIconShield2,
+                                iconUrl: plan.iconUrlShield,
+                                label: context.l10n.profSubSecureTrusted,
+                                value: context.l10n.profSubHundredSafe,
                               ),
                             ),
-                            Text(
-                              plan.featDescription.isNotEmpty
-                                  ? plan.featDescription
-                                  : context.l10n.profSubUnlimitedAccess,
-                              style: TextStyle(
-                                fontFamily: 'Montserrat',
-                                fontSize: 11.sp,
-                                color: AppColors.grey500,
+                            if (!_isBidLimit) ...[
+                              chipDivider,
+                              Expanded(
+                                child: _FeatureChip(
+                                  icon: AppAssets.subIconStar,
+                                  iconUrl: plan.iconUrlBenefit,
+                                  label: PlanCardLabels.benefit(
+                                    context.l10n,
+                                    plan,
+                                    mostPopular: isMostPopular,
+                                  ),
+                                  value: _badgeLabel(context),
+                                ),
                               ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                            ],
                           ],
                         ),
                       ),
-                      SizedBox(width: 6.w),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.baseline,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          Text(
-                            '₹${_fmt(plan.price)}',
-                            style: TextStyle(
-                              fontFamily: 'Montserrat',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 18.sp,
-                              color: AppColors.black,
-                            ),
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            '₹$_originalPrice',
-                            style: TextStyle(
-                              fontFamily: 'Montserrat',
-                              fontSize: 11.sp,
-                              color: AppColors.grey400,
-                              decoration: TextDecoration.lineThrough,
-                              decorationColor: AppColors.grey400,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(width: 8.w),
-                      Container(
-                        width: 20.r,
-                        height: 20.r,
-                        decoration: isSelected
-                            ? const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: AppColors.primary,
-                              )
-                            : BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: AppColors.grey300,
-                                  width: 1.5,
-                                ),
-                              ),
-                        child: isSelected
-                            ? Icon(
-                                Icons.check_rounded,
-                                color: Colors.white,
-                                size: 13.r,
-                              )
-                            : null,
-                      ),
                     ],
                   ),
-                  SizedBox(height: 6.h),
-                  const Divider(height: 1, color: Color(0xFFF0F0F0)),
-                  SizedBox(height: 2.h),
-                  // ── Feature chips ─────────────────────────────────
-                  IntrinsicHeight(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: _isBidLimit
-                              ? _FeatureChip(
-                                  icon: AppAssets.bidPng,
-                                  iconUrl: plan.iconUrlBenefit,
-                                  label:
-                                      plan.benefitLabel ??
-                                      context.l10n.profSubBidLimit,
-                                  value: plan.metricLabel,
-                                )
-                              : _FeatureChip(
-                                  icon: _supportIcon,
-                                  iconUrl: _supportIconUrl,
-                                  label: '',
-                                  value: _supportLabel(context),
-                                ),
-                        ),
-                        chipDivider,
-                        Expanded(
-                          child: _FeatureChip(
-                            icon: AppAssets.subIconShield2,
-                            iconUrl: plan.iconUrlShield,
-                            label: context.l10n.profSubSecureTrusted,
-                            value: context.l10n.profSubHundredSafe,
-                          ),
-                        ),
-                        if (!_isBidLimit) ...[
-                          chipDivider,
-                          Expanded(
-                            child: _FeatureChip(
-                              icon: AppAssets.subIconStar,
-                              iconUrl: plan.iconUrlBenefit,
-                              label: PlanCardLabels.benefit(
-                                context.l10n,
-                                plan,
-                                mostPopular: isMostPopular,
-                              ),
-                              value: _badgeLabel(context),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                FestivePlanGift(
+                  typeCode: plan.typeCode,
+                  price: plan.price,
+                  days: plan.planMetric == 'days'
+                      ? int.tryParse(plan.planMetricValue)
+                      : null,
+                  isSelected: isSelected,
+                  onPick: onTap,
+                ),
+              ],
             ),
             // ── MOST POPULAR ribbon ────────────────────────────────
             if (isMostPopular)
               Positioned(
                 top: 0,
-                left: 0,
+                // Clear of the holly on the corner.
+                left: night ? 26.w : 0,
                 child: Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 10.w,
                     vertical: 3.h,
                   ),
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
                       colors: [Color(0xFFE6A817), Color(0xFFB8730A)],
                     ),
                     borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      bottomRight: Radius.circular(10),
+                      topLeft: Radius.circular(night ? 0 : 12),
+                      bottomLeft: Radius.circular(night ? 10 : 0),
+                      bottomRight: const Radius.circular(10),
                     ),
                   ),
                   child: Text(
@@ -813,7 +878,9 @@ class _FeatureChip extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Montserrat',
                       fontSize: 9.sp,
-                      color: AppColors.grey400,
+                      color: FestiveBackdrop.isNight(context)
+                          ? AppColors.grey700
+                          : AppColors.grey400,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -1091,22 +1158,25 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody>
                   plans: _PlanChoices(controller: _deposit, deposit: true),
                 ),
                 SizedBox(height: 10.h),
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(text: '${context.l10n.auctionDepTerms} '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.baseline,
-                        baseline: TextBaseline.alphabetic,
-                        child: TermsAndConditionsLink(fontSize: 11.sp),
-                      ),
-                    ],
-                  ),
-                  style: TextStyle(
-                    fontFamily: 'Montserrat',
-                    fontSize: 11.sp,
-                    height: 1.4,
-                    color: AppColors.grey600,
+                FestiveNightPanel(
+                  padding: const EdgeInsets.all(10),
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: '${context.l10n.auctionDepTerms} '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.baseline,
+                          baseline: TextBaseline.alphabetic,
+                          child: TermsAndConditionsLink(fontSize: 11.sp),
+                        ),
+                      ],
+                    ),
+                    style: TextStyle(
+                      fontFamily: 'Montserrat',
+                      fontSize: 11.sp,
+                      height: 1.4,
+                      color: AppColors.grey600,
+                    ),
                   ),
                 ),
               ],
@@ -1134,15 +1204,17 @@ class _AuctionEntryBodyState extends State<AuctionEntryBody>
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        GradientButton.filled(
-                          text: open == _depositTag
-                              ? '${context.l10n.auctionDepPay} · ₹${_inr(selected.price)}'
-                              : '${context.l10n.profSubPayNow} · ₹${_inr(selected.price)}',
-                          onPressed: () => payForPlan(selected, open),
-                          height: 40.h,
-                          width: 200,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w600,
+                        FestiveGoldRim(
+                          child: GradientButton.filled(
+                            text: open == _depositTag
+                                ? '${context.l10n.auctionDepPay} · ₹${_inr(selected.price)}'
+                                : '${context.l10n.profSubPayNow} · ₹${_inr(selected.price)}',
+                            onPressed: () => payForPlan(selected, open),
+                            height: 40.h,
+                            width: 200,
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                         if (open == _depositTag) ...[
                           SizedBox(height: 6.h),

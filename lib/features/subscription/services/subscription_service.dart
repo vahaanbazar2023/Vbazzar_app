@@ -6,6 +6,7 @@ import '../models/subscription_image.dart';
 import '../models/user_subscription.dart';
 import '../models/wallet_eligibility.dart';
 import '../models/combo_listing_model.dart';
+import '../../festive/festive_service.dart';
 
 class SubscriptionService {
   final NetworkService _network;
@@ -18,10 +19,12 @@ class SubscriptionService {
     required String userId,
     required String subscriptionSource,
   }) async {
+    final offer = FestiveService.to.refreshOffer();
     final response = await _network.post<Map<String, dynamic>>(
       ApiEndpoints.subscriptionListing,
       data: {'user_id': userId, 'subscription_source': subscriptionSource},
     );
+    await offer;
 
     final data = response.data?['data'] as Map<String, dynamic>?;
     if (data == null) {
@@ -70,10 +73,12 @@ class SubscriptionService {
     required String userId,
     String listingType = 'all',
   }) async {
+    final offer = FestiveService.to.refreshOffer();
     final response = await _network.post<Map<String, dynamic>>(
       ApiEndpoints.comboListing,
       data: {'user_id': userId, 'listing_type': listingType},
     );
+    await offer;
     final raw = response.data;
     if (raw == null) {
       return const ComboListingData(

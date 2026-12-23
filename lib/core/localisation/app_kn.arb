@@ -1182,6 +1182,8 @@
   "aucStatusWon": "ಗೆದ್ದಿದೆ",
   "aucAllCategories": "ಎಲ್ಲಾ ವರ್ಗಗಳು",
   "aucAllStates": "ಎಲ್ಲಾ ರಾಜ್ಯಗಳು",
+  "aucAllCities": "ಎಲ್ಲಾ ನಗರಗಳು",
+  "aucSelectStateFirst": "ಮೊದಲು ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "aucClientName": "ಕ್ಲೈಂಟ್ ಹೆಸರು",
   "aucAllClients": "ಎಲ್ಲಾ ಕ್ಲೈಂಟ್‌ಗಳು",
   "aucApply": "ಅನ್ವಯಿಸಿ",
@@ -2488,5 +2490,10 @@
   "addonPageAlreadyOpen": "ನಿಮಗೆ ಈಗಾಗಲೇ ತೆರೆದಿದೆ",
   "addonPagePending": "ಪಾವತಿ ದೃಢೀಕರಿಸಲಾಗುತ್ತಿದೆ",
   "addonPagePicked": "{count, plural, =1{1 ಆಡ್-ಆನ್} other{{count} ಆಡ್-ಆನ್‌ಗಳು}}",
-  "addonPageNonePicked": "ಒಂದು ಆಡ್-ಆನ್ ಆಯ್ಕೆಮಾಡಿ"
+  "addonPageNonePicked": "ಒಂದು ಆಡ್-ಆನ್ ಆಯ್ಕೆಮಾಡಿ",
+  "festExtraCoins": "{n} ಹೆಚ್ಚುವರಿ ಕಾಯಿನ್‌ಗಳು",
+  "festOfferEnds": "ಆಫರ್ ಮುಕ್ತಾಯ: {date}",
+  "festTapToOpen": "ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+  "festTotalDays": "ಒಟ್ಟು {n} ದಿನಗಳು",
+  "festPlusDays": "+{n} ದಿನಗಳು"
 }

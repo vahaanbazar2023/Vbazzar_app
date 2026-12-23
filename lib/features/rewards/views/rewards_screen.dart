@@ -12,6 +12,9 @@ import '../../profile/controllers/profile_controller.dart';
 import '../../profile/models/wallet_models.dart';
 import 'referral_widgets.dart';
 import '../../../core/services/guest_session.dart';
+import '../../festive/festive_service.dart';
+import '../../festive/festive_decor.dart';
+import '../../festive/festive_night.dart';
 
 class RewardsScreen extends StatefulWidget {
   const RewardsScreen({super.key});
@@ -48,18 +51,21 @@ class _RewardsScreenState extends State<RewardsScreen>
       title: context.l10n.apprReferralAndRewards,
       subtitle: context.l10n.shareCodeEarnCredits,
       showBack: false,
+      festiveLook: FestiveLook.nightScroll,
       actions: [],
       bodyColor: const Color(0xFFF5F5F5),
       body: Obx(() {
         final loading = _ctrl.isLoadingWallet.value; // Obx needs an observable on every path
-        if (GuestSession.isGuest) return const GuestSignInPanel();
+        if (GuestSession.isGuest) return const FestiveNightPanel(center: true, padding: EdgeInsets.symmetric(vertical: 24), child: GuestSignInPanel());
         if (loading) {
           return const _RewardsSkeleton();
         }
         final wallet = _ctrl.walletData.value;
         if (wallet == null) {
-          return _EmptyState(onRetry: _ctrl.fetchWalletDashboard);
+          return FestiveNightPanel(center: true, child: _EmptyState(onRetry: _ctrl.fetchWalletDashboard));
         }
+        // The scene that closes the page, while a festival with the night look is live.
+        final night = FestiveService.to.theme.value?.art('night_title') ?? FestiveService.to.theme.value?.art('night');
         return RefreshIndicator(
           onRefresh: () => _ctrl.fetchWalletDashboard(),
           color: AppColors.primary,
@@ -67,12 +73,12 @@ class _RewardsScreenState extends State<RewardsScreen>
             physics: const AlwaysScrollableScrollPhysics(
               parent: BouncingScrollPhysics(),
             ),
-            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),
+            padding: EdgeInsets.fromLTRB(16.w, night != null ? 24.h : 16.h, 16.w, night != null ? 0 : 32.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ── Total wallet balance card ─────────────────────
-                _WalletBalanceCard(wallet: wallet, ctrl: _ctrl),
+                FestiveDress(hat: true, child: _WalletBalanceCard(wallet: wallet, ctrl: _ctrl)),
                 SizedBox(height: 14.h),
 
                 // ── Referral banner: "Refer now" opens Refer & Earn ─
@@ -82,7 +88,7 @@ class _RewardsScreenState extends State<RewardsScreen>
                 ),
                 SizedBox(height: 12.h),
                 // ── Referral earnings (friends, sign-up / payment coins) ─
-                ReferralEarningsCard(stats: wallet.referralStats),
+                FestiveDress(child: ReferralEarningsCard(stats: wallet.referralStats)),
                 SizedBox(height: 20.h),
                 // ── Recent Transactions ───────────────────────────
                 _SectionHeader(
@@ -106,7 +112,9 @@ class _RewardsScreenState extends State<RewardsScreen>
                 // ── How it works ──────────────────────────────────
                 _SectionHeader(title: context.l10n.apprHowItWorks),
                 SizedBox(height: 14.h),
-                _HowItWorks(),
+                const FestiveNightPanel(padding: EdgeInsets.fromLTRB(8, 14, 8, 14), child: _HowItWorks()),
+                if (night != null)
+                  FestiveNightFooter(night, margin: 16.w),
               ],
             ),
           ),
@@ -716,7 +724,7 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return FestiveNight(builder: (_, night) => Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
@@ -726,7 +734,7 @@ class _SectionHeader extends StatelessWidget {
               fontFamily: 'Montserrat',
               fontWeight: FontWeight.w600,
               fontSize: 15.sp,
-              color: AppColors.black,
+              color: night ? Colors.white : AppColors.black,
             ),
           ),
         ),
@@ -741,19 +749,19 @@ class _SectionHeader extends StatelessWidget {
                     fontFamily: 'Montserrat',
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.primary,
+                    color: night ? const Color(0xFFFFD36B) : AppColors.primary,
                   ),
                 ),
                 Icon(
                   Icons.chevron_right_rounded,
                   size: 16.r,
-                  color: AppColors.primary,
+                  color: night ? const Color(0xFFFFD36B) : AppColors.primary,
                 ),
               ],
             ),
           ),
       ],
-    );
+    ));
   }
 }
 

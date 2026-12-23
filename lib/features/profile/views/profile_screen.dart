@@ -24,6 +24,7 @@ import '../../buy_and_sell/controllers/sell_vehicle_controller.dart';
 import '../../buy_and_sell/controllers/vehicle_detail_controller.dart';
 import '../../buy_and_sell/data/repositories/buy_sell_repository_impl.dart';
 import '../../../core/services/guest_session.dart';
+import '../../festive/festive_decor.dart';
 
 /// Back from Profile always lands on the Categories tab.
 ///
@@ -59,20 +60,25 @@ class ProfileScreen extends GetView<ProfileController> {
       ),
       child: Scaffold(
         backgroundColor: const Color(0xFFFFF6F5),
-        body: Obx(() {
-          final loading = controller.isLoading.value; // Obx needs an observable on every path
-          if (GuestSession.isGuest) {
-            // Browsing without an account: no profile, just a way to sign in.
-            return const SafeArea(child: GuestSignInPanel());
-          }
-          if (loading) {
-            return const _ProfileSkeleton();
-          }
+        body: FestiveBackdrop(
+          color: const Color(0xFFFFF6F5),
+          child: Obx(() {
+            final loading = controller
+                .isLoading
+                .value; // Obx needs an observable on every path
+            if (GuestSession.isGuest) {
+              // Browsing without an account: no profile, just a way to sign in.
+              return const SafeArea(child: GuestSignInPanel());
+            }
+            if (loading) {
+              return const _ProfileSkeleton();
+            }
 
-          final profile = controller.profileData.value;
+            final profile = controller.profileData.value;
 
-          return _ProfilePage(profile: profile, controller: controller);
-        }),
+            return _ProfilePage(profile: profile, controller: controller);
+          }),
+        ),
       ),
     );
   }

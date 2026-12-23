@@ -3822,6 +3822,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String get aucAllStates => 'అన్ని రాష్ట్రాలు';
 
   @override
+  String get aucAllCities => 'అన్ని నగరాలు';
+
+  @override
+  String get aucSelectStateFirst => 'ముందుగా రాష్ట్రాన్ని ఎంచుకోండి';
+
+  @override
   String get aucClientName => 'క్లయింట్ పేరు';
 
   @override
@@ -8216,4 +8222,27 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get addonPageNonePicked => 'ఒక యాడ్-ఆన్ ఎంచుకోండి';
+
+  @override
+  String festExtraCoins(String n) {
+    return '$n అదనపు కాయిన్లు';
+  }
+
+  @override
+  String festOfferEnds(String date) {
+    return 'ఆఫర్ ముగింపు: $date';
+  }
+
+  @override
+  String get festTapToOpen => 'తెరవడానికి ట్యాప్ చేయండి';
+
+  @override
+  String festTotalDays(String n) {
+    return 'మొత్తం $n రోజులు';
+  }
+
+  @override
+  String festPlusDays(String n) {
+    return '+$n రోజులు';
+  }
 }

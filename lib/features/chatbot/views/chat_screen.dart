@@ -9,6 +9,7 @@ import '../../../core/design_system/organisms/app_header.dart';
 import '../controllers/chat_controller.dart';
 import '../models/chat_message.dart';
 import 'chat_markdown.dart';
+import '../../festive/festive_decor.dart';
 
 class ChatScreen extends GetView<ChatController> {
   const ChatScreen({super.key});
@@ -19,105 +20,113 @@ class ChatScreen extends GetView<ChatController> {
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: Colors.white,
-        body: Column(
-          children: [
-            SizedBox(height: MediaQuery.of(context).padding.top),
-            AppHeader(
-              title: kBotName,
-              actions: [
-                Obx(
-                  () => GestureDetector(
-                    onTap: controller.messages.isEmpty
-                        ? null
-                        : controller.newChat,
-                    behavior: HitTestBehavior.opaque,
-                    child: Padding(
-                      padding: EdgeInsets.all(4.r),
-                      child: Icon(
-                        Icons.refresh_rounded,
-                        size: 22.r,
-                        color: controller.messages.isEmpty
-                            ? AppColors.textPrimary.withValues(alpha: 0.3)
-                            : AppColors.textPrimary,
+        body: FestiveBackdrop(
+          color: Colors.white,
+          child: Column(
+            children: [
+              SizedBox(height: MediaQuery.of(context).padding.top),
+              AppHeader(
+                title: kBotName,
+                actions: [
+                  Obx(
+                    () => GestureDetector(
+                      onTap: controller.messages.isEmpty
+                          ? null
+                          : controller.newChat,
+                      behavior: HitTestBehavior.opaque,
+                      child: Padding(
+                        padding: EdgeInsets.all(4.r),
+                        child: Icon(
+                          Icons.refresh_rounded,
+                          size: 22.r,
+                          color: controller.messages.isEmpty
+                              ? AppColors.textPrimary.withValues(alpha: 0.3)
+                              : AppColors.textPrimary,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            Expanded(
-              child: Container(
-                color: AppColors.background,
-                child: SafeArea(
-                  top: false,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: Obx(() {
-                          final msgs = controller.messages;
-                          final busy = controller.busy.value;
-                          return ListView(
-                            controller: controller.scroll,
-                            padding: EdgeInsets.fromLTRB(14.w, 14.h, 14.w, 8.h),
-                            children: [
-                              // Vaani mascot above the greeting on a new chat.
-                              if (msgs.isEmpty)
-                                Padding(
-                                  padding: EdgeInsets.only(bottom: 8.h),
-                                  child: Center(
-                                    child: Image.asset(
-                                      AppAssets.vaaniAi,
-                                      height: 110.h,
-                                      fit: BoxFit.contain,
+                ],
+              ),
+              Expanded(
+                child: Container(
+                  color: AppColors.background,
+                  child: SafeArea(
+                    top: false,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Obx(() {
+                            final msgs = controller.messages;
+                            final busy = controller.busy.value;
+                            return ListView(
+                              controller: controller.scroll,
+                              padding: EdgeInsets.fromLTRB(
+                                14.w,
+                                14.h,
+                                14.w,
+                                8.h,
+                              ),
+                              children: [
+                                // Vaani mascot above the greeting on a new chat.
+                                if (msgs.isEmpty)
+                                  Padding(
+                                    padding: EdgeInsets.only(bottom: 8.h),
+                                    child: Center(
+                                      child: Image.asset(
+                                        AppAssets.vaaniAi,
+                                        height: 110.h,
+                                        fit: BoxFit.contain,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              _Bubble(
-                                message: ChatMessage(
-                                  isUser: false,
-                                  content: controller.greeting,
-                                ),
-                                typing: false,
-                              ),
-                              if (msgs.isEmpty)
-                                _QuickStarts(onTap: controller.send),
-                              for (var i = 0; i < msgs.length; i++) ...[
                                 _Bubble(
-                                  message: msgs[i],
-                                  typing:
-                                      busy &&
-                                          i == msgs.length - 1 &&
-                                          !msgs[i].isUser
-                                      ? msgs[i].content.isEmpty
-                                      : false,
+                                  message: ChatMessage(
+                                    isUser: false,
+                                    content: controller.greeting,
+                                  ),
+                                  typing: false,
                                 ),
-                                if (!busy &&
-                                    i == msgs.length - 1 &&
-                                    !msgs[i].isUser &&
-                                    parseReply(
-                                      msgs[i].content,
-                                    ).chips.isNotEmpty)
-                                  _Chips(
-                                    chips: parseReply(msgs[i].content).chips,
-                                    onTap: controller.send,
+                                if (msgs.isEmpty)
+                                  _QuickStarts(onTap: controller.send),
+                                for (var i = 0; i < msgs.length; i++) ...[
+                                  _Bubble(
+                                    message: msgs[i],
+                                    typing:
+                                        busy &&
+                                            i == msgs.length - 1 &&
+                                            !msgs[i].isUser
+                                        ? msgs[i].content.isEmpty
+                                        : false,
+                                  ),
+                                  if (!busy &&
+                                      i == msgs.length - 1 &&
+                                      !msgs[i].isUser &&
+                                      parseReply(
+                                        msgs[i].content,
+                                      ).chips.isNotEmpty)
+                                    _Chips(
+                                      chips: parseReply(msgs[i].content).chips,
+                                      onTap: controller.send,
+                                    ),
+                                ],
+                                if (controller.error.value.isNotEmpty)
+                                  _ErrorBanner(
+                                    text: controller.error.value,
+                                    onRetry: controller.retry,
                                   ),
                               ],
-                              if (controller.error.value.isNotEmpty)
-                                _ErrorBanner(
-                                  text: controller.error.value,
-                                  onRetry: controller.retry,
-                                ),
-                            ],
-                          );
-                        }),
-                      ),
-                      _Composer(controller: controller),
-                    ],
+                            );
+                          }),
+                        ),
+                        _Composer(controller: controller),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

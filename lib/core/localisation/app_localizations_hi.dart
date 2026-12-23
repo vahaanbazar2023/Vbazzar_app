@@ -3788,6 +3788,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aucAllStates => 'सभी राज्य';
 
   @override
+  String get aucAllCities => 'सभी शहर';
+
+  @override
+  String get aucSelectStateFirst => 'पहले राज्य चुनें';
+
+  @override
   String get aucClientName => 'क्लाइंट का नाम';
 
   @override
@@ -8145,4 +8151,27 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get addonPageNonePicked => 'कोई ऐड-ऑन चुनें';
+
+  @override
+  String festExtraCoins(String n) {
+    return '$n अतिरिक्त कॉइन';
+  }
+
+  @override
+  String festOfferEnds(String date) {
+    return 'ऑफ़र $date को समाप्त';
+  }
+
+  @override
+  String get festTapToOpen => 'खोलने के लिए टैप करें';
+
+  @override
+  String festTotalDays(String n) {
+    return 'कुल $n दिन';
+  }
+
+  @override
+  String festPlusDays(String n) {
+    return '+$n दिन';
+  }
 }

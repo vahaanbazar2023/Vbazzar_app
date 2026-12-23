@@ -20,7 +20,6 @@ import '../controllers/vehicle_detail_controller.dart';
 import '../domain/entities/buy_vehicle_entity.dart';
 import '../domain/entities/vehicle_files.dart';
 import '../../vehicle_reports/vehicle_report_flow.dart';
-import '../../vehicle_reports/widgets/get_vehicle_report_box.dart';
 
 class BuyVehicleDetailsView extends StatefulWidget {
   /// When true the screen is opened by the vehicle's owner (from My Vehicles):
@@ -368,12 +367,30 @@ class _BuyVehicleDetailsViewState extends State<BuyVehicleDetailsView> {
 
                     // ── Get RC / challan / valuation (needs the reg. number,
                     //    which the API sends only with vehicle-details access) ──
-                    GetVehicleReportBox(
-                      vehicleNumber: vehicle.registrationNumber,
-                      source: VehicleReportSource.buySell,
-                      sourceRef: vehicle.sbVehicleId,
-                      margin: EdgeInsets.only(bottom: 12.h),
-                    ),
+                    if (vehicle.registrationNumber?.trim() case final number?
+                        when number.isNotEmpty) ...[
+                      _ActionCard(
+                        gradient: const LinearGradient(
+                          colors: [
+                            AppColors.ctaGradientStart,
+                            AppColors.ctaGradientEnd,
+                          ],
+                        ),
+                        icon: Icons.badge_outlined,
+                        title: context.l10n.vrGetRcDetails,
+                        subtitle: context.l10n.vrBoxSubtitle,
+                        buttonText: context.l10n.vrViewReport,
+                        buttonColor: Colors.white,
+                        buttonTextColor: AppColors.primary,
+                        onTap: () => VehicleReportFlow.start(
+                          context,
+                          vehicleNumber: number,
+                          source: VehicleReportSource.buySell,
+                          sourceRef: vehicle.sbVehicleId,
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
+                    ],
 
                     // ── Action card 1: Show Interest ──────────────────────────
                     _ActionCard(
@@ -1048,12 +1065,12 @@ class _KeySpecsCard extends StatelessWidget {
           vehicle.tonnage!,
         ),
       );
-    if (vehicle.noOfTyres != null)
+    if (vehicle.noOfTyresLabel != null)
       specs.add(
         _SpecItem(
           Icons.radio_button_unchecked_rounded,
           context.l10n.noOfTyres,
-          vehicle.noOfTyres!,
+          vehicle.noOfTyresLabel!,
         ),
       );
     if (vehicle.kv != null)
@@ -1285,11 +1302,11 @@ class _VehicleDetailsAccordionState extends State<_VehicleDetailsAccordion> {
         _DetailRowData(Icons.view_in_ar_outlined, l10n.bodyType, v.bodyType!),
       if (v.tonnage != null)
         _DetailRowData(Icons.fitness_center_outlined, l10n.tonnage, v.tonnage!),
-      if (v.noOfTyres != null)
+      if (v.noOfTyresLabel != null)
         _DetailRowData(
           Icons.radio_button_unchecked_rounded,
           l10n.noOfTyres,
-          v.noOfTyres!,
+          v.noOfTyresLabel!,
         ),
       if (v.kv != null)
         _DetailRowData(

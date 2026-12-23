@@ -17,6 +17,7 @@ import '../../subscription/models/user_subscription.dart';
 import '../../subscription/services/subscription_guard_service.dart';
 import '../controllers/search_controller.dart' as sc;
 import '../../../core/extensions/context_extensions.dart';
+import '../../festive/festive_decor.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Search entry model — supports both network image URL and Material icon
@@ -314,74 +315,77 @@ class _SearchScreenState extends State<SearchScreen> {
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: AppColors.background,
-        body: SafeArea(
-          child: Column(
-            children: [
-              _SearchHeader(
-                controller: _ctrl.textController,
-                onBack: () => Get.back(),
-              ),
-              Expanded(
-                child: Obx(() {
-                  final query = _ctrl.query.value;
-                  // Empty query — show static suggestions
-                  if (query.trim().length < 2) {
-                    return _SuggestionsView(
-                      features: features,
-                      categories: categories,
-                    );
-                  }
-                  // Loading
-                  if (_ctrl.isLoading.value) {
-                    return const _SearchResultsSkeleton();
-                  }
-                  // Error
-                  if (_ctrl.errorMessage.value.isNotEmpty) {
-                    return Center(
-                      child: Text(
-                        _ctrl.errorMessage.value,
-                        style: TextStyle(
-                          fontFamily: 'Montserrat',
-                          fontSize: 13.sp,
-                          color: AppColors.grey500,
+        body: FestiveBackdrop(
+          color: AppColors.background,
+          child: SafeArea(
+            child: Column(
+              children: [
+                _SearchHeader(
+                  controller: _ctrl.textController,
+                  onBack: () => Get.back(),
+                ),
+                Expanded(
+                  child: Obx(() {
+                    final query = _ctrl.query.value;
+                    // Empty query — show static suggestions
+                    if (query.trim().length < 2) {
+                      return _SuggestionsView(
+                        features: features,
+                        categories: categories,
+                      );
+                    }
+                    // Loading
+                    if (_ctrl.isLoading.value) {
+                      return const _SearchResultsSkeleton();
+                    }
+                    // Error
+                    if (_ctrl.errorMessage.value.isNotEmpty) {
+                      return Center(
+                        child: Text(
+                          _ctrl.errorMessage.value,
+                          style: TextStyle(
+                            fontFamily: 'Montserrat',
+                            fontSize: 13.sp,
+                            color: AppColors.grey500,
+                          ),
                         ),
-                      ),
-                    );
-                  }
-                  // No results
-                  if (_ctrl.sections.isEmpty) {
-                    return Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.search_off,
-                            size: 56.r,
-                            color: AppColors.grey300,
-                          ),
-                          SizedBox(height: 16.h),
-                          Text(
-                            context.l10n.aucNoResultsFor(query),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Montserrat',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.textSecondary,
+                      );
+                    }
+                    // No results
+                    if (_ctrl.sections.isEmpty) {
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.search_off,
+                              size: 56.r,
+                              color: AppColors.grey300,
                             ),
-                          ),
-                        ],
-                      ),
+                            SizedBox(height: 16.h),
+                            Text(
+                              context.l10n.aucNoResultsFor(query),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Montserrat',
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                    // API results grouped by section
+                    return _GlobalSearchResultsView(
+                      sections: _ctrl.sections,
+                      onTap: _ctrl.navigate,
                     );
-                  }
-                  // API results grouped by section
-                  return _GlobalSearchResultsView(
-                    sections: _ctrl.sections,
-                    onTap: _ctrl.navigate,
-                  );
-                }),
-              ),
-            ],
+                  }),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -466,7 +470,10 @@ class _SearchHeader extends StatelessWidget {
                   SizedBox(width: 14.w),
                   GestureDetector(
                     onTap: () async {
-                      final uri = Uri(scheme: 'tel', path: '+91${AppStrings.phoneNumber}');
+                      final uri = Uri(
+                        scheme: 'tel',
+                        path: '+91${AppStrings.phoneNumber}',
+                      );
                       if (await canLaunchUrl(uri)) launchUrl(uri);
                     },
                     child: Image.asset(

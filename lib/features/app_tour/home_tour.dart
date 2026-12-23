@@ -37,7 +37,7 @@ class HomeTour {
     _running = true;
     // Let the dashboard settle (images, layout) before measuring targets.
     Future.delayed(const Duration(milliseconds: 900), () {
-      if (!context.mounted || !_homeInFront(context)) {
+      if (!context.mounted || !homeInFront(context)) {
         _running = false;
         return;
       }
@@ -73,7 +73,8 @@ class HomeTour {
     }
   }
 
-  static bool _homeInFront(BuildContext context) {
+  /// True while the Home tab is what the person is looking at.
+  static bool homeInFront(BuildContext context) {
     if (Get.currentRoute != AppRoutes.home) return false;
     if (ModalRoute.of(context)?.isCurrent != true) return false;
     if (Get.isRegistered<MainShellController>() &&

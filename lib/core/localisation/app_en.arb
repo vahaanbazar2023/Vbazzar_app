@@ -1415,6 +1415,8 @@
   "aucStatusWon": "Won",
   "aucAllCategories": "All Categories",
   "aucAllStates": "All States",
+  "aucAllCities": "All Cities",
+  "aucSelectStateFirst": "Select a state first",
   "aucClientName": "Client Name",
   "aucAllClients": "All Clients",
   "aucApply": "Apply",
@@ -3848,5 +3850,14 @@
       }
     }
   },
-  "addonPageNonePicked": "Tick an add-on"
+  "addonPageNonePicked": "Tick an add-on",
+  "festExtraCoins": "{n} extra coins",
+  "@festExtraCoins": {"placeholders": {"n": {"type": "String"}}},
+  "festOfferEnds": "Offer ends {date}",
+  "@festOfferEnds": {"placeholders": {"date": {"type": "String"}}},
+  "festTapToOpen": "Tap to open",
+  "festTotalDays": "{n} days in total",
+  "@festTotalDays": {"placeholders": {"n": {"type": "String"}}},
+  "festPlusDays": "+{n} days",
+  "@festPlusDays": {"placeholders": {"n": {"type": "String"}}}
 }

@@ -28,6 +28,12 @@ import '../../../features/subscription/models/user_subscription.dart';
 import '../../../features/subscription/services/subscription_guard_service.dart';
 import '../controllers/home_controller.dart';
 import '../../app_tour/home_tour.dart';
+import '../../festive/festive_card.dart';
+import '../../festive/festive_decor.dart';
+import '../../festive/festive_fall.dart';
+import '../../festive/festive_service.dart';
+import '../../festive/festive_video.dart';
+import '../../flash_ad/flash_ad.dart';
 import '../data/models/dashboard_model.dart';
 import '../../categories/controllers/categories_controller.dart';
 import '../../categories/models/category_item.dart';
@@ -75,117 +81,142 @@ class HomeScreen extends GetView<HomeController> {
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: AppColors.white,
-        body: SafeArea(
-          child: Obx(() {
-            if (controller.isLoading.value) {
-              return const _DashboardShimmer();
-            }
-            if (controller.hasError.value) {
-              return _ErrorState(
-                message: controller.errorMessage.value,
-                onRetry: controller.fetchDashboard,
-              );
-            }
-            final data = controller.dashboardData.value;
-            if (data == null) {
-              return _ErrorState(
-                message: context.l10n.coreNoDataAvailable,
-                onRetry: controller.fetchDashboard,
-              );
-            }
-            // First-run guided tour (no-op once seen).
-            WidgetsBinding.instance.addPostFrameCallback(
-              (_) => HomeTour.maybeStart(context),
-            );
-            return RefreshIndicator(
-              color: AppColors.primary,
-              onRefresh: controller.fetchDashboard,
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // ── Header ──────────────────────────────────
-                    _HomeHeader(),
-                    SizedBox(height: 16.h),
-                    // ── Live Auction Carousel ────────────────────
-                    KeyedSubtree(
-                      key: HomeTourKeys.liveAuctions,
-                      child: _LiveAuctionCarousel(auctions: data.liveAuctions),
+        body: FestiveBackdrop(
+          child: SafeArea(
+            child: Obx(
+              () => FestiveFall(
+                effect: FestiveService.to.theme.value?.effect,
+                child: Obx(() {
+                  if (controller.isLoading.value) {
+                    return const _DashboardShimmer();
+                  }
+                  if (controller.hasError.value) {
+                    return _ErrorState(
+                      message: controller.errorMessage.value,
+                      onRetry: controller.fetchDashboard,
+                    );
+                  }
+                  final data = controller.dashboardData.value;
+                  if (data == null) {
+                    return _ErrorState(
+                      message: context.l10n.coreNoDataAvailable,
+                      onRetry: controller.fetchDashboard,
+                    );
+                  }
+                  // First-run guided tour (no-op once seen).
+                  WidgetsBinding.instance.addPostFrameCallback(
+                    (_) => HomeTour.maybeStart(context),
+                  );
+                  // Full-screen flash ad from the admin panel, once a day.
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (context.mounted) {
+                      FlashAd.maybeShow(context, onOpen: _openFlashAd);
+                    }
+                  });
+                  return RefreshIndicator(
+                    color: AppColors.primary,
+                    onRefresh: controller.fetchDashboard,
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(
+                        parent: BouncingScrollPhysics(),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // ── Header ──────────────────────────────────
+                          const _HomeHeader(),
+                          SizedBox(height: 16.h),
+                          const FestiveVideo(),
+                          // ── Live Auction Carousel ────────────────────
+                          KeyedSubtree(
+                            key: HomeTourKeys.liveAuctions,
+                            child: _LiveAuctionCarousel(
+                              auctions: data.liveAuctions,
+                            ),
+                          ),
+                          SizedBox(height: 24.h),
+                          // ── Service Categories (static, 3-col) ───────
+                          _HomeCategoriesGrid(),
+                          SizedBox(height: 24.h),
+                          // ── RC details poster ────────────────────────
+                          const VehicleReportPoster(type: VehicleReportType.rc),
+                          SizedBox(height: 24.h),
+                          // ── Ad after categories ───────────────────────
+                          if (data.adAfter('live_auctions') != null) ...[
+                            _AdBanner(ad: data.adAfter('live_auctions')!),
+                            SizedBox(height: 24.h),
+                          ],
+                          // ── Most Bought Categories ───────────────────
+                          if (data.mostBoughtCategories.isNotEmpty) ...[
+                            _SectionHeader(
+                              title: context.l10n.mostBoughtVehicles,
+                              onViewAll: () =>
+                                  Get.toNamed(AppRoutes.buySellHome),
+                            ),
+                            SizedBox(height: 12.h),
+                            _MostBoughtCategoriesGrid(
+                              categories: data.mostBoughtCategories,
+                            ),
+                            SizedBox(height: 24.h),
+                          ],
+                          // ── Ad after most_bought_categories ──────────
+                          if (data.adAfter('most_bought_categories') !=
+                              null) ...[
+                            _AdBanner(
+                              ad: data.adAfter('most_bought_categories')!,
+                            ),
+                            SizedBox(height: 12.h),
+                          ],
+                          // ── Inspection Banner ────────────────────────
+                          _InspectionBanner(),
+                          SizedBox(height: 12.h),
+                          // ── FMS Items ────────────────────────────────
+                          if (data.sparesFms.isNotEmpty) ...[
+                            _SectionHeader(
+                              title: context.l10n.fmsItems,
+                              onViewAll: () => Get.toNamed(AppRoutes.spareFms),
+                            ),
+                            SizedBox(height: 12.h),
+                            _FmsItemsGrid(spares: data.sparesFms),
+                            SizedBox(height: 12.h),
+                          ],
+                          // ── Ad after spares_fms ──────────────────────
+                          if (data.adAfter('spares_fms') != null) ...[
+                            _AdBanner(ad: data.adAfter('spares_fms')!),
+                            SizedBox(height: 12.h),
+                          ],
+                          // ── Insurance Banner ─────────────────────────
+                          _InsuranceBanner(),
+                          SizedBox(height: 8.h),
+                          // ── Spare Support Near You ───────────────────
+                          _SectionHeader(
+                            title: context.l10n.spareSupportNearYou,
+                          ),
+                          SizedBox(height: 12.h),
+                          _SpareSupportSection(),
+                          SizedBox(height: 28.h),
+                          // ── E-challan poster ─────────────────────────
+                          const VehicleReportPoster(
+                            type: VehicleReportType.challan,
+                          ),
+                          SizedBox(height: 28.h),
+                          // ── Mechanics Near You ───────────────────────
+                          _SectionHeader(
+                            title: context.l10n.mechanicsNearYou,
+                            onViewAll: () =>
+                                Get.toNamed(AppRoutes.serviceSupport),
+                          ),
+                          SizedBox(height: 12.h),
+                          _MechanicsMarquee(),
+                          SizedBox(height: 32.h),
+                        ],
+                      ),
                     ),
-                    SizedBox(height: 24.h),
-                    // ── Service Categories (static, 3-col) ───────
-                    _HomeCategoriesGrid(),
-                    SizedBox(height: 24.h),
-                    // ── RC details poster ────────────────────────
-                    const VehicleReportPoster(type: VehicleReportType.rc),
-                    SizedBox(height: 24.h),
-                    // ── Ad after categories ───────────────────────
-                    if (data.adAfter('live_auctions') != null) ...[
-                      _AdBanner(ad: data.adAfter('live_auctions')!),
-                      SizedBox(height: 24.h),
-                    ],
-                    // ── Most Bought Categories ───────────────────
-                    if (data.mostBoughtCategories.isNotEmpty) ...[
-                      _SectionHeader(
-                        title: context.l10n.mostBoughtVehicles,
-                        onViewAll: () => Get.toNamed(AppRoutes.buySellHome),
-                      ),
-                      SizedBox(height: 12.h),
-                      _MostBoughtCategoriesGrid(
-                        categories: data.mostBoughtCategories,
-                      ),
-                      SizedBox(height: 24.h),
-                    ],
-                    // ── Ad after most_bought_categories ──────────
-                    if (data.adAfter('most_bought_categories') != null) ...[
-                      _AdBanner(ad: data.adAfter('most_bought_categories')!),
-                      SizedBox(height: 12.h),
-                    ],
-                    // ── Inspection Banner ────────────────────────
-                    _InspectionBanner(),
-                    SizedBox(height: 12.h),
-                    // ── FMS Items ────────────────────────────────
-                    if (data.sparesFms.isNotEmpty) ...[
-                      _SectionHeader(
-                        title: context.l10n.fmsItems,
-                        onViewAll: () => Get.toNamed(AppRoutes.spareFms),
-                      ),
-                      SizedBox(height: 12.h),
-                      _FmsItemsGrid(spares: data.sparesFms),
-                      SizedBox(height: 12.h),
-                    ],
-                    // ── Ad after spares_fms ──────────────────────
-                    if (data.adAfter('spares_fms') != null) ...[
-                      _AdBanner(ad: data.adAfter('spares_fms')!),
-                      SizedBox(height: 12.h),
-                    ],
-                    // ── Insurance Banner ─────────────────────────
-                    _InsuranceBanner(),
-                    SizedBox(height: 8.h),
-                    // ── Spare Support Near You ───────────────────
-                    _SectionHeader(title: context.l10n.spareSupportNearYou),
-                    SizedBox(height: 12.h),
-                    _SpareSupportSection(),
-                    SizedBox(height: 28.h),
-                    // ── E-challan poster ─────────────────────────
-                    const VehicleReportPoster(type: VehicleReportType.challan),
-                    SizedBox(height: 28.h),
-                    // ── Mechanics Near You ───────────────────────
-                    _SectionHeader(
-                      title: context.l10n.mechanicsNearYou,
-                      onViewAll: () => Get.toNamed(AppRoutes.serviceSupport),
-                    ),
-                    SizedBox(height: 12.h),
-                    _MechanicsMarquee(),
-                    SizedBox(height: 32.h),
-                  ],
-                ),
+                  );
+                }),
               ),
-            );
-          }),
+            ),
+          ),
         ),
       ),
     );
@@ -204,7 +235,6 @@ class _HomeHeader extends StatelessWidget {
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
       decoration: BoxDecoration(
-        color: AppColors.white,
         // boxShadow: [
         //   BoxShadow(
         //     color: Colors.black.withValues(alpha: 0.05),
@@ -267,11 +297,14 @@ class _HomeHeader extends StatelessWidget {
                         Get.toNamed(AppRoutes.profile);
                       }
                     },
-                    child: Image.asset(
-                      AppAssets.dashboardProfileAvatar,
-                      width: 40.r,
-                      height: 40.r,
-                      fit: BoxFit.cover,
+                    child: FestiveHat(
+                      size: 40.r,
+                      child: Image.asset(
+                        AppAssets.dashboardProfileAvatar,
+                        width: 40.r,
+                        height: 40.r,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                   SizedBox(width: 10.w),
@@ -922,122 +955,129 @@ class _CategoryCard extends StatelessWidget {
             ),
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-                child: ColoredBox(
-                  color: AppColors.grey50,
-                  child: category.iconUrl.isNotEmpty
-                      ? Image.network(
-                          category.iconUrl,
-                          height: double.infinity,
-                          width: double.infinity,
-                          fit: BoxFit.contain,
-                          // Vehicle sits on the bottom edge, right above its name.
-                          alignment: Alignment.bottomCenter,
-                          errorBuilder: (_, __, ___) => _placeholder(),
-                        )
-                      : _placeholder(),
+        child: FestiveCard(
+          radius: 15.r,
+          tint: false,
+          onTop: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(16.r),
+                  ),
+                  child: ColoredBox(
+                    color: AppColors.grey50,
+                    child: category.iconUrl.isNotEmpty
+                        ? Image.network(
+                            category.iconUrl,
+                            height: double.infinity,
+                            width: double.infinity,
+                            fit: BoxFit.contain,
+                            // Vehicle sits on the bottom edge, right above its name.
+                            alignment: Alignment.bottomCenter,
+                            errorBuilder: (_, __, ___) => _placeholder(),
+                          )
+                        : _placeholder(),
+                  ),
                 ),
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(12.w, 4.h, 8.w, 10.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    category.categoryName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Montserrat',
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.l10n.coreAvailable,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Plus Jakarta Sans',
-                                fontSize: 9.sp,
-                                color: AppColors.grey500,
-                              ),
-                            ),
-                            Text(
-                              '${category.vehicleCount}',
-                              style: TextStyle(
-                                fontFamily: 'Montserrat',
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.textPrimary,
-                              ),
-                            ),
-                          ],
-                        ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(12.w, 4.h, 8.w, 10.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      category.categoryName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Montserrat',
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textPrimary,
                       ),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 5.h,
-                        ),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              AppColors.ctaGradientStart,
-                              AppColors.ctaGradientEnd,
+                    ),
+                    SizedBox(height: 4.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.l10n.coreAvailable,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Plus Jakarta Sans',
+                                  fontSize: 9.sp,
+                                  color: AppColors.grey500,
+                                ),
+                              ),
+                              Text(
+                                '${category.vehicleCount}',
+                                style: TextStyle(
+                                  fontFamily: 'Montserrat',
+                                  fontSize: 11.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
                             ],
                           ),
-                          borderRadius: BorderRadius.circular(20.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.3),
-                              blurRadius: 6,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              context.l10n.buyNow,
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontFamily: 'Montserrat',
-                                fontSize: 9.sp,
-                                fontWeight: FontWeight.w600,
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.w,
+                            vertical: 5.h,
+                          ),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [
+                                AppColors.ctaGradientStart,
+                                AppColors.ctaGradientEnd,
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(20.r),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withValues(alpha: 0.3),
+                                blurRadius: 6,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                context.l10n.buyNow,
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontFamily: 'Montserrat',
+                                  fontSize: 9.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(width: 3.w),
+                              Icon(
+                                Icons.arrow_forward_rounded,
+                                size: 9.r,
                                 color: Colors.white,
                               ),
-                            ),
-                            SizedBox(width: 3.w),
-                            Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 9.r,
-                              color: Colors.white,
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1105,35 +1145,38 @@ class _HomeCategoryCard extends StatelessWidget {
             ),
           ],
         ),
-        child: LayoutBuilder(
-          builder: (_, constraints) {
-            final cardWidth = constraints.maxWidth;
-            final pillWidth = cardWidth - 16.w; // 8w padding each side
-            return Column(
-              children: [
-                // Character image — upper portion
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(8.w, 10.h, 8.w, 4.h),
-                    child: Image.asset(item.assetPath, fit: BoxFit.contain),
+        child: FestiveCard(
+          radius: 15.r,
+          child: LayoutBuilder(
+            builder: (_, constraints) {
+              final cardWidth = constraints.maxWidth;
+              final pillWidth = cardWidth - 16.w; // 8w padding each side
+              return Column(
+                children: [
+                  // Character image — upper portion
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(8.w, 10.h, 8.w, 4.h),
+                      child: FestiveServiceImage(item.assetPath),
+                    ),
                   ),
-                ),
-                // Gradient filled pill label at the bottom
-                Padding(
-                  padding: EdgeInsets.fromLTRB(8.w, 0, 8.w, 8.h),
-                  child: GradientButton.filled(
-                    text: item.localizedShortTitle(context),
-                    onPressed: () =>
-                        Get.find<CategoriesController>().onCategoryTapped(item),
-                    width: pillWidth,
-                    height: 24.h,
-                    fontSize: 9.sp,
-                    fontWeight: FontWeight.w800,
+                  // Gradient filled pill label at the bottom
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(8.w, 0, 8.w, 8.h),
+                    child: GradientButton.filled(
+                      text: item.localizedShortTitle(context),
+                      onPressed: () => Get.find<CategoriesController>()
+                          .onCategoryTapped(item),
+                      width: pillWidth,
+                      height: 24.h,
+                      fontSize: 9.sp,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
@@ -1459,6 +1502,69 @@ class _FmsItemCard extends StatelessWidget {
 // Ad Banner — renders a full-width image banner from DashboardAdvertisement
 // ─────────────────────────────────────────────────────────────────────────────
 
+/// Opens what an ad points at: a screen of the app or a web address. Shared by the banners and the flash ad.
+Future<void> _openAdTarget(String type, String value) async {
+  if (type == 'internal_screen') {
+    // Internal route — map redirect_value string to route
+    final route = _resolveRoute(value);
+    if (route == AppRoutes.auctionCategory ||
+        route == AppRoutes.auctionCategory) {
+      // Auction banners need the SUBT001 subscription: active ->
+      // auction module, otherwise -> choose-a-plan screen.
+      await _openAuction(route: route!);
+    } else if (route == AppRoutes.inspectionHome) {
+      // Same role rule as the inspection banner.
+      await _openInspectionByRole();
+    } else if (route != null) {
+      Get.toNamed(route);
+    }
+  } else {
+    // External URL
+    final uri = Uri.tryParse(value);
+    if (uri != null && await canLaunchUrl(uri)) {
+      launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+}
+
+/// Map the redirect_value string from the API to an actual route constant.
+String? _resolveRoute(String value) {
+  switch (value) {
+    case 'AppRoutes.auctionListings':
+      return AppRoutes.auctionListings;
+    case 'AppRoutes.auctionType':
+      return AppRoutes.auctionType;
+    case 'AppRoutes.buySellHome':
+      return AppRoutes.buySellHome;
+    case 'AppRoutes.spareFms':
+      return AppRoutes.spareFms;
+    case 'AppRoutes.insuranceFinance':
+      return AppRoutes.insuranceFinance;
+    case 'AppRoutes.inspectionHome':
+      return AppRoutes.inspectionHome;
+    case 'AppRoutes.serviceSupport':
+      return AppRoutes.serviceSupport;
+    default:
+      // If the value itself looks like a route path, use it directly
+      if (value.startsWith('/')) return value;
+      return null;
+  }
+}
+
+Future<void> _openFlashAd(FlashAd ad) async {
+  AdTapActions.recordTap(
+    kind: AdTapActions.kindFlashAd,
+    adId: ad.id,
+    surface: FlashAd.surface,
+  );
+  if (ad.redirectValue == AppRoutes.home) return; // already there
+  if (ad.redirectValue == AppRoutes.rewards) {
+    AdTapActions.openRewardsTab();
+    return;
+  }
+  await _openAdTarget(ad.redirectType, ad.redirectValue);
+}
+
 class _AdBanner extends StatelessWidget {
   final DashboardAdvertisement ad;
   const _AdBanner({required this.ad});
@@ -1476,27 +1582,7 @@ class _AdBanner extends StatelessWidget {
         )) {
           return;
         }
-        if (ad.isInternal) {
-          // Internal route — map redirect_value string to route
-          final route = _resolveRoute(ad.redirectValue);
-          if (route == AppRoutes.auctionCategory ||
-              route == AppRoutes.auctionCategory) {
-            // Auction banners need the SUBT001 subscription: active ->
-            // auction module, otherwise -> choose-a-plan screen.
-            await _openAuction(route: route!);
-          } else if (route == AppRoutes.inspectionHome) {
-            // Same role rule as the inspection banner.
-            await _openInspectionByRole();
-          } else if (route != null) {
-            Get.toNamed(route);
-          }
-        } else {
-          // External URL
-          final uri = Uri.tryParse(ad.redirectValue);
-          if (uri != null && await canLaunchUrl(uri)) {
-            launchUrl(uri, mode: LaunchMode.externalApplication);
-          }
-        }
+        await _openAdTarget(ad.redirectType, ad.redirectValue);
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -1514,30 +1600,6 @@ class _AdBanner extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  /// Map the redirect_value string from the API to an actual route constant.
-  String? _resolveRoute(String value) {
-    switch (value) {
-      case 'AppRoutes.auctionListings':
-        return AppRoutes.auctionListings;
-      case 'AppRoutes.auctionType':
-        return AppRoutes.auctionType;
-      case 'AppRoutes.buySellHome':
-        return AppRoutes.buySellHome;
-      case 'AppRoutes.spareFms':
-        return AppRoutes.spareFms;
-      case 'AppRoutes.insuranceFinance':
-        return AppRoutes.insuranceFinance;
-      case 'AppRoutes.inspectionHome':
-        return AppRoutes.inspectionHome;
-      case 'AppRoutes.serviceSupport':
-        return AppRoutes.serviceSupport;
-      default:
-        // If the value itself looks like a route path, use it directly
-        if (value.startsWith('/')) return value;
-        return null;
-    }
   }
 }
 

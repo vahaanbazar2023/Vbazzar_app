@@ -115,6 +115,7 @@ flutter:
     - assets/images/
     - assets/images/svg/
     - assets/images/png/
+    - assets/images/festive/
 
   # Custom fonts
   fonts:

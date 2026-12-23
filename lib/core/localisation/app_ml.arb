@@ -1182,6 +1182,8 @@
   "aucStatusWon": "വിജയിച്ചു",
   "aucAllCategories": "എല്ലാ വിഭാഗങ്ങളും",
   "aucAllStates": "എല്ലാ സംസ്ഥാനങ്ങളും",
+  "aucAllCities": "എല്ലാ നഗരങ്ങളും",
+  "aucSelectStateFirst": "ആദ്യം സംസ്ഥാനം തിരഞ്ഞെടുക്കുക",
   "aucClientName": "ക്ലയന്റിന്റെ പേര്",
   "aucAllClients": "എല്ലാ ക്ലയന്റുകളും",
   "aucApply": "പ്രയോഗിക്കുക",
@@ -2488,5 +2490,10 @@
   "addonPageAlreadyOpen": "നിങ്ങൾക്ക് ഇതിനകം തുറന്നിരിക്കുന്നു",
   "addonPagePending": "പേയ്‌മെന്റ് സ്ഥിരീകരിക്കുന്നു",
   "addonPagePicked": "{count, plural, =1{1 ആഡ്-ഓൺ} other{{count} ആഡ്-ഓണുകൾ}}",
-  "addonPageNonePicked": "ഒരു ആഡ്-ഓൺ തിരഞ്ഞെടുക്കുക"
+  "addonPageNonePicked": "ഒരു ആഡ്-ഓൺ തിരഞ്ഞെടുക്കുക",
+  "festExtraCoins": "{n} അധിക കോയിനുകൾ",
+  "festOfferEnds": "ഓഫർ അവസാനിക്കുന്നത്: {date}",
+  "festTapToOpen": "തുറക്കാൻ ടാപ്പ് ചെയ്യൂ",
+  "festTotalDays": "ആകെ {n} ദിവസം",
+  "festPlusDays": "+{n} ദിവസം"
 }

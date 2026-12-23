@@ -3783,6 +3783,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aucAllStates => 'All States';
 
   @override
+  String get aucAllCities => 'All Cities';
+
+  @override
+  String get aucSelectStateFirst => 'Select a state first';
+
+  @override
   String get aucClientName => 'Client Name';
 
   @override
@@ -8141,4 +8147,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addonPageNonePicked => 'Tick an add-on';
+
+  @override
+  String festExtraCoins(String n) {
+    return '$n extra coins';
+  }
+
+  @override
+  String festOfferEnds(String date) {
+    return 'Offer ends $date';
+  }
+
+  @override
+  String get festTapToOpen => 'Tap to open';
+
+  @override
+  String festTotalDays(String n) {
+    return '$n days in total';
+  }
+
+  @override
+  String festPlusDays(String n) {
+    return '+$n days';
+  }
 }

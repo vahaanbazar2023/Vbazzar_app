@@ -10,6 +10,7 @@ import '../../../core/storage/storage_keys.dart';
 import '../../../features/profile/repositories/profile_repository.dart';
 import '../data/models/dashboard_model.dart';
 import '../data/repositories/dashboard_repository.dart';
+import '../../festive/festive_service.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/services/guest_session.dart';
 
@@ -124,6 +125,7 @@ class HomeController extends GetxController {
     hasError.value = false;
     errorMessage.value = '';
     dashboardData.value = null;
+    FestiveService.to.load(); // on its own: the dashboard never waits for it
     try {
       final data = await _repository.getDashboardHome();
       if (data != null) {

@@ -15,6 +15,7 @@ import '../models/user_subscription.dart';
 import '../services/subscription_service.dart';
 import 'subscription_ui.dart';
 import 'plan_addons_panel.dart';
+import '../../festive/festive_night.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Tab 1 — My Plans
@@ -37,13 +38,13 @@ class MyPlansTab extends StatelessWidget {
         );
       }
       if (ctrl.errorMessage.value != null) {
-        return _ErrorWidget(
+        return FestiveNightPanel(center: true, child: _ErrorWidget(
           message: ctrl.errorMessage.value!,
           onRetry: ctrl.retry,
-        );
+        ));
       }
       if (ctrl.mySubscriptions.isEmpty) {
-        return EmptyPlans(onExplore: onGoExplore);
+        return FestiveNightPanel(center: true, child: EmptyPlans(onExplore: onGoExplore));
       }
       return RefreshIndicator(
         color: AppColors.primary,
@@ -57,7 +58,7 @@ class MyPlansTab extends StatelessWidget {
             }
             return Padding(
               padding: EdgeInsets.only(bottom: 12.h),
-              child: MyPlanCard(sub: ctrl.mySubscriptions[i]),
+              child: FestiveDress(child: MyPlanCard(sub: ctrl.mySubscriptions[i])),
             );
           },
         ),

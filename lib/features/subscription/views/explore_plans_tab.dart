@@ -7,6 +7,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../routes/app_routes.dart';
 import '../models/user_subscription.dart';
+import '../../festive/festive_night.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Explore Plans tab — static card per subscription type
@@ -50,7 +51,7 @@ class ExplorePlansTab extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),
       itemCount: plans.length,
       separatorBuilder: (_, __) => SizedBox(height: 12.h),
-      itemBuilder: (_, i) => _ExploreCard(item: plans[i]),
+      itemBuilder: (_, i) => FestiveDress(child: _ExploreCard(item: plans[i])),
     );
   }
 }

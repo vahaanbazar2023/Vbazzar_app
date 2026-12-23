@@ -307,7 +307,7 @@ class _ActiveFiltersStrip extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '${entry.key}: ${entry.value}',
+                        '${entry.key}: ${controller.getFilterDisplayLabel(entry.key, entry.value)}',
                         style: TextStyle(
                           fontFamily: 'Montserrat',
                           fontSize: 11.sp,

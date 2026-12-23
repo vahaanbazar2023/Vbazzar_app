@@ -10,6 +10,7 @@ import '../../../core/extensions/context_extensions.dart';
 import '../../../core/localisation/app_localizations.dart';
 import '../../../core/services/share_service.dart';
 import '../../profile/models/wallet_models.dart';
+import '../../festive/festive_night.dart';
 
 /// Refer & Earn pieces of the Rewards screen: referral earnings, the coin history and the sheet that opens on
 /// "Refer now". A referrer earns coins when a friend signs up (sign-up bonus) and every time that friend pays for a
@@ -427,10 +428,10 @@ class ReferralBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Container(
+    return FestiveNight(builder: (_, night) => Container(
       padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
       decoration: BoxDecoration(
-        color: AppColors.lightOrange.withValues(alpha: 0.15),
+        color: night ? festiveCream : AppColors.lightOrange.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(14.r),
       ),
       child: Row(
@@ -466,7 +467,7 @@ class ReferralBanner extends StatelessWidget {
                 ),
                 SizedBox(height: 8.h),
                 // Small pill under the text, so the text keeps the full width.
-                Material(
+                FestiveGoldRim(child: Material(
                   color: AppColors.primary,
                   borderRadius: BorderRadius.circular(20.r),
                   child: InkWell(
@@ -488,12 +489,12 @@ class ReferralBanner extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
+                )),
               ],
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 }
