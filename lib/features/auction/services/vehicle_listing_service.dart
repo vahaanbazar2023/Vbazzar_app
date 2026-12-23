@@ -23,6 +23,7 @@ class VehicleListingService {
     String category = '',
     String regionId = '',
     String stateId = '',
+    String cityId = '',
     String bankName = '',
     int page = 1,
     int limit = 20,
@@ -37,6 +38,7 @@ class VehicleListingService {
         category: category,
         regionId: regionId,
         stateId: stateId,
+        cityId: cityId,
         bankName: bankName,
         page: page,
         limit: limit,
@@ -97,6 +99,7 @@ class VehicleListingService {
     String category = '',
     String regionId = '',
     String stateId = '',
+    String cityId = '',
     String bankName = '',
     int page = 1,
     int limit = 20,
@@ -112,6 +115,8 @@ class VehicleListingService {
     'category': category,
     'region_id': regionId,
     'state_id': stateId,
+    // City filter (city_master id, matched on the auction's city). Sent only when picked.
+    if (cityId.trim().isNotEmpty) 'city_id': cityId.trim(),
     'bank_name': bankName.trim(), // '' = no filter; the API rejects null
     'wishlisted_only': wishlistedOnly,
     // Sent only for the watchlist, so every other listing request stays exactly the documented body.

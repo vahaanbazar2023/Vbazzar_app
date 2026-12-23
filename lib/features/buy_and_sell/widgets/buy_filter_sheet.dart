@@ -5,6 +5,7 @@ import '../../../core/extensions/context_extensions.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/design_system/loaders/app_shimmer.dart';
 import '../../../core/design_system/molecules/custom_autocomplete_field.dart';
+import '../../../core/design_system/molecules/gradient_button.dart';
 import '../../../core/design_system/molecules/inline_dropdown_field.dart';
 import '../controllers/vehicle_detail_controller.dart';
 
@@ -70,10 +71,12 @@ class _BuyFilterSheetState extends State<BuyFilterSheet> {
     Navigator.pop(context);
   }
 
-  void _reset() => setState(() {
+  /// Clears every filter and reloads the full list, as the auction filter sheet's Reset does.
+  void _resetAndApply() {
     _labels.clear();
     _values.clear();
-  });
+    _apply();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -121,18 +124,6 @@ class _BuyFilterSheetState extends State<BuyFilterSheet> {
                           fontSize: 17.sp,
                           fontWeight: FontWeight.w600,
                           color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: _reset,
-                      child: Text(
-                        context.l10n.spareReset,
-                        style: TextStyle(
-                          fontFamily: 'Montserrat',
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14.sp,
                         ),
                       ),
                     ),
@@ -190,34 +181,26 @@ class _BuyFilterSheetState extends State<BuyFilterSheet> {
                             ),
                           );
                         }),
-                        // ── Apply button ───────────────────────────────────
-                        SizedBox(
-                          width: double.infinity,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 50),
-                            child: ElevatedButton(
-                              onPressed: _apply,
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.primary,
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(25),
-                                ),
-                                elevation: 0,
-                              ),
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Text(
-                                  context.l10n.applyFilters,
-                                  style: TextStyle(
-                                    fontFamily: 'Montserrat',
-                                    fontSize: 15.sp,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
+                        // ── Reset + Apply: same size as the Insurance / Finance buttons ──
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            GradientButton.outlined(
+                              text: context.l10n.spareReset,
+                              onPressed: _resetAndApply,
+                              width: 140.w,
+                              height: 36.h,
+                              fontSize: 14.sp,
                             ),
-                          ),
+                            SizedBox(width: 12.w),
+                            GradientButton.filled(
+                              text: context.l10n.applyFilters,
+                              onPressed: _apply,
+                              width: 140.w,
+                              height: 36.h,
+                              fontSize: 14.sp,
+                            ),
+                          ],
                         ),
                       ],
                     );
@@ -234,13 +217,13 @@ class _BuyFilterSheetState extends State<BuyFilterSheet> {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Skeleton while the filter definitions load — mirrors [_FilterField] rows
-// (label + input box, 20 apart) and the Apply button.
+// (input boxes with floating labels, 20 apart) and the Apply button.
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _FilterFieldsSkeleton extends StatelessWidget {
   const _FilterFieldsSkeleton();
 
-  static const _labelWidths = [70.0, 90.0, 60.0, 110.0];
+  static const _rows = 4;
 
   @override
   Widget build(BuildContext context) {
@@ -249,25 +232,24 @@ class _FilterFieldsSkeleton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final w in _labelWidths)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SkeletonBox(width: w.w, height: 13.h, radius: 4),
-                  const SizedBox(height: 8),
-                  const SkeletonBox(
-                    width: double.infinity,
-                    height: 48,
-                    radius: 10,
-                  ),
-                ],
+          for (var i = 0; i < _rows; i++)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 20),
+              child: SkeletonBox(
+                width: double.infinity,
+                height: 40,
+                radius: 10,
               ),
             ),
-          // Apply button
-          const SkeletonBox(width: double.infinity, height: 50, radius: 25),
+          // Reset + Apply buttons
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SkeletonBox(width: 140.w, height: 36.h, radius: 18),
+              SizedBox(width: 12.w),
+              SkeletonBox(width: 140.w, height: 36.h, radius: 18),
+            ],
+          ),
         ],
       ),
     );
@@ -277,6 +259,9 @@ class _FilterFieldsSkeleton extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 // Individual filter field widget
 // ─────────────────────────────────────────────────────────────────────────────
+
+/// Field height used across forms (Insurance, Finance), so the filters look the same.
+double get _fieldHeight => 40.h;
 
 class _FilterField extends StatelessWidget {
   final String filterKey;
@@ -299,104 +284,81 @@ class _FilterField extends StatelessWidget {
     required this.onCleared,
   });
 
+  /// The field's own floating label names the filter; Brand and State clear with the × inside
+  /// their box, and Reset clears everything.
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // ── Label row ────────────────────────────────────────────────────
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                filterKey,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Montserrat',
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ),
-            if (selectedValue != null) ...[
-              GestureDetector(
-                onTap: () => onCleared(filterKey),
-                child: const Icon(
-                  Icons.close_rounded,
-                  size: 16,
-                  color: AppColors.primary,
-                ),
-              ),
-            ],
-          ],
-        ),
-        const SizedBox(height: 8),
-        // ── Field ────────────────────────────────────────────────────────
-        if (filterKey == 'Brand' && source == 'master')
-          _BrandField(
-            controller: controller,
-            selected: selectedLabel,
-            onSelected: (l, v) => onSelected(filterKey, l, v),
-          )
-        else if (filterKey == 'State' && source == 'master')
-          _StateField(
-            controller: controller,
-            selected: selectedLabel,
-            onSelected: (l, v) => onSelected(filterKey, l, v),
-          )
-        else if (staticOptions != null && staticOptions!.isNotEmpty)
-          _StaticField(
-            hint: context.l10n.spareSelectFilter(filterKey),
-            selected: selectedValue,
-            options: staticOptions!.map((o) {
-              if (o is Map<String, dynamic>) {
-                return _Opt(
-                  o['value']?.toString() ?? '',
-                  o['label']?.toString() ?? o['value']?.toString() ?? '',
-                );
-              }
-              return _Opt(o.toString(), o.toString());
-            }).toList(),
-            onSelected: (opt) => onSelected(filterKey, opt.label, opt.value),
-          )
-        else
-          TextField(
-            onChanged: (v) => onSelected(filterKey, v, v),
-            style: TextStyle(fontFamily: 'Montserrat', fontSize: 14.sp),
-            decoration: InputDecoration(
-              hintText: context.l10n.spareEnterFilter(filterKey),
-              hintStyle: TextStyle(
-                fontFamily: 'Montserrat',
-                fontSize: 14.sp,
-                color: AppColors.grey400,
-              ),
-              filled: true,
-              fillColor: AppColors.grey50,
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 12,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(color: AppColors.grey300),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(color: AppColors.grey300),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: AppColors.primary,
-                  width: 1.5,
-                ),
-              ),
-            ),
+  Widget build(BuildContext context) => _field(context);
+
+  Widget _field(BuildContext context) {
+    if (filterKey == 'Brand' && source == 'master') {
+      return _BrandField(
+        label: filterKey,
+        controller: controller,
+        selected: selectedLabel,
+        onSelected: (l, v) => onSelected(filterKey, l, v),
+        onCleared: () => onCleared(filterKey),
+      );
+    }
+    if (filterKey == 'State' && source == 'master') {
+      return _StateField(
+        label: filterKey,
+        controller: controller,
+        selected: selectedLabel,
+        onSelected: (l, v) => onSelected(filterKey, l, v),
+        onCleared: () => onCleared(filterKey),
+      );
+    }
+    if (staticOptions != null && staticOptions!.isNotEmpty) {
+      return _StaticField(
+        label: filterKey,
+        hint: context.l10n.spareSelectFilter(filterKey),
+        selected: selectedValue,
+        options: staticOptions!.map((o) {
+          if (o is Map<String, dynamic>) {
+            return _Opt(
+              o['value']?.toString() ?? '',
+              o['label']?.toString() ?? o['value']?.toString() ?? '',
+            );
+          }
+          return _Opt(o.toString(), o.toString());
+        }).toList(),
+        onSelected: (opt) => onSelected(filterKey, opt.label, opt.value),
+      );
+    }
+    return SizedBox(
+      height: _fieldHeight,
+      child: TextField(
+        onChanged: (v) => onSelected(filterKey, v, v),
+        style: TextStyle(fontFamily: 'Montserrat', fontSize: 14.sp),
+        decoration: InputDecoration(
+          labelText: filterKey,
+          hintText: context.l10n.spareEnterFilter(filterKey),
+          hintStyle: TextStyle(
+            fontFamily: 'Montserrat',
+            fontSize: 14.sp,
+            color: AppColors.grey400,
           ),
-      ],
+          filled: true,
+          fillColor: AppColors.grey50,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 8,
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: AppColors.grey300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: AppColors.grey300),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -406,13 +368,17 @@ class _FilterField extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _BrandField extends StatefulWidget {
+  final String label;
   final BuyVehicleController controller;
   final String? selected;
   final void Function(String label, String value) onSelected;
+  final VoidCallback onCleared;
   const _BrandField({
+    required this.label,
     required this.controller,
     required this.selected,
     required this.onSelected,
+    required this.onCleared,
   });
 
   @override
@@ -439,6 +405,8 @@ class _BrandFieldState extends State<_BrandField> {
     return Obx(
       () => CustomAutocompleteField<_Opt>(
         controller: _ctrl,
+        label: widget.label,
+        height: _fieldHeight,
         options: widget.controller.brands
             .map((b) => _Opt(b.brandCode, b.brandName))
             .toList(),
@@ -450,9 +418,9 @@ class _BrandFieldState extends State<_BrandField> {
         displayStringForOption: (o) => o.label,
         forceSelection: true,
         maxDropdownHeight: 200,
-        onSelected: (o) {
-          if (o != null) widget.onSelected(o.label, o.value);
-        },
+        onSelected: (o) => o == null
+            ? widget.onCleared()
+            : widget.onSelected(o.label, o.value),
         onChanged: (_) {},
       ),
     );
@@ -464,13 +432,17 @@ class _BrandFieldState extends State<_BrandField> {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _StateField extends StatefulWidget {
+  final String label;
   final BuyVehicleController controller;
   final String? selected;
   final void Function(String label, String value) onSelected;
+  final VoidCallback onCleared;
   const _StateField({
+    required this.label,
     required this.controller,
     required this.selected,
     required this.onSelected,
+    required this.onCleared,
   });
 
   @override
@@ -497,6 +469,8 @@ class _StateFieldState extends State<_StateField> {
     return Obx(
       () => CustomAutocompleteField<_Opt>(
         controller: _ctrl,
+        label: widget.label,
+        height: _fieldHeight,
         options: widget.controller.filterStates
             .map((s) => _Opt(s['state_id'] ?? '', s['state_name'] ?? ''))
             .toList(),
@@ -508,9 +482,9 @@ class _StateFieldState extends State<_StateField> {
         displayStringForOption: (o) => o.label,
         forceSelection: true,
         maxDropdownHeight: 200,
-        onSelected: (o) {
-          if (o != null) widget.onSelected(o.label, o.value);
-        },
+        onSelected: (o) => o == null
+            ? widget.onCleared()
+            : widget.onSelected(o.label, o.value),
         onChanged: (_) {},
       ),
     );
@@ -522,11 +496,13 @@ class _StateFieldState extends State<_StateField> {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _StaticField extends StatelessWidget {
+  final String label;
   final String hint;
   final String? selected;
   final List<_Opt> options;
   final void Function(_Opt) onSelected;
   const _StaticField({
+    required this.label,
     required this.hint,
     required this.selected,
     required this.options,
@@ -541,9 +517,10 @@ class _StaticField extends StatelessWidget {
     return InlineDropdownField<_Opt>(
       value: sel,
       items: options,
+      label: label,
       placeholder: hint,
       itemLabel: (o) => o.label,
-      height: 46,
+      height: _fieldHeight,
       onChanged: (o) {
         if (o != null) onSelected(o);
       },
