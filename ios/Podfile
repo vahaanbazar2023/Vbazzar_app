@@ -31,6 +31,13 @@ target 'Runner' do
   use_frameworks!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+
+  # Meta SDK 19.1.0, from Meta's own podspecs: the CocoaPods index stops at 19.0.0. Versions 18.1.0 to 19.0.1 can stop
+  # the app from opening on iOS 17/18 after an App Store update, and send an all-zero advertiser id after consent.
+  %w[FBSDKCoreKit FBSDKCoreKit_Basics FBAEMKit].each do |name|
+    pod name, :podspec => "https://raw.githubusercontent.com/meta/facebook-ios-sdk/v19.1.0/#{name}.podspec"
+  end
+
   target 'RunnerTests' do
     inherit! :search_paths
   end

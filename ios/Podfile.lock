@@ -39,12 +39,12 @@ PODS:
   - facebook_app_events (0.35.0):
     - FBSDKCoreKit (~> 19.0)
     - Flutter
-  - FBAEMKit (19.0.0):
-    - FBSDKCoreKit_Basics (= 19.0.0)
-  - FBSDKCoreKit (19.0.0):
-    - FBAEMKit (= 19.0.0)
-    - FBSDKCoreKit_Basics (= 19.0.0)
-  - FBSDKCoreKit_Basics (19.0.0)
+  - FBAEMKit (19.1.0):
+    - FBSDKCoreKit_Basics (= 19.1.0)
+  - FBSDKCoreKit (19.1.0):
+    - FBAEMKit (= 19.1.0)
+    - FBSDKCoreKit_Basics (= 19.1.0)
+  - FBSDKCoreKit_Basics (19.1.0)
   - file_picker (0.0.1):
     - DKImagePickerController/PhotoGallery
     - Flutter
@@ -193,6 +193,9 @@ DEPENDENCIES:
   - app_tracking_transparency (from `.symlinks/plugins/app_tracking_transparency/ios`)
   - connectivity_plus (from `.symlinks/plugins/connectivity_plus/ios`)
   - facebook_app_events (from `.symlinks/plugins/facebook_app_events/ios`)
+  - FBAEMKit (from `https://raw.githubusercontent.com/meta/facebook-ios-sdk/v19.1.0/FBAEMKit.podspec`)
+  - FBSDKCoreKit (from `https://raw.githubusercontent.com/meta/facebook-ios-sdk/v19.1.0/FBSDKCoreKit.podspec`)
+  - FBSDKCoreKit_Basics (from `https://raw.githubusercontent.com/meta/facebook-ios-sdk/v19.1.0/FBSDKCoreKit_Basics.podspec`)
   - file_picker (from `.symlinks/plugins/file_picker/ios`)
   - firebase_core (from `.symlinks/plugins/firebase_core/ios`)
   - firebase_messaging (from `.symlinks/plugins/firebase_messaging/ios`)
@@ -213,9 +216,6 @@ SPEC REPOS:
   trunk:
     - DKImagePickerController
     - DKPhotoGallery
-    - FBAEMKit
-    - FBSDKCoreKit
-    - FBSDKCoreKit_Basics
     - Firebase
     - FirebaseCore
     - FirebaseCoreInternal
@@ -252,6 +252,12 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/connectivity_plus/ios"
   facebook_app_events:
     :path: ".symlinks/plugins/facebook_app_events/ios"
+  FBAEMKit:
+    :podspec: https://raw.githubusercontent.com/meta/facebook-ios-sdk/v19.1.0/FBAEMKit.podspec
+  FBSDKCoreKit:
+    :podspec: https://raw.githubusercontent.com/meta/facebook-ios-sdk/v19.1.0/FBSDKCoreKit.podspec
+  FBSDKCoreKit_Basics:
+    :podspec: https://raw.githubusercontent.com/meta/facebook-ios-sdk/v19.1.0/FBSDKCoreKit_Basics.podspec
   file_picker:
     :path: ".symlinks/plugins/file_picker/ios"
   firebase_core:
@@ -290,9 +296,9 @@ SPEC CHECKSUMS:
   DKImagePickerController: 946cec48c7873164274ecc4624d19e3da4c1ef3c
   DKPhotoGallery: b3834fecb755ee09a593d7c9e389d8b5d6deed60
   facebook_app_events: dc2c8db9e3a4f2a3a0c3669ce12680d088d267ad
-  FBAEMKit: feeb39dc63c2de0ce729b642749766f872bb5cae
-  FBSDKCoreKit: 8ab2f41763606700686aff3dde1f997e3e7669c8
-  FBSDKCoreKit_Basics: 89dc0713ac15ffd0b2cf22a05bbf083eb426d6da
+  FBAEMKit: 8064367f2a09e0737f53985b22e167b04e845146
+  FBSDKCoreKit: 53f456d3ce053ed944732d473f488a281fd1eab1
+  FBSDKCoreKit_Basics: 15e09b5a6da1e45c6f65ef54184eefcf19863b3d
   file_picker: a0560bc09d61de87f12d246fc47d2119e6ef37be
   Firebase: d99ac19b909cd2c548339c2241ecd0d1599ab02e
   firebase_core: 995454a784ff288be5689b796deb9e9fa3601818
@@ -335,6 +341,6 @@ SPEC CHECKSUMS:
   url_launcher_ios: 7a95fa5b60cc718a708b8f2966718e93db0cef1b
   webview_flutter_wkwebview: 8ebf4fded22593026f7dbff1fbff31ea98573c8d
 
-PODFILE CHECKSUM: 8d5fcb4f1e22ea43024b5ad5f5bf7abb712d41ed
+PODFILE CHECKSUM: f4662eca2df7daa2e1014f65f781f8717fd59737
 
 COCOAPODS: 1.16.2
