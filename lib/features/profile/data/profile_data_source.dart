@@ -84,12 +84,16 @@ class ProfileDataSource {
       }
       return ProfileResponse.fromJson(response.data as Map<String, dynamic>);
     } on DioException catch (e) {
-      final msg =
-          e.response?.data?['message'] as String? ??
-          e.message ??
-          'Failed to update profile';
-      LoggerService.to.error('updateProfile DioException: $msg');
-      throw Exception(msg);
+      final body = e.response?.data;
+      LoggerService.to.error(
+        'updateProfile DioException: ${e.response?.statusCode} $body',
+      );
+      // The server explains a refusal (email already used, invalid name…):
+      // hand it back so the screen shows that reason, not a generic error.
+      if (body is Map<String, dynamic> && body['message'] is String) {
+        return ProfileResponse.fromJson(body);
+      }
+      throw Exception(e.message ?? 'Failed to update profile');
     }
   }
 

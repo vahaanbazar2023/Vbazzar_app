@@ -53,8 +53,6 @@ class _ManageProfileViewState extends State<ManageProfileView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // First Name
-                      _FieldLabel('${context.l10n.firstName} *'),
-                      SizedBox(height: AppSpacing.sm),
                       Obx(
                         () => CustomInputField(
                           controller: controller.firstNameController,
@@ -69,8 +67,6 @@ class _ManageProfileViewState extends State<ManageProfileView> {
                       SizedBox(height: AppSpacing.md),
 
                       // Last Name
-                      _FieldLabel(context.l10n.lastName),
-                      SizedBox(height: AppSpacing.sm),
                       CustomInputField(
                         controller: controller.lastNameController,
                         placeholder: context.l10n.enterLastNameOptional,
@@ -82,8 +78,6 @@ class _ManageProfileViewState extends State<ManageProfileView> {
                       SizedBox(height: AppSpacing.md),
 
                       // Email
-                      _FieldLabel('${context.l10n.email} *'),
-                      SizedBox(height: AppSpacing.sm),
                       Obx(
                         () => CustomInputField(
                           controller: controller.emailController,
@@ -98,8 +92,6 @@ class _ManageProfileViewState extends State<ManageProfileView> {
                       SizedBox(height: AppSpacing.md),
 
                       // Mobile Number (read-only)
-                      _FieldLabel(context.l10n.mobileNumber),
-                      SizedBox(height: AppSpacing.sm),
                       CustomInputField(
                         controller: controller.phoneNumberController,
                         placeholder: context.l10n.mobileNumber,
@@ -112,8 +104,6 @@ class _ManageProfileViewState extends State<ManageProfileView> {
                       SizedBox(height: AppSpacing.md),
 
                       // State (autocomplete)
-                      _FieldLabel('${context.l10n.state} *'),
-                      SizedBox(height: AppSpacing.sm),
                       Obx(
                         () => CustomAutocompleteField<StateModel>(
                           controller: controller.stateTextController,
@@ -130,8 +120,6 @@ class _ManageProfileViewState extends State<ManageProfileView> {
                       SizedBox(height: AppSpacing.md),
 
                       // City (autocomplete)
-                      _FieldLabel('${context.l10n.city} *'),
-                      SizedBox(height: AppSpacing.sm),
                       Obx(
                         () => CustomAutocompleteField<CityModel>(
                           controller: controller.cityTextController,
@@ -179,28 +167,6 @@ class _ManageProfileViewState extends State<ManageProfileView> {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-// ── Header ────────────────────────────────────────────────────────────────────
-
-// ── Header replaced by AppHeader ─────────────────────────────────────────────
-
-// ── Field Label ───────────────────────────────────────────────────────────────
-
-class _FieldLabel extends StatelessWidget {
-  final String text;
-  const _FieldLabel(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: AppTextStyles.headingMedium.copyWith(
-        fontSize: 14.sp,
-        fontWeight: FontWeight.w600,
       ),
     );
   }
