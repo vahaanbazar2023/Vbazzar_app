@@ -4,118 +4,165 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/app_colors.dart';
-import '../../../core/design_system/design_system.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/design_system/templates/app_layout.dart';
-import '../../../core/design_system/molecules/retrying_network_image.dart';
+import '../../../core/design_system/tokens/app_spacing.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/network/endpoints/api_endpoints.dart';
+import '../../../core/utils/scroll_chrome.dart';
 import '../../../routes/app_routes.dart';
+import '../../app_tour/screen_tour.dart';
+import '../../auction/views/auction_activity_fab.dart';
+import '../../auction/widgets/auction_filter_sheet.dart';
+import '../../auction/widgets/auction_list_header.dart';
+import '../../auction/widgets/vehicle_bid_card.dart';
 import '../models/salvage_models.dart';
+import '../services/salvage_actions.dart';
 import '../services/salvage_api.dart';
+import '../services/salvage_feed.dart';
+import '../services/salvage_filters.dart';
 import 'salvage_widgets.dart';
 
-/// The vehicles of one salvage auction, with your bid state on each. Arguments: {'auction': SalvageAuction}.
+/// Salvage vehicles of one category, the same screen as the live auction vehicle list: search, filters, Live / Closing
+/// today / Upcoming, and bidding on the card. Arguments: {'vehicleType': '4w', 'auctionTitle': 'Four Wheeler'}.
 class SalvageVehiclesScreen extends StatefulWidget {
   final SalvageApi? api;
-  final SalvageAuction? auction;
 
-  const SalvageVehiclesScreen({super.key, this.api, this.auction});
+  /// Category code; taken from the route arguments when null.
+  final String? vehicleType;
+
+  const SalvageVehiclesScreen({super.key, this.api, this.vehicleType});
 
   @override
   State<SalvageVehiclesScreen> createState() => _SalvageVehiclesScreenState();
 }
 
-class _SalvageVehiclesScreenState extends State<SalvageVehiclesScreen> {
+class _SalvageVehiclesScreenState extends State<SalvageVehiclesScreen>
+    with SingleTickerProviderStateMixin {
+  static const _tabNames = [
+    SalvageTab.live,
+    SalvageTab.closingToday,
+    SalvageTab.upcoming,
+  ];
+
   late final SalvageApi _api = widget.api ?? SalvageApi();
-  late final SalvageAuction? _auction =
-      widget.auction ??
-      (Get.arguments is Map
-          ? (Get.arguments as Map)['auction'] as SalvageAuction?
-          : null);
-  final _items = <SalvageVehicle>[];
+  late final _actions = SalvageActions(_api);
+  late final _tabs = TabController(length: _tabNames.length, vsync: this);
+  late final List<SalvageFeed<SalvageVehicle>> _feeds;
+  final _chrome = ScrollChrome();
   final _search = TextEditingController();
   Timer? _debounce;
-  bool _loading = true;
-  bool _loadingMore = false;
-  bool _hasNext = false;
-  int _page = 1;
-  double? _bidLimit;
-  Object? _error;
+
+  /// Search text the lists are for, and the text each tab was last loaded with (null = never).
+  String _query = '';
+  final _loadedQuery = List<String?>.filled(_tabNames.length, null);
+  int? _bidLimit;
+  late final Map _args = Get.arguments is Map ? Get.arguments as Map : const {};
+  late final String _vehicleType =
+      widget.vehicleType ?? '${_args['vehicleType'] ?? ''}';
+  late final _filters = SalvageFilters(
+    vehicleType: _vehicleType,
+    tab: () => _tabNames[_tabs.index],
+    onApply: _reload,
+  );
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _feeds = [
+      for (var i = 0; i < _tabNames.length; i++)
+        SalvageFeed<SalvageVehicle>(
+          idOf: (v) => v.vehicleId,
+          fetch: (page) => _fetch(i, page),
+          // Upcoming auctions take no bids yet.
+          pollWhen: _tabNames[i] == SalvageTab.upcoming
+              ? null
+              : () =>
+                    mounted &&
+                    _tabs.index == i &&
+                    !_chrome.hidden.value && // not mid-scroll
+                    (ModalRoute.of(context)?.isCurrent ?? true),
+        ),
+    ];
+    _tabs.addListener(() {
+      if (_tabs.indexIsChanging) return;
+      _loadTab();
+      _filters.fetchInsurers();
+    });
+    _search.addListener(_onSearch);
+    _loadTab();
+    _filters.load();
   }
 
   @override
   void dispose() {
     _debounce?.cancel();
     _search.dispose();
+    _chrome.dispose();
+    _tabs.dispose();
+    for (final f in _feeds) {
+      f.dispose();
+    }
     super.dispose();
   }
 
-  Future<void> _load({bool more = false}) async {
-    if (more) {
-      if (_loadingMore || !_hasNext) return;
-      setState(() => _loadingMore = true);
-    } else {
-      setState(() {
-        _loading = true;
-        _error = null;
-      });
-    }
-    try {
-      final page = more ? _page + 1 : 1;
-      final res = await _api.vehicles(
-        auctionId: _auction?.auctionId,
-        search: _search.text,
-        page: page,
-      );
-      if (!mounted) return;
-      setState(() {
-        if (!more) _items.clear();
-        _items.addAll(res.vehicles);
-        _page = page;
-        _hasNext = res.pagination.hasNext;
-        _bidLimit = res.availableBidLimit;
-      });
-    } catch (e) {
-      if (mounted) setState(() => _error = e);
-    } finally {
-      if (mounted) {
-        setState(() {
-          _loading = false;
-          _loadingMore = false;
-        });
-      }
-    }
-  }
-
-  void _onSearch(String _) {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 450), _load);
-  }
-
-  Future<void> _open(SalvageVehicle v) async {
-    await Get.toNamed(
-      AppRoutes.salvageVehicleDetail,
-      arguments: {'vehicle': v},
+  Future<({List<SalvageVehicle> items, SalvagePagination pagination})> _fetch(
+    int tab,
+    int page,
+  ) async {
+    final res = await _api.vehicles(
+      tab: _tabNames[tab],
+      search: _query,
+      vehicleType: _vehicleType,
+      lossType: _filters.selectedCategory.value,
+      state: _filters.selectedState.value?.stateName,
+      city: _filters.selectedCity.value?['city_name'],
+      insurerName: _filters.selectedBank.value,
+      page: page,
     );
-    if (mounted) _load(); // the bid / wishlist may have changed
+    _bidLimit = (res.availableBidLimit ?? 0).floor();
+    return (items: res.vehicles, pagination: res.pagination);
   }
 
-  Future<void> _toggleWishlist(int i) async {
-    final v = _items[i];
-    try {
-      final on = await _api.toggleWishlist(v.vehicleId);
-      if (mounted) setState(() => _items[i] = v.copyWith(isWishlisted: on));
-    } on SalvageApiException catch (e) {
-      CustomSnackbar.show(message: e.message, type: SnackbarType.error);
-    } catch (_) {
-      CustomSnackbar.show(
-        message: context.l10n.salvLoadFailed,
-        type: SnackbarType.error,
+  /// Loads the open tab the first time, and again when the search changed since.
+  void _loadTab() {
+    final i = _tabs.index;
+    if (_loadedQuery[i] == _query) return;
+    _loadedQuery[i] = _query;
+    _feeds[i].load();
+  }
+
+  /// Filters changed: every tab is loaded again when it is opened.
+  void _reload() {
+    _loadedQuery.fillRange(0, _loadedQuery.length, null);
+    _loadTab();
+  }
+
+  void _onSearch() {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      final text = _search.text.trim();
+      final q = text.length < 2 ? '' : text;
+      if (q == _query) return;
+      _query = q;
+      _loadTab();
+    });
+  }
+
+  Future<void> _toggle(
+    SalvageVehicle v,
+    Future<SalvageVehicle?> Function(SalvageVehicle) action,
+  ) async {
+    final changed = await action(v);
+    if (changed == null || !mounted) return;
+    for (final f in _feeds) {
+      f.update(
+        v.vehicleId,
+        (e) => e.copyWith(
+          isWishlisted: changed.isWishlisted,
+          isWatchlisted: changed.isWatchlisted,
+          isAutoBidEnabled: changed.isAutoBidEnabled,
+        ),
       );
     }
   }
@@ -123,273 +170,185 @@ class _SalvageVehiclesScreenState extends State<SalvageVehiclesScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return AppLayout(
-      title: _auction?.title.isNotEmpty == true
-          ? _auction!.title
-          : l.insuranceSalvageAuction,
-      showBottomNav: false,
-      body: Column(
-        children: [
-          Container(
-            color: AppColors.white,
-            padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 10.h),
-            child: Column(
-              children: [
-                TextField(
-                  controller: _search,
-                  onChanged: _onSearch,
-                  textInputAction: TextInputAction.search,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    hintText: l.salvSearchHint,
-                    prefixIcon: const Icon(Icons.search_rounded),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                  ),
-                ),
-                if (_bidLimit != null) ...[
-                  SizedBox(height: 8.h),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.account_balance_wallet_outlined,
-                        size: 16.r,
-                        color: AppColors.primary,
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        l.salvBidLimit(salvageRupees(_bidLimit)),
-                        style: TextStyle(
-                          fontFamily: 'Montserrat',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      if (_auction != null) ...[
-                        const Spacer(),
-                        SalvageCountdown(
-                          startAt: _auction.startAt,
-                          endAt: _auction.endAt,
-                        ),
-                      ],
-                    ],
-                  ),
-                ],
-              ],
+    final title = '${_args['auctionTitle'] ?? ''}';
+    return AuctionListingTour(
+      child: AppLayout(
+        title: title.isEmpty ? l.insuranceSalvageAuction : title,
+        showBottomNav: false,
+        headerExtra: AuctionListHeader(
+          searchController: _search,
+          hidden: _chrome.hidden,
+          tabController: _tabs,
+          onFilter: () => AuctionFilterSheet.show(
+            context,
+            _filters,
+            kind: (
+              label: l.salvLossType,
+              all: l.salvAllLossTypes,
+              icon: Icons.car_crash_outlined,
+            ),
+            seller: (
+              label: l.salvInsurer,
+              all: l.salvAllInsurers,
+              icon: Icons.shield_outlined,
             ),
           ),
-          Expanded(child: _body(context)),
-        ],
-      ),
-    );
-  }
-
-  Widget _body(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator());
-    final err = _error;
-    if (err is SalvageApiException && err.isAccessRequired) {
-      return SalvageMessage.locked(context, onUnlocked: _load);
-    }
-    if (err != null) {
-      return SalvageMessage(
-        icon: Icons.cloud_off_rounded,
-        message: err is SalvageApiException
-            ? err.message
-            : context.l10n.salvLoadFailed,
-        actionLabel: context.l10n.retry,
-        onAction: _load,
-      );
-    }
-    if (_items.isEmpty) {
-      return SalvageMessage(
-        icon: Icons.car_crash_outlined,
-        message: context.l10n.salvNoVehicles,
-      );
-    }
-    return RefreshIndicator(
-      onRefresh: _load,
-      child: NotificationListener<ScrollNotification>(
-        onNotification: (n) {
-          if (n.metrics.pixels > n.metrics.maxScrollExtent - 300)
-            _load(more: true);
-          return false;
-        },
-        child: ListView.separated(
-          padding: EdgeInsets.fromLTRB(
-            16.w,
-            12.h,
-            16.w,
-            AppLayout.listBottomPadding(context),
-          ),
-          itemCount: _items.length + (_loadingMore ? 1 : 0),
-          separatorBuilder: (_, __) => SizedBox(height: 12.h),
-          itemBuilder: (context, i) {
-            if (i >= _items.length) {
-              return const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(12),
-                  child: CircularProgressIndicator(),
+        ),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            NotificationListener<ScrollNotification>(
+              onNotification: _chrome.onNotification,
+              child: TabBarView(
+                controller: _tabs,
+                children: [
+                  for (var i = 0; i < _tabNames.length; i++)
+                    SalvageFeedView<SalvageVehicle>(
+                      feed: _feeds[i],
+                      skeleton: VehicleBidCardSkeletonList(
+                        isUpcoming: _tabNames[i] == SalvageTab.upcoming,
+                      ),
+                      emptyIcon: Icons.gavel_outlined,
+                      emptyMessage: l.noVehiclesFound,
+                      padding: EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.s,
+                        AppSpacing.md,
+                        AppLayout.listBottomPadding(context),
+                      ),
+                      spacing: AppSpacing.s,
+                      itemBuilder: (v) => TourAnchor(
+                        id: 'aucListCard',
+                        child: SalvageVehicleCard(
+                          vehicle: v,
+                          availableBidLimit: _bidLimit ?? 0,
+                          onWishlist: () => _toggle(v, _actions.toggleWishlist),
+                          onWatchlist: () =>
+                              _toggle(v, _actions.toggleWatchlist),
+                          onPlaceBid: (amount) => _actions.placeBid(v, amount),
+                          onOpen: () => Get.toNamed(
+                            AppRoutes.salvageVehicleDetail,
+                            arguments: {'vehicle': v},
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Positioned(
+              right: 16,
+              bottom:
+                  MediaQuery.paddingOf(context).bottom + AppLayout.fabBottom,
+              child: AuctionActivityFab(
+                items: _activities(context),
+                download: () => (
+                  auctionId: _feeds[_tabs.index].items.firstOrNull?.auctionId,
+                  endpoint: ApiEndpoints.salvageVehicleExcelDownload,
                 ),
-              );
-            }
-            return SalvageVehicleCard(
-              vehicle: _items[i],
-              onTap: () => _open(_items[i]),
-              onWishlist: () => _toggleWishlist(i),
-            );
-          },
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
+
+  static List<AuctionActivity> _activities(BuildContext context) => [
+    (
+      label: context.l10n.myWins,
+      iconAsset: AppAssets.subIconStar,
+      iconData: null,
+      route: AppRoutes.salvageMyWins,
+    ),
+    (
+      label: context.l10n.myBids,
+      iconAsset: AppAssets.subIconBidLimit,
+      iconData: null,
+      route: AppRoutes.salvageMyBids,
+    ),
+    (
+      label: context.l10n.aucWatchlist,
+      iconAsset: null,
+      iconData: Icons.visibility_rounded,
+      route: AppRoutes.salvageWatchlist,
+    ),
+    (
+      label: context.l10n.aucWishlist,
+      iconAsset: null,
+      iconData: Icons.favorite_rounded,
+      route: AppRoutes.salvageWishlist,
+    ),
+    (
+      label: context.l10n.download_listing,
+      iconAsset: null,
+      iconData: Icons.download_rounded,
+      route: '', // Empty route triggers download
+    ),
+    (
+      label: context.l10n.initiateRefund,
+      iconAsset: AppAssets.subIconPending,
+      iconData: null,
+      route: AppRoutes.initiateRefund,
+    ),
+  ];
 }
 
+/// The live auction vehicle card, filled with a salvage vehicle: the insurer takes the bank's place and the salvage
+/// details are under "See more".
 class SalvageVehicleCard extends StatelessWidget {
   final SalvageVehicle vehicle;
-  final VoidCallback onTap;
-  final VoidCallback? onWishlist;
+  final int availableBidLimit;
+  final VoidCallback onWishlist;
+  final VoidCallback onWatchlist;
+  final Future<void> Function(int amount) onPlaceBid;
+  final VoidCallback? onOpen;
 
   const SalvageVehicleCard({
     super.key,
     required this.vehicle,
-    required this.onTap,
-    this.onWishlist,
+    this.availableBidLimit = 0,
+    required this.onWishlist,
+    required this.onWatchlist,
+    required this.onPlaceBid,
+    this.onOpen,
   });
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final v = vehicle;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16.r),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.grey200),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 116.w,
-              height: 128.h,
-              child: v.images.isEmpty
-                  ? Container(
-                      color: AppColors.grey100,
-                      child: Icon(
-                        Icons.car_crash_rounded,
-                        size: 36.r,
-                        color: AppColors.grey400,
-                      ),
-                    )
-                  : RetryingNetworkImage(url: v.images.first),
-            ),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(10.w, 8.h, 6.w, 8.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            v.title.isEmpty ? v.vehicleId : v.title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'Montserrat',
-                              fontSize: 13.sp,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                        ),
-                        if (onWishlist != null)
-                          GestureDetector(
-                            onTap: onWishlist,
-                            child: Icon(
-                              v.isWishlisted
-                                  ? Icons.favorite_rounded
-                                  : Icons.favorite_border_rounded,
-                              size: 20.r,
-                              color: v.isWishlisted
-                                  ? Colors.red
-                                  : AppColors.grey500,
-                            ),
-                          ),
-                      ],
-                    ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      v.registrationNo,
-                      style: TextStyle(
-                        fontFamily: 'Montserrat',
-                        fontSize: 11.sp,
-                        color: AppColors.grey600,
-                      ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Wrap(
-                      spacing: 6.w,
-                      runSpacing: 4.h,
-                      children: [
-                        if (v.lossType.isNotEmpty)
-                          SalvageChip(
-                            label: salvageLossLabel(l, v.lossType),
-                            color: Colors.deepOrange,
-                          ),
-                        if (v.hasBid)
-                          SalvageChip(
-                            label: v.isHighestBidder
-                                ? l.salvYouAreHighest
-                                : l.salvOutbid,
-                            color: v.isHighestBidder
-                                ? Colors.green.shade700
-                                : Colors.red.shade700,
-                          ),
-                        if (v.isAutoBidEnabled)
-                          SalvageChip(
-                            label: l.salvAutoBidOn,
-                            color: Colors.blue.shade700,
-                            icon: Icons.bolt_rounded,
-                          ),
-                      ],
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      v.currentHighestBid == null
-                          ? l.salvStartPrice(salvageRupees(v.minimumPrice))
-                          : l.salvHighestBid(
-                              salvageRupees(v.currentHighestBid),
-                            ),
-                      style: TextStyle(
-                        fontFamily: 'Montserrat',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    if (v.hasBid)
-                      Text(
-                        l.salvYourBid(salvageRupees(v.yourBid)),
-                        style: TextStyle(
-                          fontFamily: 'Montserrat',
-                          fontSize: 11.sp,
-                          color: AppColors.grey800,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
+    return VehicleBidCard(
+      images: v.images,
+      endAt: v.endAtIso,
+      title: v.name,
+      subtitle: v.regAndYear,
+      sellerName: v.insurerName,
+      sellerIcon: Icons.shield_outlined,
+      details: salvageDetailPairs(l, v),
+      remarks: salvageRemarks(v),
+      availableBalance: availableBidLimit,
+      yourBid: (v.yourBid ?? 0).round(),
+      isWinning: v.isHighestBidder,
+      currentHighestBid: v.currentHighestBid?.round(),
+      minimumPrice: v.startPrice,
+      minimumNextBid: v.nextBid,
+      bidIncrement: v.bidStep,
+      bidsLeft: v.bidsLeft,
+      bidsReceived: v.bidderCount,
+      bidsReceivedLabel: l.salvBidders,
+      isUpcoming: v.isUpcoming,
+      closedLabel: salvageClosedLabel(l, v),
+      isWishlisted: v.isWishlisted,
+      isWatchlisted: v.isWatchlisted,
+      onWishlist: onWishlist,
+      onWatchlist: onWatchlist,
+      onOpen: onOpen,
+      onShare: () => shareSalvageVehicle(v),
+      onPlaceBid: onPlaceBid,
+      footer: salvageReportBox(
+        v,
+        margin: EdgeInsets.fromLTRB(10.w, 0, 10.w, 10.h),
       ),
     );
   }

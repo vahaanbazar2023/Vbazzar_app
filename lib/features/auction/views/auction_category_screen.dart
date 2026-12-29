@@ -10,14 +10,20 @@ import '../../app_tour/screen_tour.dart';
 import '../controllers/auction_category_controller.dart';
 
 class AuctionCategoryScreen extends StatelessWidget {
-  const AuctionCategoryScreen({super.key});
+  /// Set for the salvage categories: its controller is registered under this tag.
+  final String? tag;
+  const AuctionCategoryScreen({super.key, this.tag});
+
+  static const salvageTag = 'salvage';
 
   @override
   Widget build(BuildContext context) {
-    final ctrl = Get.find<AuctionCategoryController>();
+    final ctrl = Get.find<AuctionCategoryController>(tag: tag);
 
     return AppLayout(
-      title: context.l10n.auctionZone,
+      title: ctrl.salvage
+          ? context.l10n.insuranceSalvageAuction
+          : context.l10n.auctionZone,
       subtitle: context.l10n.chooseAnyOne,
       bodyColor: const Color(0xFFF5F5F5),
       body: TourScope(

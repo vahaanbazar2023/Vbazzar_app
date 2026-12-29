@@ -15,6 +15,8 @@ import '../../routes/app_routes.dart';
 import '../../features/approved_vehicles/services/approved_access_gate.dart';
 import '../../features/approved_vehicles/data/repositories/approved_vehicle_repository_impl.dart';
 import '../../features/auth/controllers/auth_controller.dart';
+import '../../features/subscription/models/plan_addon.dart';
+import '../../features/subscription/services/plan_addon_gate.dart';
 
 /// DeepLinkService handles inbound universal links and App Links.
 ///
@@ -299,6 +301,10 @@ class DeepLinkService extends GetxService {
       case 'upcoming_auction':
       case 'closed_auction':
       case 'auction_vehicle':
+        if (contentId.startsWith('SVH')) {
+          await _navigateToSalvageVehicle(contentId);
+          break;
+        }
         await _navigateToAuctionModule();
         break;
     }
@@ -345,6 +351,17 @@ class DeepLinkService extends GetxService {
         type: SnackbarType.error,
       );
     }
+  }
+
+  /// A shared salvage vehicle (SVH...) opens its page, behind the salvage add-on like every salvage entry.
+  Future<void> _navigateToSalvageVehicle(String vehicleId) async {
+    final userId = await SecureStorageService.to.read(StorageKeys.userId);
+    if (userId == null || userId.isEmpty) return; // pending is kept for login
+    if (!await ensureModuleAccess(PlanAddonCode.salvageAuction)) return;
+    Get.toNamed(
+      AppRoutes.salvageVehicleDetail,
+      arguments: {'vehicle_id': vehicleId},
+    );
   }
 
   /// Auction links follow the same rule as every auction entry (SUBT001):

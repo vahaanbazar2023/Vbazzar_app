@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../../../routes/app_routes.dart';
+import '../../salvage_auction/services/salvage_feed.dart';
 import '../controllers/vehicle_listing_controller.dart';
 import '../controllers/watchlist_controller.dart';
 
@@ -18,21 +19,21 @@ class AuctionPush {
   static String _action(Map<String, dynamic> data) =>
       data['action']?.toString() ?? '';
 
+  static bool _isSalvage(Map<String, dynamic> data) =>
+      data['module']?.toString() == 'salvage_auction';
+
   static bool isAuctionUpdate(Map<String, dynamic> data) =>
       const {autoBidPlaced, autoBidStopped, outbid}.contains(_action(data));
 
   /// Screen to open when the user taps the push, or null for pushes this handler doesn't own.
   static String? routeFor(Map<String, dynamic> data) {
-    // Salvage auction pushes carry module = salvage_auction: they open My salvage bids.
-    if (data['module']?.toString() == 'salvage_auction') {
-      return const {
-            autoBidPlaced,
-            autoBidStopped,
-            outbid,
-            'bid_placed',
-          }.contains(_action(data))
-          ? AppRoutes.salvageMyBids
-          : null;
+    // Salvage pushes open the salvage version of the same screens.
+    if (_isSalvage(data)) {
+      return switch (_action(data)) {
+        autoBidPlaced || autoBidStopped => AppRoutes.salvageWatchlist,
+        outbid || 'bid_placed' => AppRoutes.salvageMyBids,
+        _ => null,
+      };
     }
     switch (_action(data)) {
       case autoBidPlaced:
@@ -47,9 +48,11 @@ class AuctionPush {
 
   /// A push arrived while the app is open: refresh whichever auction screens are showing bids.
   static void onReceived(Map<String, dynamic> data) {
-    if (!isAuctionUpdate(data) ||
-        data['module']?.toString() == 'salvage_auction')
+    if (_isSalvage(data)) {
+      if (routeFor(data) != null) SalvageFeed.notifyChanged();
       return;
+    }
+    if (!isAuctionUpdate(data)) return;
     try {
       WatchlistController.refreshIfOpen();
       if (Get.isRegistered<VehicleListingController>()) {

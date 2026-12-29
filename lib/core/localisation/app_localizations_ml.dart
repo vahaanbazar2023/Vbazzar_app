@@ -7544,35 +7544,23 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get salvTabLive => 'ലൈവ്';
-
-  @override
-  String get salvTabUpcoming => 'വരാനിരിക്കുന്നവ';
-
-  @override
-  String get salvTabClosingToday => 'ഇന്ന് അവസാനിക്കുന്നവ';
-
-  @override
-  String get salvTabClosed => 'അവസാനിച്ചവ';
-
-  @override
-  String get salvMyBids => 'എന്റെ ബിഡുകൾ';
-
-  @override
-  String get salvMyWins => 'എന്റെ വിജയങ്ങൾ';
-
-  @override
   String get salvMyBidsTitle => 'എന്റെ സാൽവേജ് ബിഡുകൾ';
+
+  @override
+  String get salvMyWinsTitle => 'എന്റെ സാൽവേജ് വിജയങ്ങൾ';
+
+  @override
+  String get salvMyWatchlistTitle => 'എന്റെ സാൽവേജ് വാച്ച്‌ലിസ്റ്റ്';
+
+  @override
+  String get salvMyWishlistTitle => 'എന്റെ സാൽവേജ് വിഷ്‌ലിസ്റ്റ്';
+
+  @override
+  String get salvBidders => 'ബിഡ്ഡർമാർ';
 
   @override
   String get salvLoadFailed =>
       'ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.';
-
-  @override
-  String get salvNoAuctions => 'ഇപ്പോൾ ഇവിടെ സാൽവേജ് ലേലങ്ങളില്ല.';
-
-  @override
-  String get salvNoVehicles => 'വാഹനങ്ങളൊന്നും കണ്ടെത്തിയില്ല.';
 
   @override
   String get salvNoBids =>
@@ -7582,60 +7570,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get salvNoWins => 'ഇതുവരെ സാൽവേജ് വിജയങ്ങളില്ല.';
 
   @override
-  String salvVehicleCount(int count) {
-    return '$count വാഹനങ്ങൾ';
-  }
-
-  @override
-  String salvStartsIn(String time) {
-    return '$time-ൽ ആരംഭിക്കും';
-  }
-
-  @override
-  String salvEndsIn(String time) {
-    return '$time-ൽ അവസാനിക്കും';
-  }
-
-  @override
-  String get salvEnded => 'അവസാനിച്ചു';
-
-  @override
-  String get salvSearchHint => 'മേക്ക്, മോഡൽ, രജിസ്ട്രേഷൻ, ക്ലെയിം നമ്പർ തിരയൂ';
-
-  @override
-  String salvBidLimit(String amount) {
-    return 'ബിഡ് പരിധി: $amount';
-  }
-
-  @override
-  String get salvYouAreHighest => 'നിങ്ങളാണ് ഉയർന്നത്';
-
-  @override
-  String get salvOutbid => 'മറികടന്നു';
-
-  @override
-  String get salvAutoBidOn => 'ഓട്ടോ-ബിഡ് ഓൺ';
-
-  @override
-  String salvStartPrice(String amount) {
-    return '$amount മുതൽ';
-  }
-
-  @override
-  String salvHighestBid(String amount) {
-    return 'ഉയർന്ന ബിഡ് $amount';
-  }
-
-  @override
-  String salvYourBid(String amount) {
-    return 'നിങ്ങളുടെ ബിഡ് $amount';
-  }
-
-  @override
   String get salvSalvageDetails => 'സാൽവേജ് വിവരങ്ങൾ';
-
-  @override
-  String get salvVehicleDetails => 'വാഹന വിവരങ്ങൾ';
 
   @override
   String get salvYard => 'യാർഡും പരിശോധനയും';
@@ -7665,40 +7600,19 @@ class AppLocalizationsMl extends AppLocalizations {
   String get salvDamage => 'കേടുപാട്';
 
   @override
-  String get salvRegistration => 'രജിസ്ട്രേഷൻ';
-
-  @override
-  String get salvFuel => 'ഇന്ധനം';
-
-  @override
-  String get salvTransmission => 'ട്രാൻസ്മിഷൻ';
-
-  @override
   String get salvKms => 'കിലോമീറ്റർ';
 
   @override
-  String get salvRto => 'ആർടിഒ';
+  String get salvLossTotal => 'പൂർണ്ണ നഷ്ടം';
 
   @override
-  String get salvMarketValue => 'വിപണി മൂല്യം';
+  String get salvLossPartial => 'ഭാഗിക നഷ്ടം';
 
   @override
-  String get salvRemarks => 'കുറിപ്പുകൾ';
+  String get salvAllLossTypes => 'എല്ലാ നഷ്ട തരങ്ങളും';
 
   @override
-  String get salvYardName => 'യാർഡ്';
-
-  @override
-  String get salvYardLocation => 'സ്ഥലം';
-
-  @override
-  String get salvParking => 'പാർക്കിംഗ് ചാർജ്';
-
-  @override
-  String get salvContact => 'ബന്ധപ്പെടുക';
-
-  @override
-  String get salvLossAccident => 'അപകടം';
+  String get salvAllInsurers => 'എല്ലാ ഇൻഷുറർമാരും';
 
   @override
   String get salvLossFlood => 'വെള്ളപ്പൊക്കം';
@@ -7722,58 +7636,15 @@ class AppLocalizationsMl extends AppLocalizations {
   String get salvRcToBeCancelled => 'റദ്ദാക്കാനുണ്ട്';
 
   @override
-  String get salvStartPriceLabel => 'തുടക്ക വില';
-
-  @override
-  String get salvHighestBidLabel => 'ഉയർന്ന ബിഡ്';
-
-  @override
-  String get salvYourBidLabel => 'നിങ്ങളുടെ ബിഡ്';
-
-  @override
-  String salvBidsUsed(int used, int max) {
-    return 'ഉപയോഗിച്ച ബിഡുകൾ $used/$max';
-  }
-
-  @override
-  String get salvWatch => 'നിരീക്ഷിക്കൂ';
-
-  @override
-  String get salvWatching => 'നിരീക്ഷിക്കുന്നു';
-
-  @override
-  String get salvAutoBid => 'ഓട്ടോ-ബിഡ്';
-
-  @override
   String get salvBiddingClosed => 'ബിഡിംഗ് അവസാനിച്ചു';
 
   @override
   String get salvNoBidsLeft => 'ഈ വാഹനത്തിൽ ബിഡുകൾ ബാക്കിയില്ല';
 
   @override
-  String salvPlaceBidFrom(String amount) {
-    return 'ബിഡ് ചെയ്യൂ · $amount മുതൽ';
-  }
-
-  @override
-  String get salvPlaceBid => 'ബിഡ് ചെയ്യൂ';
-
-  @override
-  String salvMinNextBid(String amount) {
-    return 'കുറഞ്ഞ ബിഡ് $amount';
-  }
-
-  @override
   String salvBidAtLeast(String amount) {
     return 'കുറഞ്ഞത് $amount ബിഡ് ചെയ്യൂ';
   }
-
-  @override
-  String get salvBidNote =>
-      'തുക നിങ്ങളുടെ ബിഡ് പരിധിയിൽ നിന്ന് തടഞ്ഞുവയ്ക്കും (ലൈവ് ലേലങ്ങളുടെ അതേ പരിധി). ബിഡ് ഉയർത്തിയാൽ വ്യത്യാസം മാത്രം.';
-
-  @override
-  String get salvConfirmBid => 'ബിഡ് സ്ഥിരീകരിക്കൂ';
 
   @override
   String get salvAuctionExtended => 'ലേലം 2 മിനിറ്റ് നീട്ടി.';

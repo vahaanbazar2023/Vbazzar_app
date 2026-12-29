@@ -108,6 +108,10 @@ class ApiEndpoints {
   static const String salvagePrefix = '/api/v1/salvage-auctions';
   static const String salvageAuctionListings = '$salvagePrefix/auction-listings';
   static const String salvageVehicleListings = '$salvagePrefix/vehicle-listings';
+  static const String salvageCategoryCounts = '$salvagePrefix/category-counts';
+  static const String salvageInsurers = '$salvagePrefix/insurers';
+  static const String salvageVehicleExcelDownload =
+      '$salvagePrefix/vehicle-excel-download';
   static const String salvageVehicleDetails = '$salvagePrefix/vehicle-details';
   static const String salvageBid = '$salvagePrefix/bid';
   static const String salvageWishlistToggle = '$salvagePrefix/wishlist/toggle';

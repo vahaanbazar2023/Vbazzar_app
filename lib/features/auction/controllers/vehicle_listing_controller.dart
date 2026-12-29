@@ -21,11 +21,13 @@ import '../models/vehicle_listing.dart';
 import '../services/auto_bid_service.dart';
 import '../services/bid_flow.dart';
 import '../services/vehicle_listing_service.dart';
+import '../widgets/auction_filter_sheet.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/services/guest_session.dart';
 
 class VehicleListingController extends GetxController
-    with GetTickerProviderStateMixin, WidgetsBindingObserver {
+    with GetTickerProviderStateMixin, WidgetsBindingObserver
+    implements AuctionFilterSource {
   final VehicleListingService _service;
   final AuctionRepository _repository;
 
@@ -544,7 +546,6 @@ class VehicleListingController extends GetxController
 
   /// `{data: {cities: [...]}}`, `{data: [...]}` or a bare list → `{city_id, city_name}`,
   /// skipping rows without an id or name, sorted by name.
-  @visibleForTesting
   static List<Map<String, String>> parseCities(dynamic raw) {
     final data = raw is Map ? raw['data'] : raw;
     final list = data is Map ? data['cities'] : data;

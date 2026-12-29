@@ -35,7 +35,8 @@ class BidFlow {
     RxBool? isPlacing,
     Future<bool> Function(int amount)? confirm,
   }) async {
-    if (!GuestSession.requireSignIn()) return cancelled; // browsing as guest: ask to sign in
+    if (!GuestSession.requireSignIn())
+      return cancelled; // browsing as guest: ask to sign in
     debugPrint(
       '🔵 [placeBid] START amount=$bidAmount minPrice=${vehicle.minimumPrice} availableBalance=${vehicle.availableBalance}',
     );

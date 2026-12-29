@@ -14,11 +14,15 @@ class AuctionLiveCategory {
   final String? iconUrl;
   final int? bidIncrementAmount;
 
+  /// Name from the server, for categories the app has no text for.
+  final String name;
+
   const AuctionLiveCategory({
     required this.categoryCode,
     required this.count,
     this.iconUrl,
     this.bidIncrementAmount,
+    this.name = '',
   });
 
   factory AuctionLiveCategory.fromJson(Map<String, dynamic> json) {
@@ -27,6 +31,7 @@ class AuctionLiveCategory {
       count: (json['count'] as num?)?.toInt() ?? 0,
       iconUrl: json['icon_url'] as String?,
       bidIncrementAmount: (json['bid_increment_amount'] as num?)?.toInt(),
+      name: json['category_name']?.toString() ?? '',
     );
   }
 
@@ -47,8 +52,10 @@ class AuctionLiveCategory {
         return appL10n.aucConstructionEquipment;
       case 'FE':
         return appL10n.aucFarmEquipment;
+      case 'OTHER':
+        return appL10n.salvLossOther;
       default:
-        return categoryCode;
+        return name.isEmpty ? categoryCode : name;
     }
   }
 }
@@ -58,7 +65,10 @@ class AuctionLiveCategory {
 class AuctionCategoryController extends GetxController {
   final NetworkService _network;
 
-  AuctionCategoryController({NetworkService? network})
+  /// Categories of the salvage auctions instead of the live ones: same screen, same steps.
+  final bool salvage;
+
+  AuctionCategoryController({NetworkService? network, this.salvage = false})
     : _network = network ?? NetworkService.to;
 
   final categories = <AuctionLiveCategory>[].obs;
@@ -80,7 +90,9 @@ class AuctionCategoryController extends GetxController {
       final userId =
           await SecureStorageService.to.read(StorageKeys.userId) ?? '';
       final response = await _network.post(
-        ApiEndpoints.liveAuctionCategoryCounts,
+        salvage
+            ? ApiEndpoints.salvageCategoryCounts
+            : ApiEndpoints.liveAuctionCategoryCounts,
         data: {'user_id': userId},
       );
 
@@ -105,7 +117,7 @@ class AuctionCategoryController extends GetxController {
   /// Navigate directly to vehicle listings for the selected category.
   void onCategoryTapped(AuctionLiveCategory category) {
     Get.toNamed(
-      AppRoutes.vehicleListings,
+      salvage ? AppRoutes.salvageVehicles : AppRoutes.vehicleListings,
       arguments: {
         'auctionType': 'live_auctions',
         'vehicleType': category.categoryCode.toLowerCase(),

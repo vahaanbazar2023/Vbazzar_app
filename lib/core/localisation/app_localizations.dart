@@ -13648,65 +13648,41 @@ abstract class AppLocalizations {
   /// **'Pay {amount}'**
   String addonPay(String amount);
 
-  /// No description provided for @salvTabLive.
-  ///
-  /// In en, this message translates to:
-  /// **'Live'**
-  String get salvTabLive;
-
-  /// No description provided for @salvTabUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'Upcoming'**
-  String get salvTabUpcoming;
-
-  /// No description provided for @salvTabClosingToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Closing today'**
-  String get salvTabClosingToday;
-
-  /// No description provided for @salvTabClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'Closed'**
-  String get salvTabClosed;
-
-  /// No description provided for @salvMyBids.
-  ///
-  /// In en, this message translates to:
-  /// **'My bids'**
-  String get salvMyBids;
-
-  /// No description provided for @salvMyWins.
-  ///
-  /// In en, this message translates to:
-  /// **'My wins'**
-  String get salvMyWins;
-
   /// No description provided for @salvMyBidsTitle.
   ///
   /// In en, this message translates to:
   /// **'My salvage bids'**
   String get salvMyBidsTitle;
 
+  /// No description provided for @salvMyWinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My salvage wins'**
+  String get salvMyWinsTitle;
+
+  /// No description provided for @salvMyWatchlistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My salvage watchlist'**
+  String get salvMyWatchlistTitle;
+
+  /// No description provided for @salvMyWishlistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My salvage wishlist'**
+  String get salvMyWishlistTitle;
+
+  /// No description provided for @salvBidders.
+  ///
+  /// In en, this message translates to:
+  /// **'Bidders'**
+  String get salvBidders;
+
   /// No description provided for @salvLoadFailed.
   ///
   /// In en, this message translates to:
   /// **'Couldn\'t load. Please check your connection and try again.'**
   String get salvLoadFailed;
-
-  /// No description provided for @salvNoAuctions.
-  ///
-  /// In en, this message translates to:
-  /// **'No salvage auctions here right now.'**
-  String get salvNoAuctions;
-
-  /// No description provided for @salvNoVehicles.
-  ///
-  /// In en, this message translates to:
-  /// **'No vehicles found.'**
-  String get salvNoVehicles;
 
   /// No description provided for @salvNoBids.
   ///
@@ -13720,89 +13696,11 @@ abstract class AppLocalizations {
   /// **'No salvage wins yet.'**
   String get salvNoWins;
 
-  /// No description provided for @salvVehicleCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} vehicles'**
-  String salvVehicleCount(int count);
-
-  /// No description provided for @salvStartsIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Starts in {time}'**
-  String salvStartsIn(String time);
-
-  /// No description provided for @salvEndsIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Ends in {time}'**
-  String salvEndsIn(String time);
-
-  /// No description provided for @salvEnded.
-  ///
-  /// In en, this message translates to:
-  /// **'Ended'**
-  String get salvEnded;
-
-  /// No description provided for @salvSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search make, model, registration, claim no.'**
-  String get salvSearchHint;
-
-  /// No description provided for @salvBidLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Bid limit: {amount}'**
-  String salvBidLimit(String amount);
-
-  /// No description provided for @salvYouAreHighest.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re highest'**
-  String get salvYouAreHighest;
-
-  /// No description provided for @salvOutbid.
-  ///
-  /// In en, this message translates to:
-  /// **'Outbid'**
-  String get salvOutbid;
-
-  /// No description provided for @salvAutoBidOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto-bid on'**
-  String get salvAutoBidOn;
-
-  /// No description provided for @salvStartPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'Starts at {amount}'**
-  String salvStartPrice(String amount);
-
-  /// No description provided for @salvHighestBid.
-  ///
-  /// In en, this message translates to:
-  /// **'Highest bid {amount}'**
-  String salvHighestBid(String amount);
-
-  /// No description provided for @salvYourBid.
-  ///
-  /// In en, this message translates to:
-  /// **'Your bid {amount}'**
-  String salvYourBid(String amount);
-
   /// No description provided for @salvSalvageDetails.
   ///
   /// In en, this message translates to:
   /// **'Salvage details'**
   String get salvSalvageDetails;
-
-  /// No description provided for @salvVehicleDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Vehicle details'**
-  String get salvVehicleDetails;
 
   /// No description provided for @salvYard.
   ///
@@ -13858,77 +13756,35 @@ abstract class AppLocalizations {
   /// **'Damage'**
   String get salvDamage;
 
-  /// No description provided for @salvRegistration.
-  ///
-  /// In en, this message translates to:
-  /// **'Registration'**
-  String get salvRegistration;
-
-  /// No description provided for @salvFuel.
-  ///
-  /// In en, this message translates to:
-  /// **'Fuel'**
-  String get salvFuel;
-
-  /// No description provided for @salvTransmission.
-  ///
-  /// In en, this message translates to:
-  /// **'Transmission'**
-  String get salvTransmission;
-
   /// No description provided for @salvKms.
   ///
   /// In en, this message translates to:
   /// **'Kilometres'**
   String get salvKms;
 
-  /// No description provided for @salvRto.
+  /// No description provided for @salvLossTotal.
   ///
   /// In en, this message translates to:
-  /// **'RTO'**
-  String get salvRto;
+  /// **'Total loss'**
+  String get salvLossTotal;
 
-  /// No description provided for @salvMarketValue.
+  /// No description provided for @salvLossPartial.
   ///
   /// In en, this message translates to:
-  /// **'Market value'**
-  String get salvMarketValue;
+  /// **'Partial loss'**
+  String get salvLossPartial;
 
-  /// No description provided for @salvRemarks.
+  /// No description provided for @salvAllLossTypes.
   ///
   /// In en, this message translates to:
-  /// **'Remarks'**
-  String get salvRemarks;
+  /// **'All loss types'**
+  String get salvAllLossTypes;
 
-  /// No description provided for @salvYardName.
+  /// No description provided for @salvAllInsurers.
   ///
   /// In en, this message translates to:
-  /// **'Yard'**
-  String get salvYardName;
-
-  /// No description provided for @salvYardLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Location'**
-  String get salvYardLocation;
-
-  /// No description provided for @salvParking.
-  ///
-  /// In en, this message translates to:
-  /// **'Parking charges'**
-  String get salvParking;
-
-  /// No description provided for @salvContact.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact'**
-  String get salvContact;
-
-  /// No description provided for @salvLossAccident.
-  ///
-  /// In en, this message translates to:
-  /// **'Accident'**
-  String get salvLossAccident;
+  /// **'All insurers'**
+  String get salvAllInsurers;
 
   /// No description provided for @salvLossFlood.
   ///
@@ -13972,48 +13828,6 @@ abstract class AppLocalizations {
   /// **'To be cancelled'**
   String get salvRcToBeCancelled;
 
-  /// No description provided for @salvStartPriceLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Start price'**
-  String get salvStartPriceLabel;
-
-  /// No description provided for @salvHighestBidLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Highest bid'**
-  String get salvHighestBidLabel;
-
-  /// No description provided for @salvYourBidLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Your bid'**
-  String get salvYourBidLabel;
-
-  /// No description provided for @salvBidsUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Bids used {used}/{max}'**
-  String salvBidsUsed(int used, int max);
-
-  /// No description provided for @salvWatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch'**
-  String get salvWatch;
-
-  /// No description provided for @salvWatching.
-  ///
-  /// In en, this message translates to:
-  /// **'Watching'**
-  String get salvWatching;
-
-  /// No description provided for @salvAutoBid.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto-bid'**
-  String get salvAutoBid;
-
   /// No description provided for @salvBiddingClosed.
   ///
   /// In en, this message translates to:
@@ -14026,41 +13840,11 @@ abstract class AppLocalizations {
   /// **'No bids left on this vehicle'**
   String get salvNoBidsLeft;
 
-  /// No description provided for @salvPlaceBidFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'Place bid · from {amount}'**
-  String salvPlaceBidFrom(String amount);
-
-  /// No description provided for @salvPlaceBid.
-  ///
-  /// In en, this message translates to:
-  /// **'Place bid'**
-  String get salvPlaceBid;
-
-  /// No description provided for @salvMinNextBid.
-  ///
-  /// In en, this message translates to:
-  /// **'Minimum bid {amount}'**
-  String salvMinNextBid(String amount);
-
   /// No description provided for @salvBidAtLeast.
   ///
   /// In en, this message translates to:
   /// **'Bid at least {amount}'**
   String salvBidAtLeast(String amount);
-
-  /// No description provided for @salvBidNote.
-  ///
-  /// In en, this message translates to:
-  /// **'The amount is held from your bid limit (the same one live auctions use). Raising a bid holds only the difference.'**
-  String get salvBidNote;
-
-  /// No description provided for @salvConfirmBid.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm bid'**
-  String get salvConfirmBid;
 
   /// No description provided for @salvAuctionExtended.
   ///

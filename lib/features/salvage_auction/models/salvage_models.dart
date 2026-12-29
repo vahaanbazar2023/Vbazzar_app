@@ -186,6 +186,9 @@ class SalvageVehicle {
   final bool isWatchlisted;
   final bool isAutoBidEnabled;
 
+  /// Bid limit the user has left (vehicle-details only).
+  final double? availableBidLimit;
+
   const SalvageVehicle({
     required this.vehicleId,
     this.auctionId = '',
@@ -235,6 +238,7 @@ class SalvageVehicle {
     this.isWishlisted = false,
     this.isWatchlisted = false,
     this.isAutoBidEnabled = false,
+    this.availableBidLimit,
   });
 
   factory SalvageVehicle.fromJson(dynamic raw) {
@@ -295,6 +299,7 @@ class SalvageVehicle {
       isWishlisted: _b(j['is_wishlisted']),
       isWatchlisted: _b(j['is_watchlisted']),
       isAutoBidEnabled: _b(j['is_auto_bid_enabled']),
+      availableBidLimit: _d(j['available_bid_limit']),
     );
   }
 
@@ -306,10 +311,35 @@ class SalvageVehicle {
     variant,
   ].where((e) => e.isNotEmpty).join(' ');
 
+  /// "Maruti Swift", as live auction cards show it (the vehicle ID when unnamed).
+  String get name {
+    final n = [make, model].where((e) => e.isNotEmpty).join(' ');
+    return n.isEmpty ? vehicleId : n;
+  }
+
+  /// "MH12AB1234  ·  2019"
+  String get regAndYear => [
+    registrationNo,
+    if (year != null) '$year',
+  ].where((e) => e.isNotEmpty).join('  ·  ');
+
+  /// ISO end time, for the countdown badge.
+  String get endAtIso => auctionEndAt?.toIso8601String() ?? '';
+
+  /// Whole rupees, rounded up so the amount offered is never below the server's minimum.
+  int get nextBid => minimumNextBid.ceil();
+  int get bidStep => bidIncrement > 0 ? bidIncrement.ceil() : 500;
+  int get startPrice => (minimumPrice ?? minimumNextBid).ceil();
+  int get bidsLeft => (maxBids - yourBidCount).clamp(0, maxBids);
+
+  String get yardFullLocation =>
+      [yardLocation, yardPlace].where((e) => e.isNotEmpty).join(', ');
+
   String get yardPlace =>
       [yardCity, yardState].where((e) => e.isNotEmpty).join(', ');
 
   bool get isLive => auctionPhase == 'live';
+  bool get isUpcoming => auctionPhase == 'upcoming';
   bool get hasBid => yourBid != null;
   bool get bidsUsedUp => yourBidCount >= maxBids;
 
@@ -370,6 +400,7 @@ class SalvageVehicle {
       isWishlisted: isWishlisted ?? this.isWishlisted,
       isWatchlisted: isWatchlisted ?? this.isWatchlisted,
       isAutoBidEnabled: isAutoBidEnabled ?? this.isAutoBidEnabled,
+      availableBidLimit: availableBidLimit,
     );
   }
 }
@@ -443,6 +474,7 @@ class SalvageMyBid {
   }
 
   bool get isApproved => bidStatus == 'approved';
+  bool get isInProgress => bidStatus == 'in_progress';
 }
 
 class SalvageMyBidPage {
