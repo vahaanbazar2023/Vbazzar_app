@@ -32,6 +32,9 @@ class AppRoutes {
   static const salvageVehicles = '/salvage/vehicles';
   static const salvageVehicleDetail = '/salvage/vehicle-detail';
   static const salvageMyBids = '/salvage/my-bids';
+  static const salvageMyWins = '/salvage/my-wins';
+  static const salvageWatchlist = '/salvage/watchlist';
+  static const salvageWishlist = '/salvage/wishlist';
   static const walletPayment = '/subscription/wallet-payment';
 
   // Buy & Sell

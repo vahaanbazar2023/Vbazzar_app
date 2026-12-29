@@ -7449,35 +7449,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get salvTabLive => 'Live';
-
-  @override
-  String get salvTabUpcoming => 'Upcoming';
-
-  @override
-  String get salvTabClosingToday => 'Closing today';
-
-  @override
-  String get salvTabClosed => 'Closed';
-
-  @override
-  String get salvMyBids => 'My bids';
-
-  @override
-  String get salvMyWins => 'My wins';
-
-  @override
   String get salvMyBidsTitle => 'My salvage bids';
+
+  @override
+  String get salvMyWinsTitle => 'My salvage wins';
+
+  @override
+  String get salvMyWatchlistTitle => 'My salvage watchlist';
+
+  @override
+  String get salvMyWishlistTitle => 'My salvage wishlist';
+
+  @override
+  String get salvBidders => 'Bidders';
 
   @override
   String get salvLoadFailed =>
       'Couldn\'t load. Please check your connection and try again.';
-
-  @override
-  String get salvNoAuctions => 'No salvage auctions here right now.';
-
-  @override
-  String get salvNoVehicles => 'No vehicles found.';
 
   @override
   String get salvNoBids => 'You haven\'t bid on a salvage vehicle yet.';
@@ -7486,60 +7474,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salvNoWins => 'No salvage wins yet.';
 
   @override
-  String salvVehicleCount(int count) {
-    return '$count vehicles';
-  }
-
-  @override
-  String salvStartsIn(String time) {
-    return 'Starts in $time';
-  }
-
-  @override
-  String salvEndsIn(String time) {
-    return 'Ends in $time';
-  }
-
-  @override
-  String get salvEnded => 'Ended';
-
-  @override
-  String get salvSearchHint => 'Search make, model, registration, claim no.';
-
-  @override
-  String salvBidLimit(String amount) {
-    return 'Bid limit: $amount';
-  }
-
-  @override
-  String get salvYouAreHighest => 'You\'re highest';
-
-  @override
-  String get salvOutbid => 'Outbid';
-
-  @override
-  String get salvAutoBidOn => 'Auto-bid on';
-
-  @override
-  String salvStartPrice(String amount) {
-    return 'Starts at $amount';
-  }
-
-  @override
-  String salvHighestBid(String amount) {
-    return 'Highest bid $amount';
-  }
-
-  @override
-  String salvYourBid(String amount) {
-    return 'Your bid $amount';
-  }
-
-  @override
   String get salvSalvageDetails => 'Salvage details';
-
-  @override
-  String get salvVehicleDetails => 'Vehicle details';
 
   @override
   String get salvYard => 'Yard and inspection';
@@ -7569,40 +7504,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salvDamage => 'Damage';
 
   @override
-  String get salvRegistration => 'Registration';
-
-  @override
-  String get salvFuel => 'Fuel';
-
-  @override
-  String get salvTransmission => 'Transmission';
-
-  @override
   String get salvKms => 'Kilometres';
 
   @override
-  String get salvRto => 'RTO';
+  String get salvLossTotal => 'Total loss';
 
   @override
-  String get salvMarketValue => 'Market value';
+  String get salvLossPartial => 'Partial loss';
 
   @override
-  String get salvRemarks => 'Remarks';
+  String get salvAllLossTypes => 'All loss types';
 
   @override
-  String get salvYardName => 'Yard';
-
-  @override
-  String get salvYardLocation => 'Location';
-
-  @override
-  String get salvParking => 'Parking charges';
-
-  @override
-  String get salvContact => 'Contact';
-
-  @override
-  String get salvLossAccident => 'Accident';
+  String get salvAllInsurers => 'All insurers';
 
   @override
   String get salvLossFlood => 'Flood';
@@ -7626,58 +7540,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salvRcToBeCancelled => 'To be cancelled';
 
   @override
-  String get salvStartPriceLabel => 'Start price';
-
-  @override
-  String get salvHighestBidLabel => 'Highest bid';
-
-  @override
-  String get salvYourBidLabel => 'Your bid';
-
-  @override
-  String salvBidsUsed(int used, int max) {
-    return 'Bids used $used/$max';
-  }
-
-  @override
-  String get salvWatch => 'Watch';
-
-  @override
-  String get salvWatching => 'Watching';
-
-  @override
-  String get salvAutoBid => 'Auto-bid';
-
-  @override
   String get salvBiddingClosed => 'Bidding is closed';
 
   @override
   String get salvNoBidsLeft => 'No bids left on this vehicle';
 
   @override
-  String salvPlaceBidFrom(String amount) {
-    return 'Place bid · from $amount';
-  }
-
-  @override
-  String get salvPlaceBid => 'Place bid';
-
-  @override
-  String salvMinNextBid(String amount) {
-    return 'Minimum bid $amount';
-  }
-
-  @override
   String salvBidAtLeast(String amount) {
     return 'Bid at least $amount';
   }
-
-  @override
-  String get salvBidNote =>
-      'The amount is held from your bid limit (the same one live auctions use). Raising a bid holds only the difference.';
-
-  @override
-  String get salvConfirmBid => 'Confirm bid';
 
   @override
   String get salvAuctionExtended => 'The auction was extended by 2 minutes.';

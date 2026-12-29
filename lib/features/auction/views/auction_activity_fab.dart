@@ -7,6 +7,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../controllers/vehicle_listing_controller.dart';
 import '../services/vehicle_excel_download_service.dart';
+import '../../../core/network/endpoints/api_endpoints.dart';
 import '../../../core/storage/secure_storage_service.dart';
 import '../../../core/storage/storage_keys.dart';
 import '../../../core/design_system/molecules/custom_snackbar.dart';
@@ -17,8 +18,22 @@ import '../../../core/extensions/context_extensions.dart';
 // Tap the red circle to expand → My Wins / My Bids / Watchlist / Wishlist / Initiate Refund
 // ─────────────────────────────────────────────────────────────────────────────
 
+/// One action of the [AuctionActivityFab]. An empty route downloads the listing.
+typedef AuctionActivity = ({
+  String label,
+  String? iconAsset,
+  IconData? iconData,
+  String route,
+});
+
 class AuctionActivityFab extends StatefulWidget {
-  const AuctionActivityFab({super.key});
+  /// Actions to show instead of the live-auction ones.
+  final List<AuctionActivity>? items;
+
+  /// Auction to download and where from, when not the live-auction list's own. Null id = nothing listed.
+  final ({String? auctionId, String endpoint}) Function()? download;
+
+  const AuctionActivityFab({super.key, this.items, this.download});
 
   @override
   State<AuctionActivityFab> createState() => _AuctionActivityFabState();
@@ -73,19 +88,24 @@ class _AuctionActivityFabState extends State<AuctionActivityFab>
       }
 
       // Auto-detect auction ID from current tab's first vehicle
-      final vehicleCtrl = Get.find<VehicleListingController>();
-      final currentTab = vehicleCtrl.tabController.index;
-      final vehicles = vehicleCtrl.tabVehicles(currentTab);
+      final String? auctionId;
+      final String endpoint;
+      if (widget.download != null) {
+        (:auctionId, :endpoint) = widget.download!();
+      } else {
+        final vehicleCtrl = Get.find<VehicleListingController>();
+        final currentTab = vehicleCtrl.tabController.index;
+        auctionId = vehicleCtrl.tabVehicles(currentTab).firstOrNull?.auctionId;
+        endpoint = ApiEndpoints.vehicleExcelDownload;
+      }
 
-      if (vehicles.isEmpty) {
+      if (auctionId == null) {
         CustomSnackbar.show(
           message: appL10n.aucNoAuctionData,
           type: SnackbarType.error,
         );
         return;
       }
-
-      final auctionId = vehicles.first.auctionId;
 
       // Show loading
       Get.dialog(
@@ -97,6 +117,7 @@ class _AuctionActivityFabState extends State<AuctionActivityFab>
       final path = await service.downloadVehicleExcel(
         auctionId: auctionId,
         userId: userId,
+        endpoint: endpoint,
       );
 
       Get.back(); // Close loading
@@ -118,8 +139,7 @@ class _AuctionActivityFabState extends State<AuctionActivityFab>
     }
   }
 
-  List<({String label, String? iconAsset, IconData? iconData, String route})>
-  _items(BuildContext context) => [
+  List<AuctionActivity> _items(BuildContext context) => widget.items ?? [
     (
       label: context.l10n.myWins,
       iconAsset: AppAssets.subIconStar,

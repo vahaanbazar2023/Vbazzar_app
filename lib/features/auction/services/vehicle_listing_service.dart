@@ -81,7 +81,8 @@ class VehicleListingService {
       body: buildRequestBody(
         userId: userId,
         auctionType: '',
-        vehicleType: '', // '' = all types; allowed together with watchlisted_only
+        vehicleType:
+            '', // '' = all types; allowed together with watchlisted_only
         page: page,
         limit: limit,
         watchlistedOnly: true,

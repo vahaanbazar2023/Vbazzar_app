@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../features/salvage_auction/views/salvage_auctions_screen.dart';
+import '../features/salvage_auction/views/salvage_saved_screen.dart';
 import '../features/salvage_auction/views/salvage_my_bids_screen.dart';
 import '../features/salvage_auction/views/salvage_vehicle_detail_screen.dart';
 import '../features/salvage_auction/views/salvage_vehicles_screen.dart';
@@ -40,6 +40,7 @@ import '../features/auction/views/my_wins_view.dart';
 import '../features/auction/views/my_gate_passes_view.dart';
 import '../features/auction/views/my_wishlist_view.dart';
 import '../features/auction/auction_binding.dart';
+import '../features/auction/services/vehicle_excel_download_service.dart';
 import '../features/auction/controllers/auction_category_controller.dart';
 import '../features/auction/vehicle_listing_binding.dart';
 import '../features/auction/controllers/my_bids_wins_controller.dart';
@@ -257,13 +258,25 @@ class AppPages {
     GetPage(
       name: AppRoutes.salvageAuctions,
       middlewares: [SignInRequiredMiddleware()],
-      page: () => const SalvageAuctionsScreen(),
+      page: () =>
+          const AuctionCategoryScreen(tag: AuctionCategoryScreen.salvageTag),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(
+          () => AuctionCategoryController(salvage: true),
+          tag: AuctionCategoryScreen.salvageTag,
+        );
+      }),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.salvageVehicles,
       middlewares: [SignInRequiredMiddleware()],
       page: () => const SalvageVehiclesScreen(),
+      binding: BindingsBuilder(() {
+        if (!Get.isRegistered<VehicleExcelDownloadService>()) {
+          Get.lazyPut(() => VehicleExcelDownloadService());
+        }
+      }),
       transition: Transition.rightToLeft,
     ),
     GetPage(
@@ -276,6 +289,24 @@ class AppPages {
       name: AppRoutes.salvageMyBids,
       middlewares: [SignInRequiredMiddleware()],
       page: () => const SalvageMyBidsScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.salvageMyWins,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const SalvageMyWinsScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.salvageWatchlist,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const SalvageSavedScreen.watchlist(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.salvageWishlist,
+      middlewares: [SignInRequiredMiddleware()],
+      page: () => const SalvageSavedScreen.wishlist(),
       transition: Transition.rightToLeft,
     ),
     GetPage(

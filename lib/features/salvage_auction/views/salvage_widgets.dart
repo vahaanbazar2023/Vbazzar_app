@@ -1,32 +1,39 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/services/share_service.dart';
 import '../../../core/localisation/app_localizations.dart';
 import '../../subscription/models/plan_addon.dart';
 import '../../subscription/services/plan_addon_gate.dart';
+import '../../auction/widgets/vehicle_bid_card.dart' show DetailPair;
+import '../../vehicle_reports/vehicle_report_flow.dart';
+import '../../vehicle_reports/widgets/get_vehicle_report_box.dart';
+import '../models/salvage_models.dart';
+import '../services/salvage_feed.dart';
 
 /// ₹1,25,000 (Indian grouping), "—" for none.
 String salvageRupees(num? amount) =>
     amount == null ? '—' : formatRupees(amount);
 
-String salvageDate(DateTime? t) =>
-    t == null ? '—' : DateFormat('d MMM yyyy, h:mm a').format(t);
+String salvageDay(DateTime? t) =>
+    t == null ? '' : DateFormat('d MMM yyyy').format(t);
 
 String salvageLossLabel(AppLocalizations l, String lossType) {
   switch (lossType) {
-    case 'accident':
-      return l.salvLossAccident;
+    case 'total_loss':
+      return l.salvLossTotal;
+    case 'partial_loss':
+      return l.salvLossPartial;
     case 'flood':
       return l.salvLossFlood;
     case 'fire':
       return l.salvLossFire;
-    case 'theft_recovery':
+    case 'theft_recovered':
       return l.salvLossTheft;
     case 'other':
       return l.salvLossOther;
@@ -51,108 +58,166 @@ String salvageRcLabel(AppLocalizations l, String rc) {
 String salvageYesNo(AppLocalizations l, bool? v) =>
     v == null ? '—' : (v ? l.yes : l.no);
 
-/// "Ends in 02:14:09" / "Starts in ..." / "Ended", ticking every second.
-class SalvageCountdown extends StatefulWidget {
-  final DateTime? startAt;
-  final DateTime? endAt;
-  final TextStyle? style;
+/// What a card shows under "See more" / "Details". Blank pairs are skipped by the cards.
+List<DetailPair> salvageDetailPairs(
+  AppLocalizations l,
+  SalvageVehicle v, {
+  bool prices = false,
+}) => [
+  (
+    l.salvLossType,
+    salvageLossLabel(l, v.lossType),
+    l.salvAccidentDate,
+    salvageDay(v.accidentDate),
+  ),
+  (
+    l.salvRcStatus,
+    salvageRcLabel(l, v.rcStatus),
+    l.salvCertificate,
+    salvageYesNo(l, v.salvageCertificateAvailable),
+  ),
+  (
+    l.salvDrivable,
+    salvageYesNo(l, v.isDrivable),
+    l.salvClaimNumber,
+    v.claimNumber,
+  ),
+  (l.chassis_no, v.chassisNo, l.engine_no, v.engineNo),
+  (l.registered_rto, v.registeredRto, l.transmission, v.transmission),
+  (l.variant, v.variant, l.colour, v.colour),
+  (l.fuel_type, v.fuelType, l.owner, v.owner),
+  (
+    l.salvKms,
+    v.kilometers == null ? '' : formatIndianNumber(v.kilometers!),
+    l.market_value,
+    v.marketValue == null ? '' : salvageRupees(v.marketValue),
+  ),
+  if (prices)
+    (l.start_price, salvageRupees(v.startPrice), l.salvInsurer, v.insurerName),
+  (l.aucContactPerson, v.contactPersonName, l.aucMobile, v.contactPersonNumber),
+  (l.parking_charges, v.parkingCharges, '', ''),
+  (l.yard_name, v.yardName, l.yard_location, v.yardFullLocation),
+];
 
-  const SalvageCountdown({super.key, this.startAt, this.endAt, this.style});
+String formatIndianNumber(num n) =>
+    NumberFormat.decimalPattern('en_IN').format(n);
 
-  @override
-  State<SalvageCountdown> createState() => _SalvageCountdownState();
+/// Damage first, then the remarks: a card has one free-text line.
+String salvageRemarks(SalvageVehicle v) =>
+    [v.damageDescription, v.remarks].where((e) => e.isNotEmpty).join('\n');
+
+/// Why no bid can be placed on an auction that is not upcoming, or null when bidding is open.
+String? salvageClosedLabel(AppLocalizations l, SalvageVehicle v) =>
+    v.canBid ? null : (v.isLive ? l.salvNoBidsLeft : l.salvBiddingClosed);
+
+/// Shares the vehicle like a live-auction one (same link type; the app opens SVH ids on the salvage page).
+Future<void> shareSalvageVehicle(SalvageVehicle v) async {
+  if (!Get.isRegistered<ShareService>()) return;
+  await ShareService.to.shareAuctionVehicle(
+    vehicleId: v.vehicleId,
+    name: v.name,
+    auctionId: v.auctionId,
+  );
 }
 
-class _SalvageCountdownState extends State<SalvageCountdown> {
-  Timer? _timer;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() {});
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  String _fmt(Duration d) {
-    if (d.inDays > 0)
-      return '${d.inDays}d ${d.inHours % 24}h ${d.inMinutes % 60}m';
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '${two(d.inHours)}:${two(d.inMinutes % 60)}:${two(d.inSeconds % 60)}';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final now = DateTime.now();
-    final String text;
-    if (widget.startAt != null && now.isBefore(widget.startAt!)) {
-      text = l.salvStartsIn(_fmt(widget.startAt!.difference(now)));
-    } else if (widget.endAt != null && now.isBefore(widget.endAt!)) {
-      text = l.salvEndsIn(_fmt(widget.endAt!.difference(now)));
-    } else {
-      text = l.salvEnded;
-    }
-    return Text(
-      text,
-      style:
-          widget.style ??
-          TextStyle(
-            fontFamily: 'Montserrat',
-            fontSize: 11.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.primary,
-          ),
+/// Get RC / challan / valuation strip.
+Widget salvageReportBox(SalvageVehicle v, {EdgeInsetsGeometry? margin}) =>
+    GetVehicleReportBox(
+      vehicleNumber: v.registrationNo,
+      source: VehicleReportSource.other,
+      sourceRef: v.vehicleId,
+      compact: true,
+      margin: margin,
     );
-  }
-}
 
-class SalvageChip extends StatelessWidget {
-  final String label;
-  final Color color;
-  final IconData? icon;
+/// A [SalvageFeed] on screen: skeleton, locked / error / empty message, or the list with pull to refresh and load more.
+class SalvageFeedView<T> extends StatelessWidget {
+  final SalvageFeed<T> feed;
+  final Widget skeleton;
+  final IconData emptyIcon;
+  final String emptyMessage;
+  final EdgeInsets padding;
+  final double spacing;
+  final Widget Function(T item) itemBuilder;
 
-  const SalvageChip({
+  const SalvageFeedView({
     super.key,
-    required this.label,
-    required this.color,
-    this.icon,
+    required this.feed,
+    required this.skeleton,
+    required this.emptyIcon,
+    required this.emptyMessage,
+    required this.padding,
+    required this.spacing,
+    required this.itemBuilder,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20.r),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, size: 11.r, color: color),
-            SizedBox(width: 3.w),
-          ],
-          Text(
-            label,
-            style: TextStyle(
-              fontFamily: 'Montserrat',
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: feed,
+    builder: (context, _) {
+      if (feed.loading) return skeleton;
+      final err = feed.error;
+      if (err is SalvageApiException && err.isAccessRequired) {
+        return SalvageMessage.locked(context, onUnlocked: feed.load);
+      }
+      if (err != null) {
+        return SalvageMessage(
+          icon: Icons.error_outline,
+          message: err is SalvageApiException
+              ? err.message
+              : context.l10n.salvLoadFailed,
+          actionLabel: context.l10n.retry,
+          onAction: feed.load,
+        );
+      }
+      final items = feed.items;
+      return RefreshIndicator(
+        color: AppColors.primary,
+        onRefresh: () => feed.load(silent: true),
+        child: items.isEmpty
+            ? LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: SizedBox(
+                    height: box.maxHeight,
+                    child: SalvageMessage(
+                      icon: emptyIcon,
+                      message: emptyMessage,
+                    ),
+                  ),
+                ),
+              )
+            : NotificationListener<ScrollNotification>(
+                onNotification: (n) {
+                  if (n.metrics.axis == Axis.vertical &&
+                      n.metrics.pixels > n.metrics.maxScrollExtent - 300) {
+                    feed.loadMore();
+                  }
+                  return false;
+                },
+                child: ListView.builder(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: padding,
+                  itemCount: items.length + (feed.loadingMore ? 1 : 0),
+                  itemBuilder: (context, i) => i >= items.length
+                      ? Padding(
+                          padding: EdgeInsets.symmetric(vertical: 8.h),
+                          child: const Center(
+                            child: CircularProgressIndicator(
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        )
+                      : Padding(
+                          key: ValueKey(feed.idOf(items[i])),
+                          padding: EdgeInsets.only(bottom: spacing),
+                          child: itemBuilder(items[i]),
+                        ),
+                ),
+              ),
+      );
+    },
+  );
 }
 
 /// Empty list / error / salvage locked, centred with an optional action.
@@ -190,12 +255,21 @@ class SalvageMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(24.r),
+        padding: EdgeInsets.all(32.r),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 44.r, color: AppColors.grey400),
-            SizedBox(height: 12.h),
+            Container(
+              width: 80.r,
+              height: 80.r,
+              decoration: BoxDecoration(
+                color: AppColors.grey50,
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColors.grey200),
+              ),
+              child: Icon(icon, color: AppColors.grey400, size: 38.r),
+            ),
+            SizedBox(height: 16.h),
             Text(
               message,
               textAlign: TextAlign.center,
@@ -216,89 +290,6 @@ class SalvageMessage extends StatelessWidget {
             ],
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Label / value row for the vehicle details.
-class SalvageFact extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const SalvageFact(this.label, this.value, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 5.h),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 130.w,
-            child: Text(
-              label,
-              style: TextStyle(
-                fontFamily: 'Montserrat',
-                fontSize: 12.sp,
-                color: AppColors.grey600,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value.isEmpty ? '—' : value,
-              style: TextStyle(
-                fontFamily: 'Montserrat',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class SalvageSection extends StatelessWidget {
-  final String title;
-  final List<Widget> children;
-
-  const SalvageSection({
-    super.key,
-    required this.title,
-    required this.children,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.fromLTRB(14.w, 12.h, 14.w, 8.h),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: AppColors.grey200),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontFamily: 'Montserrat',
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          SizedBox(height: 6.h),
-          ...children,
-        ],
       ),
     );
   }

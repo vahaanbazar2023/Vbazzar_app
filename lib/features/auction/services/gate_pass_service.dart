@@ -1,7 +1,8 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
-import 'package:dio/dio.dart' show DioException, MultipartFile, Options, ResponseType;
+import 'package:dio/dio.dart'
+    show DioException, MultipartFile, Options, ResponseType;
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -223,7 +224,9 @@ class GatePassService {
       );
       final items = (res.data?['data']?['items'] as List?) ?? const [];
       final matches = items
-          .map((e) => InspectionRequestSummary.fromJson(e as Map<String, dynamic>))
+          .map(
+            (e) => InspectionRequestSummary.fromJson(e as Map<String, dynamic>),
+          )
           .where((r) => r.vehicleId == vehicleId)
           .toList();
       return matches.isEmpty ? null : matches.first;

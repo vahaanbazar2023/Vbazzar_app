@@ -3399,81 +3399,15 @@
       }
     }
   },
-  "salvTabLive": "Live",
-  "salvTabUpcoming": "Upcoming",
-  "salvTabClosingToday": "Closing today",
-  "salvTabClosed": "Closed",
-  "salvMyBids": "My bids",
-  "salvMyWins": "My wins",
   "salvMyBidsTitle": "My salvage bids",
+  "salvMyWinsTitle": "My salvage wins",
+  "salvMyWatchlistTitle": "My salvage watchlist",
+  "salvMyWishlistTitle": "My salvage wishlist",
+  "salvBidders": "Bidders",
   "salvLoadFailed": "Couldn't load. Please check your connection and try again.",
-  "salvNoAuctions": "No salvage auctions here right now.",
-  "salvNoVehicles": "No vehicles found.",
   "salvNoBids": "You haven't bid on a salvage vehicle yet.",
   "salvNoWins": "No salvage wins yet.",
-  "salvVehicleCount": "{count} vehicles",
-  "@salvVehicleCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "salvStartsIn": "Starts in {time}",
-  "@salvStartsIn": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "salvEndsIn": "Ends in {time}",
-  "@salvEndsIn": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "salvEnded": "Ended",
-  "salvSearchHint": "Search make, model, registration, claim no.",
-  "salvBidLimit": "Bid limit: {amount}",
-  "@salvBidLimit": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "salvYouAreHighest": "You're highest",
-  "salvOutbid": "Outbid",
-  "salvAutoBidOn": "Auto-bid on",
-  "salvStartPrice": "Starts at {amount}",
-  "@salvStartPrice": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "salvHighestBid": "Highest bid {amount}",
-  "@salvHighestBid": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "salvYourBid": "Your bid {amount}",
-  "@salvYourBid": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "salvSalvageDetails": "Salvage details",
-  "salvVehicleDetails": "Vehicle details",
   "salvYard": "Yard and inspection",
   "salvLossType": "Loss type",
   "salvInsurer": "Insurer",
@@ -3483,18 +3417,11 @@
   "salvCertificate": "Salvage certificate",
   "salvClaimNumber": "Claim no.",
   "salvDamage": "Damage",
-  "salvRegistration": "Registration",
-  "salvFuel": "Fuel",
-  "salvTransmission": "Transmission",
   "salvKms": "Kilometres",
-  "salvRto": "RTO",
-  "salvMarketValue": "Market value",
-  "salvRemarks": "Remarks",
-  "salvYardName": "Yard",
-  "salvYardLocation": "Location",
-  "salvParking": "Parking charges",
-  "salvContact": "Contact",
-  "salvLossAccident": "Accident",
+  "salvLossTotal": "Total loss",
+  "salvLossPartial": "Partial loss",
+  "salvAllLossTypes": "All loss types",
+  "salvAllInsurers": "All insurers",
   "salvLossFlood": "Flood",
   "salvLossFire": "Fire",
   "salvLossTheft": "Theft recovery",
@@ -3502,42 +3429,8 @@
   "salvRcActive": "Active",
   "salvRcCancelled": "Cancelled",
   "salvRcToBeCancelled": "To be cancelled",
-  "salvStartPriceLabel": "Start price",
-  "salvHighestBidLabel": "Highest bid",
-  "salvYourBidLabel": "Your bid",
-  "salvBidsUsed": "Bids used {used}/{max}",
-  "@salvBidsUsed": {
-    "placeholders": {
-      "used": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "salvWatch": "Watch",
-  "salvWatching": "Watching",
-  "salvAutoBid": "Auto-bid",
   "salvBiddingClosed": "Bidding is closed",
   "salvNoBidsLeft": "No bids left on this vehicle",
-  "salvPlaceBidFrom": "Place bid · from {amount}",
-  "@salvPlaceBidFrom": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "salvPlaceBid": "Place bid",
-  "salvMinNextBid": "Minimum bid {amount}",
-  "@salvMinNextBid": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "salvBidAtLeast": "Bid at least {amount}",
   "@salvBidAtLeast": {
     "placeholders": {
@@ -3546,8 +3439,6 @@
       }
     }
   },
-  "salvBidNote": "The amount is held from your bid limit (the same one live auctions use). Raising a bid holds only the difference.",
-  "salvConfirmBid": "Confirm bid",
   "salvAuctionExtended": "The auction was extended by 2 minutes.",
   "salvIncreaseBidLimit": "Increase bid limit",
   "salvStatusInProgress": "In progress",

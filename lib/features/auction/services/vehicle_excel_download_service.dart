@@ -18,6 +18,7 @@ class VehicleExcelDownloadService {
   Future<String> downloadVehicleExcel({
     required String auctionId,
     required String userId,
+    String endpoint = ApiEndpoints.vehicleExcelDownload,
   }) async {
     try {
       // The file is first written to the app's own storage (no permission
@@ -38,7 +39,7 @@ class VehicleExcelDownloadService {
 
       // Make POST request with responseType bytes to get raw file data
       final response = await _network.post(
-        ApiEndpoints.vehicleExcelDownload,
+        endpoint,
         data: requestBody,
         options: Options(responseType: ResponseType.bytes),
       );
@@ -129,7 +130,9 @@ class VehicleExcelDownloadService {
   Future<void> openFile(String filePath) async {
     final result = await OpenFilex.open(filePath);
     if (result.type != ResultType.done) {
-      debugPrint('⚠️ [Download] No viewer (${result.message}); sharing instead');
+      debugPrint(
+        '⚠️ [Download] No viewer (${result.message}); sharing instead',
+      );
       await Share.shareXFiles([XFile(filePath)]);
     }
   }
@@ -139,10 +142,14 @@ class VehicleExcelDownloadService {
 /// Handles `filename="x.xlsx"`, `filename=x.xlsx` and `filename*=UTF-8''x.xlsx`.
 String? filenameFromContentDisposition(String? header) {
   if (header == null || header.isEmpty) return null;
-  final star = RegExp(r"filename\*\s*=\s*[^']*'[^']*'([^;]+)", caseSensitive: false)
-      .firstMatch(header);
-  final plain = RegExp(r'filename\s*=\s*"?([^";]+)"?', caseSensitive: false)
-      .firstMatch(header);
+  final star = RegExp(
+    r"filename\*\s*=\s*[^']*'[^']*'([^;]+)",
+    caseSensitive: false,
+  ).firstMatch(header);
+  final plain = RegExp(
+    r'filename\s*=\s*"?([^";]+)"?',
+    caseSensitive: false,
+  ).firstMatch(header);
   final raw = (star?.group(1) ?? plain?.group(1))?.trim();
   if (raw == null || raw.isEmpty) return null;
   var name = raw;

@@ -7465,35 +7465,23 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get salvTabLive => 'लाइव';
-
-  @override
-  String get salvTabUpcoming => 'आगामी';
-
-  @override
-  String get salvTabClosingToday => 'आज बंद';
-
-  @override
-  String get salvTabClosed => 'बंद';
-
-  @override
-  String get salvMyBids => 'मेरी बोलियां';
-
-  @override
-  String get salvMyWins => 'मेरी जीत';
-
-  @override
   String get salvMyBidsTitle => 'मेरी साल्वेज बोलियां';
+
+  @override
+  String get salvMyWinsTitle => 'मेरी साल्वेज जीत';
+
+  @override
+  String get salvMyWatchlistTitle => 'मेरी साल्वेज वॉचलिस्ट';
+
+  @override
+  String get salvMyWishlistTitle => 'मेरी साल्वेज विशलिस्ट';
+
+  @override
+  String get salvBidders => 'बोलीदाता';
 
   @override
   String get salvLoadFailed =>
       'लोड नहीं हो सका। कृपया कनेक्शन जांचें और फिर कोशिश करें।';
-
-  @override
-  String get salvNoAuctions => 'अभी यहां कोई साल्वेज नीलामी नहीं है।';
-
-  @override
-  String get salvNoVehicles => 'कोई वाहन नहीं मिला।';
 
   @override
   String get salvNoBids =>
@@ -7503,60 +7491,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get salvNoWins => 'अभी कोई साल्वेज जीत नहीं।';
 
   @override
-  String salvVehicleCount(int count) {
-    return '$count वाहन';
-  }
-
-  @override
-  String salvStartsIn(String time) {
-    return '$time में शुरू';
-  }
-
-  @override
-  String salvEndsIn(String time) {
-    return '$time में समाप्त';
-  }
-
-  @override
-  String get salvEnded => 'समाप्त';
-
-  @override
-  String get salvSearchHint => 'मेक, मॉडल, रजिस्ट्रेशन, क्लेम नं. खोजें';
-
-  @override
-  String salvBidLimit(String amount) {
-    return 'बोली सीमा: $amount';
-  }
-
-  @override
-  String get salvYouAreHighest => 'आप सबसे ऊपर हैं';
-
-  @override
-  String get salvOutbid => 'बोली पीछे';
-
-  @override
-  String get salvAutoBidOn => 'ऑटो-बोली चालू';
-
-  @override
-  String salvStartPrice(String amount) {
-    return '$amount से शुरू';
-  }
-
-  @override
-  String salvHighestBid(String amount) {
-    return 'सबसे ऊंची बोली $amount';
-  }
-
-  @override
-  String salvYourBid(String amount) {
-    return 'आपकी बोली $amount';
-  }
-
-  @override
   String get salvSalvageDetails => 'साल्वेज विवरण';
-
-  @override
-  String get salvVehicleDetails => 'वाहन विवरण';
 
   @override
   String get salvYard => 'यार्ड और निरीक्षण';
@@ -7586,40 +7521,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get salvDamage => 'नुकसान';
 
   @override
-  String get salvRegistration => 'रजिस्ट्रेशन';
-
-  @override
-  String get salvFuel => 'ईंधन';
-
-  @override
-  String get salvTransmission => 'ट्रांसमिशन';
-
-  @override
   String get salvKms => 'किलोमीटर';
 
   @override
-  String get salvRto => 'आरटीओ';
+  String get salvLossTotal => 'पूर्ण नुकसान';
 
   @override
-  String get salvMarketValue => 'बाजार मूल्य';
+  String get salvLossPartial => 'आंशिक नुकसान';
 
   @override
-  String get salvRemarks => 'टिप्पणी';
+  String get salvAllLossTypes => 'सभी नुकसान प्रकार';
 
   @override
-  String get salvYardName => 'यार्ड';
-
-  @override
-  String get salvYardLocation => 'स्थान';
-
-  @override
-  String get salvParking => 'पार्किंग शुल्क';
-
-  @override
-  String get salvContact => 'संपर्क';
-
-  @override
-  String get salvLossAccident => 'दुर्घटना';
+  String get salvAllInsurers => 'सभी बीमाकर्ता';
 
   @override
   String get salvLossFlood => 'बाढ़';
@@ -7643,58 +7557,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get salvRcToBeCancelled => 'रद्द होना है';
 
   @override
-  String get salvStartPriceLabel => 'शुरुआती कीमत';
-
-  @override
-  String get salvHighestBidLabel => 'सबसे ऊंची बोली';
-
-  @override
-  String get salvYourBidLabel => 'आपकी बोली';
-
-  @override
-  String salvBidsUsed(int used, int max) {
-    return 'उपयोग की गई बोलियां $used/$max';
-  }
-
-  @override
-  String get salvWatch => 'देखें';
-
-  @override
-  String get salvWatching => 'देख रहे हैं';
-
-  @override
-  String get salvAutoBid => 'ऑटो-बोली';
-
-  @override
   String get salvBiddingClosed => 'बोली बंद है';
 
   @override
   String get salvNoBidsLeft => 'इस वाहन पर कोई बोली नहीं बची';
 
   @override
-  String salvPlaceBidFrom(String amount) {
-    return 'बोली लगाएं · $amount से';
-  }
-
-  @override
-  String get salvPlaceBid => 'बोली लगाएं';
-
-  @override
-  String salvMinNextBid(String amount) {
-    return 'न्यूनतम बोली $amount';
-  }
-
-  @override
   String salvBidAtLeast(String amount) {
     return 'कम से कम $amount की बोली लगाएं';
   }
-
-  @override
-  String get salvBidNote =>
-      'राशि आपकी बोली सीमा से रोकी जाती है (वही जो लाइव नीलामी में है)। बोली बढ़ाने पर केवल अंतर रोका जाता है।';
-
-  @override
-  String get salvConfirmBid => 'बोली की पुष्टि करें';
 
   @override
   String get salvAuctionExtended => 'नीलामी 2 मिनट बढ़ा दी गई।';

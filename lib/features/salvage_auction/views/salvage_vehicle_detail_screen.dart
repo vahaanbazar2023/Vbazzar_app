@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/constants/app_colors.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/design_system/templates/app_layout.dart';
+import '../../../core/design_system/tokens/app_spacing.dart';
 import '../../../core/extensions/context_extensions.dart';
-import '../../../routes/app_routes.dart';
-import '../../subscription/models/user_subscription.dart';
+import '../../auction/widgets/auction_detail_blocks.dart';
 import '../models/salvage_models.dart';
+import '../services/salvage_actions.dart';
 import '../services/salvage_api.dart';
+import '../services/salvage_feed.dart';
 import 'salvage_widgets.dart';
 
-/// One salvage vehicle: photos, salvage and yard details, and the bid panel (bid, auto-bid, watchlist).
+/// One salvage vehicle, laid out like the live auction vehicle page, with the salvage details.
 /// Arguments: {'vehicle': SalvageVehicle} or {'vehicle_id': String}.
 class SalvageVehicleDetailScreen extends StatefulWidget {
   final SalvageApi? api;
@@ -29,572 +29,310 @@ class SalvageVehicleDetailScreen extends StatefulWidget {
 
 class _SalvageVehicleDetailScreenState
     extends State<SalvageVehicleDetailScreen> {
-  late final SalvageApi _api = widget.api ?? SalvageApi();
-  SalvageVehicle? _v;
-  String _vehicleId = '';
-  bool _loading = true;
-  bool _busy = false;
-  Object? _error;
+  late final _actions = SalvageActions(widget.api ?? SalvageApi());
+  late final String _vehicleId;
+
+  /// A list of one: gets the same live refresh as the vehicle lists.
+  late final SalvageFeed<SalvageVehicle> _feed;
 
   @override
   void initState() {
     super.initState();
     final args = Get.arguments is Map ? Get.arguments as Map : const {};
-    _v = widget.vehicle ?? args['vehicle'] as SalvageVehicle?;
-    _vehicleId = _v?.vehicleId ?? '${args['vehicle_id'] ?? ''}';
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() {
-      _loading = _v == null;
-      _error = null;
-    });
-    try {
-      final v = await _api.vehicle(_vehicleId);
-      if (mounted) setState(() => _v = v);
-    } catch (e) {
-      if (mounted) setState(() => _error = e);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  void _showError(Object e) {
-    if (e is SalvageApiException && e.needsBidLimit) {
-      Get.dialog<void>(
-        AlertDialog(
-          content: Text(e.message),
-          actions: [
-            TextButton(
-              onPressed: () => Get.back(),
-              child: Text(context.l10n.cancel),
-            ),
-            TextButton(
-              onPressed: () {
-                Get.back();
-                Get.toNamed(
-                  AppRoutes.subscription,
-                  arguments: {
-                    'subscription_source': SubscriptionTypeCode.auctionBidLimit,
-                    'title': context.l10n.salvIncreaseBidLimit,
-                  },
-                );
-              },
-              child: Text(context.l10n.salvIncreaseBidLimit),
-            ),
-          ],
-        ),
-      );
-      return;
-    }
-    CustomSnackbar.show(
-      message: e is SalvageApiException
-          ? e.message
-          : context.l10n.salvLoadFailed,
-      type: SnackbarType.error,
+    final given = widget.vehicle ?? args['vehicle'] as SalvageVehicle?;
+    _vehicleId = given?.vehicleId ?? '${args['vehicle_id'] ?? ''}';
+    _feed = SalvageFeed<SalvageVehicle>(
+      idOf: (v) => v.vehicleId,
+      fetch: (_) async => (
+        items: [await _actions.api.vehicle(_vehicleId)],
+        pagination: const SalvagePagination(),
+      ),
+      pollWhen: () =>
+          mounted &&
+          _feed.items.any((v) => v.isLive) &&
+          (ModalRoute.of(context)?.isCurrent ?? true),
     );
-  }
-
-  Future<void> _bid() async {
-    final v = _v;
-    if (v == null) return;
-    final amount = await Get.dialog<double>(SalvageBidDialog(vehicle: v));
-    if (amount == null) return;
-    setState(() => _busy = true);
-    try {
-      final r = await _api.placeBid(
-        auctionId: v.auctionId,
-        vehicleId: v.vehicleId,
-        amount: amount,
-      );
-      CustomSnackbar.show(
-        message: r.auctionExtended
-            ? '${r.message}\n${context.l10n.salvAuctionExtended}'
-            : r.message,
-        type: r.isHighestBidder ? SnackbarType.success : SnackbarType.warning,
-      );
-      await _load();
-    } catch (e) {
-      _showError(e);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _setAutoBid(bool on) async {
-    final v = _v;
-    if (v == null) return;
-    setState(() => _busy = true);
-    try {
-      final r = await _api.setAutoBid(v.vehicleId, on);
-      if (r.result.message.isNotEmpty) {
-        CustomSnackbar.show(message: r.result.message, type: SnackbarType.info);
-      }
-      await _load();
-    } catch (e) {
-      _showError(e);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _toggle({required bool wishlist}) async {
-    final v = _v;
-    if (v == null) return;
-    try {
-      if (wishlist) {
-        final on = await _api.toggleWishlist(v.vehicleId);
-        if (mounted) setState(() => _v = v.copyWith(isWishlisted: on));
-      } else {
-        final r = await _api.toggleWatchlist(v.vehicleId);
-        if (mounted)
-          setState(
-            () => _v = v.copyWith(
-              isWatchlisted: r.watchlisted,
-              isAutoBidEnabled: r.autoBid,
-            ),
-          );
-      }
-    } catch (e) {
-      _showError(e);
-    }
+    if (given != null) _feed.items = [given];
+    _feed.load(silent: given != null);
   }
 
   @override
-  Widget build(BuildContext context) {
+  void dispose() {
+    _feed.dispose();
+    super.dispose();
+  }
+
+  void _showBidSheet(SalvageVehicle v) {
     final l = context.l10n;
-    final v = _v;
-    return AppLayout(
-      title: v?.title.isNotEmpty == true ? v!.title : l.insuranceSalvageAuction,
-      showBottomNav: false,
-      actions: v == null
-          ? null
-          : [
-              IconButton(
-                key: const Key('salvageWishlistButton'),
-                onPressed: () => _toggle(wishlist: true),
-                icon: Icon(
-                  v.isWishlisted
-                      ? Icons.favorite_rounded
-                      : Icons.favorite_border_rounded,
-                  color: v.isWishlisted ? Colors.red : AppColors.white,
-                ),
-              ),
-            ],
-      body: _content(context),
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => BidAmountSheet(
+        subtitle: '${v.name} · ${v.registrationNo}',
+        minimumBid: v.nextBid,
+        bidsLeft: v.bidsLeft,
+        bidsReceived: v.bidderCount,
+        bidsReceivedLabel: l.salvBidders,
+        validate: (amount) => amount < v.nextBid
+            ? appL10n.salvBidAtLeast(salvageRupees(v.nextBid))
+            : null,
+        // Why a bid was refused is shown by the action itself; the sheet then stays open.
+        onSubmit: (amount) async =>
+            (error: null, close: await _actions.placeBid(v, amount)),
+      ),
     );
   }
 
-  Widget _content(BuildContext context) {
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _feed,
+    builder: (context, _) {
+      final l = context.l10n;
+      final v = _feed.items.firstOrNull;
+      return AppLayout(
+        title: l.placeBidTitle,
+        subtitle: v == null ? null : '${l.auction_id}: ${v.auctionId}',
+        showBack: true,
+        body: _content(context, v),
+      );
+    },
+  );
+
+  Widget _content(BuildContext context, SalvageVehicle? v) {
     final l = context.l10n;
-    if (_loading) return const Center(child: CircularProgressIndicator());
-    final err = _error;
-    final v = _v;
-    if (err is SalvageApiException && err.isAccessRequired)
-      return SalvageMessage.locked(context, onUnlocked: _load);
+    if (_feed.loading) return const Center(child: CircularProgressIndicator());
+    final err = _feed.error;
+    // Past auctions (My Bids, My Wins) stay readable without the salvage add-on.
+    if (err is SalvageApiException &&
+        err.isAccessRequired &&
+        (v == null || v.isLive || v.isUpcoming)) {
+      return SalvageMessage.locked(context, onUnlocked: _feed.load);
+    }
     if (v == null) {
       return SalvageMessage(
-        icon: Icons.cloud_off_rounded,
+        icon: Icons.error_outline,
         message: err is SalvageApiException ? err.message : l.salvLoadFailed,
         actionLabel: l.retry,
-        onAction: _load,
+        onAction: _feed.load,
       );
     }
-    final accident = v.accidentDate == null
-        ? ''
-        : DateFormat('d MMM yyyy').format(v.accidentDate!);
+    String or(String s) => s.isEmpty ? l.na : s;
+    String two(int n) => '$n'.padLeft(2, '0');
     return Column(
       children: [
         Expanded(
           child: RefreshIndicator(
-            onRefresh: _load,
+            onRefresh: () => _feed.load(silent: true),
             child: ListView(
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.sm,
+              ),
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(14.r),
-                  child: NetworkImageCarousel(
-                    imageUrls: v.images,
-                    aspectRatio: 16 / 10,
-                    placeholderIcon: Icons.car_crash_rounded,
+                DetailPhotoHeader(
+                  images: v.images,
+                  endAt: v.endAtIso,
+                  title: [
+                    v.make,
+                    v.model,
+                  ].where((e) => e.isNotEmpty).join(' | '),
+                  onShare: () => shareSalvageVehicle(v),
+                ),
+                _boxes(
+                  DetailInfoBox(
+                    icon: Icons.gavel_rounded,
+                    label: l.auction_id,
+                    value: or(v.auctionId),
+                  ),
+                  DetailInfoBox(
+                    icon: Icons.shield_outlined,
+                    label: l.salvInsurer,
+                    value: or(v.insurerName),
                   ),
                 ),
-                SizedBox(height: 12.h),
-                SalvageSection(
+                SizedBox(height: 8.h),
+                _boxes(
+                  DetailInfoBox(
+                    icon: Icons.app_registration_outlined,
+                    label: l.registrationRto,
+                    value: or(v.registeredRto),
+                  ),
+                  DetailInfoBox(
+                    icon: Icons.badge_outlined,
+                    label: l.regNumber,
+                    value: or(v.registrationNo),
+                  ),
+                ),
+                SizedBox(height: AppSpacing.md),
+                DetailSectionCard(
+                  children: [
+                    BidInfoRow(
+                      label: l.your_bid,
+                      value: _price(v.yourBid ?? 0),
+                    ),
+                    BidInfoRow(label: l.bids_left, value: two(v.bidsLeft)),
+                    BidInfoRow(label: l.salvBidders, value: two(v.bidderCount)),
+                    BidInfoRow(
+                      label: l.availableBuyingLimit,
+                      value: _price(v.availableBidLimit ?? 0),
+                      isLast: true,
+                    ),
+                  ],
+                ),
+                SizedBox(height: AppSpacing.md),
+                salvageReportBox(
+                  v,
+                  margin: EdgeInsets.only(bottom: AppSpacing.sm),
+                ),
+                DetailAccordion(
                   title: l.salvSalvageDetails,
+                  icon: Icons.car_crash_outlined,
+                  initiallyExpanded: true,
                   children: [
-                    SalvageFact(
-                      l.salvLossType,
-                      salvageLossLabel(l, v.lossType),
+                    DetailRow(
+                      icon: Icons.warning_amber_rounded,
+                      label: l.salvLossType,
+                      value: or(salvageLossLabel(l, v.lossType)),
                     ),
-                    SalvageFact(l.salvInsurer, v.insurerName),
-                    SalvageFact(l.salvAccidentDate, accident),
-                    SalvageFact(l.salvRcStatus, salvageRcLabel(l, v.rcStatus)),
-                    SalvageFact(l.salvDrivable, salvageYesNo(l, v.isDrivable)),
-                    SalvageFact(
-                      l.salvCertificate,
-                      salvageYesNo(l, v.salvageCertificateAvailable),
+                    DetailRow(
+                      icon: Icons.calendar_today_outlined,
+                      label: l.salvAccidentDate,
+                      value: or(salvageDay(v.accidentDate)),
                     ),
-                    SalvageFact(l.salvClaimNumber, v.claimNumber),
+                    DetailRow(
+                      icon: Icons.assignment_outlined,
+                      label: l.salvRcStatus,
+                      value: or(salvageRcLabel(l, v.rcStatus)),
+                    ),
+                    DetailRow(
+                      icon: Icons.verified_outlined,
+                      label: l.salvCertificate,
+                      value: salvageYesNo(l, v.salvageCertificateAvailable),
+                    ),
+                    DetailRow(
+                      icon: Icons.drive_eta_outlined,
+                      label: l.salvDrivable,
+                      value: salvageYesNo(l, v.isDrivable),
+                    ),
+                    DetailRow(
+                      icon: Icons.receipt_long_outlined,
+                      label: l.salvClaimNumber,
+                      value: or(v.claimNumber),
+                      isLast: v.damageDescription.isEmpty,
+                    ),
                     if (v.damageDescription.isNotEmpty)
-                      SalvageFact(l.salvDamage, v.damageDescription),
+                      DetailRow(
+                        icon: Icons.build_outlined,
+                        label: l.salvDamage,
+                        value: v.damageDescription,
+                        isLast: true,
+                      ),
                   ],
                 ),
-                SalvageSection(
-                  title: l.salvVehicleDetails,
+                SizedBox(height: AppSpacing.sm),
+                DetailAccordion(
+                  title: l.vehicleDetailsTitle,
                   children: [
-                    SalvageFact(l.salvRegistration, v.registrationNo),
-                    SalvageFact(l.salvFuel, v.fuelType),
-                    SalvageFact(l.salvTransmission, v.transmission),
-                    SalvageFact(
-                      l.salvKms,
-                      v.kilometers == null
-                          ? ''
-                          : NumberFormat.decimalPattern(
-                              'en_IN',
-                            ).format(v.kilometers),
+                    for (final (icon, label, value) in [
+                      (Icons.directions_car_outlined, l.makeAndModel, v.title),
+                      (Icons.pin_outlined, l.chassis_no, v.chassisNo),
+                      (Icons.settings_outlined, l.engine_no, v.engineNo),
+                      (
+                        Icons.local_gas_station_outlined,
+                        l.fuel_type,
+                        v.fuelType,
+                      ),
+                      (
+                        Icons.swap_vert_circle_outlined,
+                        l.transmission,
+                        v.transmission,
+                      ),
+                      (Icons.palette_outlined, l.colour, v.colour),
+                      (Icons.person_outline, l.owner, v.owner),
+                      (
+                        Icons.speed_outlined,
+                        l.salvKms,
+                        v.kilometers == null
+                            ? ''
+                            : formatIndianNumber(v.kilometers!),
+                      ),
+                      (
+                        Icons.currency_rupee_rounded,
+                        l.market_value,
+                        v.marketValue == null
+                            ? ''
+                            : salvageRupees(v.marketValue),
+                      ),
+                      (Icons.notes_outlined, l.remarks, v.remarks),
+                    ])
+                      DetailRow(icon: icon, label: label, value: or(value)),
+                    DetailSubHeader(
+                      icon: Icons.warehouse_outlined,
+                      title: l.salvYard,
                     ),
-                    SalvageFact(l.salvRto, v.registeredRto),
-                    SalvageFact(
-                      l.salvMarketValue,
-                      salvageRupees(v.marketValue),
-                    ),
-                    if (v.remarks.isNotEmpty)
-                      SalvageFact(l.salvRemarks, v.remarks),
-                  ],
-                ),
-                SalvageSection(
-                  title: l.salvYard,
-                  children: [
-                    SalvageFact(l.salvYardName, v.yardName),
-                    SalvageFact(
-                      l.salvYardLocation,
-                      [
-                        v.yardLocation,
-                        v.yardPlace,
-                      ].where((e) => e.isNotEmpty).join(', '),
-                    ),
-                    SalvageFact(l.salvParking, v.parkingCharges),
-                    SalvageFact(
-                      l.salvContact,
-                      [
+                    for (final (icon, label, value) in [
+                      (Icons.home_work_outlined, l.yard_name, v.yardName),
+                      (
+                        Icons.location_on_outlined,
+                        l.yard_location,
+                        v.yardFullLocation,
+                      ),
+                      (
+                        Icons.local_parking_rounded,
+                        l.parking_charges,
+                        v.parkingCharges,
+                      ),
+                      (
+                        Icons.person_rounded,
+                        l.contactName,
                         v.contactPersonName,
-                        v.contactPersonNumber,
-                      ].where((e) => e.isNotEmpty).join(' · '),
+                      ),
+                    ])
+                      DetailRow(icon: icon, label: label, value: or(value)),
+                    DetailRow(
+                      icon: Icons.phone_outlined,
+                      label: l.mobileNo,
+                      value: or(v.contactPersonNumber),
+                      isLast: true,
                     ),
                   ],
                 ),
+                SizedBox(height: 16.h),
               ],
             ),
           ),
         ),
-        _BidPanel(
-          vehicle: v,
-          busy: _busy,
-          onBid: _bid,
-          onAutoBid: _setAutoBid,
-          onWatchlist: () => _toggle(wishlist: false),
+        SafeArea(
+          top: false,
+          child: DetailBidBar(
+            label: l.bidStartPrice,
+            amount: _price(v.startPrice),
+            buttonText: v.canBid
+                ? l.bid_now
+                : v.isUpcoming
+                ? l.upcomingTab
+                : salvageClosedLabel(l, v)!,
+            onPressed: v.canBid ? () => _showBidSheet(v) : null,
+          ),
         ),
       ],
     );
   }
-}
 
-class _BidPanel extends StatelessWidget {
-  final SalvageVehicle vehicle;
-  final bool busy;
-  final VoidCallback onBid;
-  final ValueChanged<bool> onAutoBid;
-  final VoidCallback onWatchlist;
+  /// Written like the prices of the live auction page: ₹ 120,000.
+  static String _price(num n) => '₹ ${NumberFormat('#,##0').format(n)}';
 
-  const _BidPanel({
-    required this.vehicle,
-    required this.busy,
-    required this.onBid,
-    required this.onAutoBid,
-    required this.onWatchlist,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final v = vehicle;
-    final small = TextStyle(
-      fontFamily: 'Montserrat',
-      fontSize: 11.sp,
-      color: AppColors.grey600,
-    );
-    final big = TextStyle(
-      fontFamily: 'Montserrat',
-      fontSize: 15.sp,
-      fontWeight: FontWeight.w700,
-      color: AppColors.textPrimary,
-    );
-    return Container(
-      padding: EdgeInsets.fromLTRB(
-        16.w,
-        12.h,
-        16.w,
-        12.h + MediaQuery.paddingOf(context).bottom,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      v.currentHighestBid == null
-                          ? l.salvStartPriceLabel
-                          : l.salvHighestBidLabel,
-                      style: small,
-                    ),
-                    Text(
-                      salvageRupees(v.currentHighestBid ?? v.minimumPrice),
-                      style: big,
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.salvYourBidLabel, style: small),
-                    Text(
-                      salvageRupees(v.yourBid),
-                      style: big.copyWith(
-                        color: !v.hasBid
-                            ? AppColors.textPrimary
-                            : (v.isHighestBidder
-                                  ? Colors.green.shade700
-                                  : Colors.red.shade700),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SalvageCountdown(endAt: v.auctionEndAt),
-            ],
-          ),
-          SizedBox(height: 6.h),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l.salvBidsUsed(v.yourBidCount, v.maxBids),
-                  style: small,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              GestureDetector(
-                key: const Key('salvageWatchlistButton'),
-                onTap: onWatchlist,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      v.isWatchlisted
-                          ? Icons.visibility_rounded
-                          : Icons.visibility_outlined,
-                      size: 16.r,
-                      color: AppColors.primary,
-                    ),
-                    SizedBox(width: 4.w),
-                    Text(
-                      v.isWatchlisted ? l.salvWatching : l.salvWatch,
-                      style: small.copyWith(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Text(l.salvAutoBid, style: small),
-              Transform.scale(
-                scale: 0.75,
-                child: Switch(
-                  key: const Key('salvageAutoBidSwitch'),
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  value: v.isAutoBidEnabled,
-                  onChanged: busy || (!v.isLive && !v.isAutoBidEnabled)
-                      ? null
-                      : onAutoBid,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 6.h),
-          KeyedSubtree(
-            key: const Key('salvagePlaceBidButton'),
-            child: GradientButton.filled(
-              text: !v.isLive
-                  ? l.salvBiddingClosed
-                  : v.bidsUsedUp
-                  ? l.salvNoBidsLeft
-                  : l.salvPlaceBidFrom(salvageRupees(v.minimumNextBid)),
-              width: double.infinity,
-              height: 46.h,
-              isLoading: busy,
-              onPressed: v.canBid && !busy ? onBid : null,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Asks for the bid amount: starts at the minimum next bid, steps by the category's increment.
-class SalvageBidDialog extends StatefulWidget {
-  final SalvageVehicle vehicle;
-
-  const SalvageBidDialog({super.key, required this.vehicle});
-
-  @override
-  State<SalvageBidDialog> createState() => _SalvageBidDialogState();
-}
-
-class _SalvageBidDialogState extends State<SalvageBidDialog> {
-  late final TextEditingController _amount = TextEditingController(
-    text: widget.vehicle.minimumNextBid.toStringAsFixed(0),
+  Widget _boxes(Widget a, Widget b) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    child: Row(
+      children: [
+        Expanded(child: a),
+        SizedBox(width: 8.w),
+        Expanded(child: b),
+      ],
+    ),
   );
-  String? _error;
-
-  @override
-  void dispose() {
-    _amount.dispose();
-    super.dispose();
-  }
-
-  double get _value => double.tryParse(_amount.text.replaceAll(',', '')) ?? 0;
-
-  void _step(int dir) {
-    final inc = widget.vehicle.bidIncrement > 0
-        ? widget.vehicle.bidIncrement
-        : 500;
-    final next = (_value + dir * inc).clamp(
-      widget.vehicle.minimumNextBid,
-      double.infinity,
-    );
-    setState(() {
-      _amount.text = next.toStringAsFixed(0);
-      _error = null;
-    });
-  }
-
-  void _submit() {
-    final min = widget.vehicle.minimumNextBid;
-    if (_value < min) {
-      setState(() => _error = context.l10n.salvBidAtLeast(salvageRupees(min)));
-      return;
-    }
-    Get.back(result: _value);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final v = widget.vehicle;
-    return AlertDialog(
-      title: Text(
-        l.salvPlaceBid,
-        style: TextStyle(
-          fontFamily: 'Montserrat',
-          fontSize: 16.sp,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            v.title,
-            style: TextStyle(
-              fontFamily: 'Montserrat',
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          SizedBox(height: 4.h),
-          Text(
-            l.salvMinNextBid(salvageRupees(v.minimumNextBid)),
-            style: TextStyle(
-              fontFamily: 'Montserrat',
-              fontSize: 12.sp,
-              color: AppColors.grey600,
-            ),
-          ),
-          SizedBox(height: 12.h),
-          Row(
-            children: [
-              IconButton.outlined(
-                onPressed: () => _step(-1),
-                icon: const Icon(Icons.remove_rounded),
-              ),
-              SizedBox(width: 6.w),
-              Expanded(
-                child: TextField(
-                  key: const Key('salvageBidAmount'),
-                  controller: _amount,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  textAlign: TextAlign.center,
-                  onChanged: (_) => setState(() => _error = null),
-                  decoration: InputDecoration(
-                    prefixText: '₹ ',
-                    isDense: true,
-                    errorText: _error,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10.r),
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(width: 6.w),
-              IconButton.outlined(
-                onPressed: () => _step(1),
-                icon: const Icon(Icons.add_rounded),
-              ),
-            ],
-          ),
-          SizedBox(height: 8.h),
-          Text(
-            l.salvBidNote,
-            style: TextStyle(
-              fontFamily: 'Montserrat',
-              fontSize: 11.sp,
-              color: AppColors.grey600,
-            ),
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(onPressed: () => Get.back(), child: Text(l.cancel)),
-        FilledButton(
-          key: const Key('salvageBidConfirm'),
-          onPressed: _submit,
-          child: Text(l.salvConfirmBid),
-        ),
-      ],
-    );
-  }
 }
