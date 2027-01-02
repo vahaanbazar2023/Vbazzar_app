@@ -714,6 +714,18 @@ class _ApprDetailsAccordionState extends State<_ApprDetailsAccordion> {
         ),
       if (l.stateName.isNotEmpty)
         _ApprDetailRow(Icons.map_outlined, context.l10n.state, l.stateName),
+      if (l.yardName.isNotEmpty)
+        _ApprDetailRow(
+          Icons.warehouse_outlined,
+          context.l10n.apprYardName,
+          l.yardName,
+        ),
+      if (l.yardLocation.isNotEmpty)
+        _ApprDetailRow(
+          Icons.location_on_outlined,
+          context.l10n.apprYardLocation,
+          l.yardLocation,
+        ),
       _ApprDetailRow(
         Icons.currency_rupee_rounded,
         context.l10n.price,

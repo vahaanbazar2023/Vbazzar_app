@@ -29,6 +29,10 @@ class ApprovedVehicleListingEntity {
 
   /// Bank / NBFC selling the vehicle, as on auctions ("NIL" or empty = none).
   final String bankName;
+
+  /// Yard where the vehicle is parked, and its address (empty = not given).
+  final String yardName;
+  final String yardLocation;
   final InspectionSubscriptionEntity? inspectionSubscription;
   final CategorySubscriptionEntity? categorySubscription;
 
@@ -68,6 +72,8 @@ class ApprovedVehicleListingEntity {
     required this.isBooked,
     required this.inspectionRequested,
     this.bankName = '',
+    this.yardName = '',
+    this.yardLocation = '',
     this.inspectionSubscription,
     this.categorySubscription,
     this.bookingAmount,
@@ -84,6 +90,14 @@ class ApprovedVehicleListingEntity {
     final t = bankName.trim();
     return t.toUpperCase() == 'NIL' ? '' : t;
   }
+
+  /// Where the vehicle is, for the cards: "Yard, City, State", leaving out what is missing.
+  String get placeLine => [
+    yardName,
+    cityName,
+    stateName,
+  ].map((part) => part.trim()).where((part) => part.isNotEmpty).join(', ');
+
   bool get isInspectionRequested => inspectionRequested.toLowerCase() == 'yes';
   bool get hasFitnessCertificate => fitnessAvailable.toLowerCase() == 'yes';
   bool get hasOriginalInvoice =>
