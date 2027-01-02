@@ -409,22 +409,40 @@ class _VehicleListingCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                  // Chips — year + location + price
+                  // Where it is: yard, city, state
+                  if (listing.placeLine.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.only(bottom: AppSpacing.xs),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 12.sp,
+                            color: AppColors.grey500,
+                          ),
+                          SizedBox(width: 4.w),
+                          Expanded(
+                            child: Text(
+                              listing.placeLine,
+                              style: TextStyle(
+                                fontFamily: 'Montserrat',
+                                fontSize: 11.sp,
+                                color: AppColors.grey600,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  // Chips — year + price
                   Row(
                     children: [
                       if (listing.yearOfManufacturing > 0)
                         _chip(
                           Icons.calendar_today_outlined,
                           '${listing.yearOfManufacturing}',
-                        ),
-                      if (listing.yearOfManufacturing > 0)
-                        SizedBox(width: AppSpacing.sm),
-                      if (listing.stateName.isNotEmpty)
-                        Flexible(
-                          child: _chip(
-                            Icons.location_on_outlined,
-                            listing.stateName,
-                          ),
                         ),
                       const Spacer(),
                       if (listing.price > 0)

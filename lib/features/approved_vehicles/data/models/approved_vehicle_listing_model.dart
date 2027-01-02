@@ -30,6 +30,8 @@ class ApprovedVehicleListingModel extends ApprovedVehicleListingEntity {
     required super.isBooked,
     required super.inspectionRequested,
     super.bankName,
+    super.yardName,
+    super.yardLocation,
     super.inspectionSubscription,
     super.categorySubscription,
     super.bookingAmount,
@@ -66,6 +68,8 @@ class ApprovedVehicleListingModel extends ApprovedVehicleListingEntity {
       isBooked: json['is_booked']?.toString() ?? 'no',
       inspectionRequested: json['inspection_requested']?.toString() ?? 'no',
       bankName: json['bank_name']?.toString() ?? '',
+      yardName: json['yard_name']?.toString().trim() ?? '',
+      yardLocation: json['yard_location']?.toString().trim() ?? '',
       inspectionSubscription: json['inspection_subscription'] != null
           ? _InspectionSubscriptionModel.fromJson(
               json['inspection_subscription'] as Map<String, dynamic>,

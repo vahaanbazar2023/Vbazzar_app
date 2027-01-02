@@ -232,22 +232,40 @@ class _BookingCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                  // Chips + price
+                  // Where it is: yard, city, state
+                  if (vehicle.placeLine.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.only(bottom: AppSpacing.xs),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 12.sp,
+                            color: AppColors.grey500,
+                          ),
+                          SizedBox(width: 4.w),
+                          Expanded(
+                            child: Text(
+                              vehicle.placeLine,
+                              style: TextStyle(
+                                fontFamily: 'Montserrat',
+                                fontSize: 11.sp,
+                                color: AppColors.grey600,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  // Chips — year + price
                   Row(
                     children: [
                       if (vehicle.yearOfManufacturing > 0)
                         _chip(
                           Icons.calendar_today_outlined,
                           '${vehicle.yearOfManufacturing}',
-                        ),
-                      if (vehicle.yearOfManufacturing > 0)
-                        SizedBox(width: AppSpacing.sm),
-                      if (vehicle.stateName.isNotEmpty)
-                        Flexible(
-                          child: _chip(
-                            Icons.location_on_outlined,
-                            vehicle.stateName,
-                          ),
                         ),
                       const Spacer(),
                       if (vehicle.price > 0)
